@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{{ site.council_name_mr }}{% endblock %}</title>
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="{{ site.council_name_mr }} - {{ site.council_name_en }}">
+  <meta property="og:description" content="शिरपूर-वरवाडे नगरपरिषद अधिकृत नागरिक सेवा व तक्रार निवारण पोर्टल | Official Grievance Redressal and Citizen Service Portal">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ url_for('static', filename='images/council-building.jpg', _external=True) }}">
   <!-- Google Fonts: Playfair Display for majestic serif headings, plus Inter and Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

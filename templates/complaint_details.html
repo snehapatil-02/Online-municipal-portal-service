@@ -120,7 +120,7 @@
             </h4>
             <div style="max-width: 420px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
               <a href="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" target="_blank" title="Click to view full image">
-                <img src="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" alt="Complaint Photo" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
+                <img src="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" alt="Complaint Photo" loading="lazy" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
               </a>
             </div>
             <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
