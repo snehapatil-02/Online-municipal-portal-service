@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Submission Successful - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 2rem auto; text-align: center;">
+  <div class="card" style="box-shadow: var(--shadow-md);">
+    <div class="card-body" style="padding: 3rem 2rem;">
+      <div style="width: 72px; height: 72px; background: #dcfce7; color: var(--status-resolved); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; margin: 0 auto 1.5rem;">
+        ✓
+      </div>
+
+      <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Grievance Successfully Registered</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.75rem;">
+        Your service request has been logged into the municipal database and routed for administrative review.
+      </p>
+
+      <div style="background-color: var(--primary-bg); border: 2px dashed var(--primary-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; display: inline-block; min-width: 320px;">
+        <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.25rem;">
+          Complaint Tracking Reference
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); font-family: monospace;">
+          {{ complaint.complaint_number }}
+        </div>
+      </div>
+
+      <div style="text-align: left; background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 2rem;">
+        <div style="margin-bottom: 0.6rem;">
+          <strong>Title:</strong> {{ complaint.title }}
+        </div>
+        <div style="margin-bottom: 0.6rem;">
+          <strong>Category:</strong> {{ complaint.category }}
+        </div>
+        <div style="margin-bottom: 0.6rem;">
+          <strong>Location:</strong> {{ complaint.location }}{% if complaint.landmark %} (Near {{ complaint.landmark }}){% endif %}
+        </div>
+        <div>
+          <strong>Initial Status:</strong> <span class="badge {{ complaint.status|status_class }}">{{ complaint.status }}</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('complaints.details', complaint_number=complaint.complaint_number) }}" class="btn btn-primary" style="padding: 0.65rem 1.5rem;">
+          Track This Complaint &rarr;
+        </a>
+        <a href="{{ url_for('citizen.dashboard') }}" class="btn btn-outline" style="padding: 0.65rem 1.5rem;">
+          Return to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

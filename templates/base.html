@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}शिरपूर वरवाडे नगरपरिषद | Shirpur Warwade Municipal Council{% endblock %}</title>
+  <!-- Google Fonts: Playfair Display for majestic serif headings, plus Inter and Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Chart.js CDN for Admin Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Official Government Top Bar -->
+  <div class="gov-topbar">
+    <div class="container gov-topbar-inner">
+      <div class="gov-flag-line">
+        <span class="flag-icon">🇮🇳</span>
+        <span>महाराष्ट्र शासन • नगरविकास विभाग | Government of Maharashtra</span>
+      </div>
+      <div class="gov-top-right">
+        <span class="helpline-top">📞 २४x७ नियंत्रण कक्ष: <strong>०२५६३-२५५०१३</strong></span>
+        <span class="divider-v">|</span>
+        <span class="tollfree-top">टोल-फ्री: <strong>1800-233-5013</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar (Styled to match the sample municipal header) -->
+  <header class="navbar municipal-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand-link">
+        <div class="brand-icon">🏛️</div>
+        <div class="brand-text">
+          <h1 data-i18n="brand_title">शिरपूर वरवाडे नगरपरिषद</h1>
+          <small data-i18n="brand_subtitle">Shirpur Warwade Municipal Council • जिल्हा धुळे</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+          <span>🏠</span> <span data-i18n="nav_home">Home</span>
+        </a>
+
+        <!-- Corporation Dropdown -->
+        <div class="nav-dropdown">
+          <a href="{{ url_for('about') }}" class="dropdown-trigger {% if request.endpoint == 'about' %}active{% endif %}">
+            <span>🏛️</span> <span data-i18n="nav_corp">Corporation</span> <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('about') }}">About Council (माहिती)</a>
+            <a href="{{ url_for('services') }}">Municipal Services (नागरी सेवा)</a>
+            <a href="{{ url_for('how_it_works') }}">Resolution Lifecycle (प्रक्रिया)</a>
+          </div>
+        </div>
+
+        <!-- Administration Dropdown -->
+        <div class="nav-dropdown">
+          <a href="{{ url_for('services') }}" class="dropdown-trigger">
+            <span>📑</span> <span data-i18n="nav_admin">Administration</span> <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('services') }}">Municipal Departments</a>
+            <a href="{{ url_for('contact') }}">Officers Directory</a>
+            <a href="{{ url_for('auth.admin_login') }}">Municipal Admin Portal</a>
+          </div>
+        </div>
+
+        <!-- Right to Information (RTI) Dropdown -->
+        <div class="nav-dropdown">
+          <a href="{{ url_for('about') }}" class="dropdown-trigger">
+            <span>📰</span> <span>RTI</span> <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('about') }}">Right to Information (RTI Act)</a>
+            <a href="{{ url_for('how_it_works') }}">Proactive Disclosures</a>
+          </div>
+        </div>
+
+        <!-- Citizen Services Dropdown -->
+        <div class="nav-dropdown">
+          <a href="{% if current_user %}{{ url_for('complaints.my_complaints') }}{% else %}{{ url_for('auth.login') }}{% endif %}" class="dropdown-trigger {% if 'complaint' in request.endpoint or 'citizen' in request.endpoint %}active{% endif %}">
+            <span>👥</span> <span data-i18n="nav_citizen">Citizen</span> <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('complaints.submit') }}">📝 Submit Grievance (तक्रार नोंदवा)</a>
+            <a href="{% if current_user %}{{ url_for('complaints.my_complaints') }}{% else %}{{ url_for('auth.login') }}{% endif %}">🔍 Track Grievance (स्थिती तपासा)</a>
+            {% if current_user and current_user.role == 'citizen' %}
+              <a href="{{ url_for('citizen.dashboard') }}">📊 Citizen Dashboard</a>
+            {% else %}
+              <a href="{{ url_for('auth.login') }}">🔑 Citizen Login (लॉगिन)</a>
+              <a href="{{ url_for('auth.register') }}">🚀 New Registration (नोंदणी)</a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Contact Dropdown -->
+        <div class="nav-dropdown">
+          <a href="{{ url_for('contact') }}" class="dropdown-trigger {% if request.endpoint == 'contact' %}active{% endif %}">
+            <span>📞</span> <span data-i18n="nav_contact">Contact</span> <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('contact') }}">Emergency Control Room</a>
+            <a href="{{ url_for('contact') }}">Department Helplines</a>
+            <a href="{{ url_for('download_zip') }}">Project Documentation</a>
+          </div>
+        </div>
+
+        {% if current_user and current_user.role == 'admin' %}
+          <div class="nav-dropdown">
+            <a href="{{ url_for('admin.dashboard') }}" class="dropdown-trigger admin-highlight">
+              <span>💼</span> <span>Admin</span> <span class="caret">▾</span>
+            </a>
+            <div class="dropdown-content">
+              <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
+              <a href="{{ url_for('admin.complaints') }}">Manage Complaints</a>
+              <a href="{{ url_for('departments.manage') }}">Manage Departments</a>
+            </div>
+          </div>
+        {% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Multilingual Language Selector (English, Marathi, Hindi) -->
+        <div class="lang-selector-group" id="langSelector" title="भाषा निवडा / भाषा चुनें / Select Language">
+          <span class="lang-label">🌐</span>
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+        </div>
+
+        {% if current_user %}
+          {% if current_user.role == 'citizen' %}
+            <a href="{{ url_for('citizen.notifications') }}" class="notif-badge-pill" title="Notifications">
+              🔔
+              {% if unread_notifications_count > 0 %}
+                <span class="badge-count">{{ unread_notifications_count }}</span>
+              {% endif %}
+            </a>
+          {% endif %}
+
+          <a href="{{ url_for('auth.profile') }}" class="user-menu-pill">
+            <span>👤</span>
+            <span>{{ current_user.full_name.split(' ')[0] }} ({{ current_user.role.title() }})</span>
+          </a>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm" data-i18n="nav_sign_out">Sign Out</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-sm" data-i18n="nav_login">Citizen Login</a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm" data-i18n="nav_register">Register</a>
+          <a href="{{ url_for('auth.admin_login') }}" class="btn btn-outline btn-sm" title="Municipal Staff" data-i18n="nav_admin_portal">Admin Portal</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages Banner -->
+  <main class="main-content">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-container">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                <div>{{ message }}</div>
+                <button type="button" class="alert-close" aria-label="Close message">&times;</button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>शिरपूर वरवाडे नगरपरिषद</h4>
+          <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem;">
+            शिरपूर शहरातील सर्व नागरिकांसाठी पारदर्शक, गतिमान व डिजिटल नागरी सेवा व तक्रार निवारण पोर्टल.
+          </p>
+          <div style="font-size: 0.82rem; color: #94a3b8;">
+            🏛️ प्रशासकीय भवन, सुभाष रोड, शिरपूर, जि. धुळे &ndash; 425405
+          </div>
+        </div>
+
+        <div>
+          <h4>Citizen Services</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('complaints.submit') }}">Submit New Complaint</a></li>
+            <li><a href="{{ url_for('complaints.my_complaints') }}">Track Service Request</a></li>
+            <li><a href="{{ url_for('services') }}">Municipal Service Catalog</a></li>
+            <li><a href="{{ url_for('how_it_works') }}">Resolution Lifecycle</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Administration & Portal</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('auth.admin_login') }}">Municipal Admin Login</a></li>
+            <li><a href="{{ url_for('about') }}">About Council (माहिती)</a></li>
+            <li><a href="{{ url_for('contact') }}">Department Directory (संपर्क)</a></li>
+            <li><a href="{{ url_for('download_zip') }}" style="color: #60a5fa; font-weight: 600;">📥 Download Project ZIP</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_help_title">नागरी मदत व हेल्पलाईन</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_tollfree">
+            📞 नागरी दूरध्वनी: <strong>02563-255013</strong> / <strong>1800-233-5013</strong>
+          </p>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_email">
+            ✉️ ईमेल: <strong>contact@shirpurmc.gov.in</strong>
+          </p>
+          <p style="font-size: 0.82rem; color: #94a3b8;" data-i18n="footer_available">
+            पोलीस: 112 / 02563-255033 | अग्निशामक: 101 / 02563-255022
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {{ current_year }} <span data-i18n="footer_copyright">शिरपूर वरवाडे नगरपरिषद | Shirpur Warwade Municipal Council. सर्व हक्क सुरक्षित.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Language Switcher Dock -->
+  <aside class="floating-lang-dock" title="भाषा निवडा / भाषा चुनें / Select Language">
+    <span style="font-size: 0.85rem; padding: 0 4px;">🌐</span>
+    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+    <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
+    <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+  </aside>
+
+  <!-- Multilingual Engine Script -->
+  <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

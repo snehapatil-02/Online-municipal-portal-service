@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}My Complaints - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h2>My Complaints & Service Requests</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Track the lifecycle and resolution progress of all your submitted grievances.
+    </p>
+  </div>
+  <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary">
+    ➕ Submit New Complaint
+  </a>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="card" style="margin-bottom: 1.5rem;">
+  <div class="card-body" style="padding: 1.25rem;">
+    <form method="GET" action="{{ url_for('complaints.my_complaints') }}" style="display: grid; grid-template-columns: 2fr 1.2fr 1.5fr auto auto; gap: 0.75rem; align-items: end;">
+      
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="search" style="font-size: 0.8rem;">Search Keyword or Ref #</label>
+        <input type="text" id="search" name="search" class="form-control" placeholder="Search by title, ref #, location..." value="{{ search }}">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="status" style="font-size: 0.8rem;">Status</label>
+        <select id="status" name="status" class="form-control">
+          <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All Statuses</option>
+          <option value="Submitted" {% if selected_status == 'Submitted' %}selected{% endif %}>Submitted</option>
+          <option value="Assigned" {% if selected_status == 'Assigned' %}selected{% endif %}>Assigned</option>
+          <option value="In Progress" {% if selected_status == 'In Progress' %}selected{% endif %}>In Progress</option>
+          <option value="Resolved" {% if selected_status == 'Resolved' %}selected{% endif %}>Resolved</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="category" style="font-size: 0.8rem;">Category</label>
+        <select id="category" name="category" class="form-control">
+          <option value="all" {% if selected_category == 'all' %}selected{% endif %}>All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="sort_by" style="font-size: 0.8rem;">Sort By</label>
+        <select id="sort_by" name="sort_by" class="form-control">
+          <option value="created_at" {% if sort_by == 'created_at' %}selected{% endif %}>Date Submitted</option>
+          <option value="priority" {% if sort_by == 'priority' %}selected{% endif %}>Priority</option>
+          <option value="status" {% if sort_by == 'status' %}selected{% endif %}>Status</option>
+        </select>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1rem;">Filter</button>
+        {% if search or selected_status != 'all' or selected_category != 'all' %}
+          <a href="{{ url_for('complaints.my_complaints') }}" class="btn btn-outline" style="padding: 0.65rem 0.85rem;" title="Reset filters">✕</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Complaints Table -->
+<div class="card">
+  <div class="card-header">
+    <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">
+      Showing <strong>{{ complaints|length }}</strong> of <strong>{{ total_count }}</strong> complaints
+    </div>
+  </div>
+
+  <div class="card-body" style="padding: 0;">
+    {% if complaints %}
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Reference #</th>
+              <th>Title & Location</th>
+              <th>Category</th>
+              <th>Department</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for comp in complaints %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" style="font-weight: 700; font-family: monospace;">
+                    {{ comp.complaint_number }}
+                  </a>
+                </td>
+                <td>
+                  <div style="font-weight: 600; color: var(--secondary);">{{ comp.title }}</div>
+                  <small style="color: var(--text-muted);">📍 {{ comp.location }}</small>
+                </td>
+                <td style="font-size: 0.85rem;">{{ comp.category }}</td>
+                <td style="font-size: 0.85rem; color: var(--text-muted);">
+                  {{ comp.department_name or 'Pending Assignment' }}
+                </td>
+                <td>
+                  <span class="badge {{ comp.priority|priority_class }}">{{ comp.priority }}</span>
+                </td>
+                <td>
+                  <span class="badge {{ comp.status|status_class }}">{{ comp.status }}</span>
+                </td>
+                <td style="font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">
+                  {{ comp.created_at|datetime_format("%b %d, %Y") }}
+                </td>
+                <td style="text-align: right; white-space: nowrap;">
+                  <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" class="btn btn-outline btn-sm">
+                    View Progress &rarr;
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      {% if total_pages > 1 %}
+        <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 1.25rem; border-top: 1px solid var(--border-color);">
+          {% if page > 1 %}
+            <a href="{{ url_for('complaints.my_complaints', page=page-1, search=search, status=selected_status, category=selected_category, sort_by=sort_by) }}" class="btn btn-outline btn-sm">
+              &larr; Previous
+            </a>
+          {% endif %}
+
+          <span style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0.5rem;">
+            Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+          </span>
+
+          {% if page < total_pages %}
+            <a href="{{ url_for('complaints.my_complaints', page=page+1, search=search, status=selected_status, category=selected_category, sort_by=sort_by) }}" class="btn btn-outline btn-sm">
+              Next &rarr;
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+    {% else %}
+      <div style="text-align: center; padding: 3rem 1.5rem;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔍</div>
+        <h4>No Complaints Found</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          No service requests match the specified criteria.
+        </p>
+        <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary">
+          Submit New Complaint
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

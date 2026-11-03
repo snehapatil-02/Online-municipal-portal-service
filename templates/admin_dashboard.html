@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Smart City Connect{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h2>Municipal Operations Command Center</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Welcome, <strong>{{ current_user.full_name }}</strong>. Real-time civic grievance oversight and department routing.
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <a href="{{ url_for('departments.manage') }}" class="btn btn-outline">
+      🏢 Manage Departments
+    </a>
+    <a href="{{ url_for('admin.complaints') }}" class="btn btn-primary">
+      📑 Complaint Registry &rarr;
+    </a>
+  </div>
+</div>
+
+<!-- KPI Metric Cards Grid -->
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>Total Inflow</h4>
+      <div class="stat-number">{{ stats.total }}</div>
+    </div>
+    <div class="stat-icon blue">📁</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>New Submitted</h4>
+      <div class="stat-number">{{ stats.submitted }}</div>
+    </div>
+    <div class="stat-icon amber">⏳</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>Unassigned</h4>
+      <div class="stat-number" style="color: #dc2626;">{{ stats.unassigned }}</div>
+    </div>
+    <div class="stat-icon red">⚠️</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>In Progress</h4>
+      <div class="stat-number" style="color: #7c3aed;">{{ stats.in_progress }}</div>
+    </div>
+    <div class="stat-icon purple">🔧</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>Resolved</h4>
+      <div class="stat-number" style="color: var(--status-resolved);">{{ stats.resolved }}</div>
+    </div>
+    <div class="stat-icon green">✅</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card-info">
+      <h4>High / Urgent</h4>
+      <div class="stat-number" style="color: #991b1b;">{{ stats.high_priority }}</div>
+    </div>
+    <div class="stat-icon red">🚨</div>
+  </div>
+</div>
+
+<!-- Analytics Charts Section -->
+<div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; margin-bottom: 2rem;">
+  
+  <!-- Chart 1: Status Breakdown -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Status Distribution</h3>
+    </div>
+    <div class="card-body" style="position: relative; height: 280px; display: flex; align-items: center; justify-content: center;">
+      <canvas id="statusChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Chart 2: Category Breakdown -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Complaints by Civic Category</h3>
+    </div>
+    <div class="card-body" style="position: relative; height: 280px;">
+      <canvas id="categoryChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Recent Inflow & Audit Log Grid -->
+<div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 1.5rem; align-items: start;">
+
+  <!-- Left: Recent Complaints Table -->
+  <div class="card">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>📋</span>
+        <h3>Recent Complaints Requiring Action</h3>
+      </div>
+      <a href="{{ url_for('admin.complaints') }}" class="btn btn-outline btn-sm">View All &rarr;</a>
+    </div>
+
+    <div class="card-body" style="padding: 0;">
+      {% if recent_complaints %}
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ref #</th>
+                <th>Title & Complainant</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Department</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for comp in recent_complaints %}
+                <tr>
+                  <td>
+                    <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" style="font-weight: 700; font-family: monospace;">
+                      {{ comp.complaint_number }}
+                    </a>
+                  </td>
+                  <td>
+                    <div style="font-weight: 600; color: var(--secondary);">{{ comp.title }}</div>
+                    <small style="color: var(--text-muted);">👤 {{ comp.citizen_name }}</small>
+                  </td>
+                  <td>
+                    <span class="badge {{ comp.priority|priority_class }}">{{ comp.priority }}</span>
+                  </td>
+                  <td>
+                    <span class="badge {{ comp.status|status_class }}">{{ comp.status }}</span>
+                  </td>
+                  <td style="font-size: 0.85rem; color: var(--text-muted);">
+                    {{ comp.department_name or '⚠️ Unassigned' }}
+                  </td>
+                  <td style="text-align: right; white-space: nowrap;">
+                    <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" class="btn btn-outline-primary btn-sm">
+                      Manage &rarr;
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+          No complaints registered yet.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right: Recent Audit Log / Activity -->
+  <div class="card">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>⚡</span>
+        <h3>Live Activity Stream</h3>
+      </div>
+    </div>
+
+    <div class="card-body" style="padding: 1rem;">
+      {% if stats.recent_activity %}
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
+          {% for act in stats.recent_activity %}
+            <li style="padding: 0.75rem; background-color: #f8fafc; border-radius: var(--radius-sm); border-left: 3px solid var(--primary-light);">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.2rem;">
+                <a href="{{ url_for('complaints.details', complaint_number=act.complaint_number) }}" style="font-weight: 700; font-size: 0.82rem; font-family: monospace;">
+                  {{ act.complaint_number }}
+                </a>
+                <span class="badge {{ act.new_status|status_class }}" style="font-size: 0.7rem; padding: 1px 5px;">{{ act.new_status }}</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-main); margin-bottom: 0.25rem;">
+                {{ act.remarks or 'Status updated.' }}
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted);">
+                <span>By: <strong>{{ act.changer_name }}</strong></span>
+                <span>{{ act.changed_at|datetime_format("%b %d, %I:%M %p") }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem;">
+          No recent activity logs.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Chart 1: Status Distribution Donut Chart
+  const statusCtx = document.getElementById('statusChart');
+  if (statusCtx) {
+    const statusData = {{ stats.status_distribution|tojson }};
+    new Chart(statusCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Submitted', 'Assigned', 'In Progress', 'Resolved'],
+        datasets: [{
+          data: [
+            statusData['Submitted'] || 0,
+            statusData['Assigned'] || 0,
+            statusData['In Progress'] || 0,
+            statusData['Resolved'] || 0
+          ],
+          backgroundColor: ['#2563eb', '#d97706', '#7c3aed', '#16a34a'],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, font: { size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart 2: Category Distribution Horizontal Bar Chart
+  const catCtx = document.getElementById('categoryChart');
+  if (catCtx) {
+    const rawCategories = {{ stats.category_distribution|tojson }};
+    const labels = rawCategories.map(item => item.category);
+    const counts = rawCategories.map(item => item.count);
+
+    new Chart(catCtx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Complaints',
+          data: counts,
+          backgroundColor: '#3b82f6',
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { precision: 0 }
+          },
+          y: {
+            ticks: {
+              font: { size: 10 }
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

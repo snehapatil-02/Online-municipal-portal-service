@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications Center - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 1.5rem auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h2>Notifications & Status Updates</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Real-time municipal notifications regarding your submitted complaints and requests.
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem;">
+      {% if unread_count > 0 %}
+        <form method="POST" action="{{ url_for('citizen.read_all_notifications') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-outline btn-sm">
+            Mark All as Read
+          </button>
+        </form>
+      {% endif %}
+      <a href="{{ url_for('citizen.dashboard') }}" class="btn btn-outline btn-sm">
+        &larr; Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="font-size: 1.25rem;">🔔</span>
+        <h3>Recent Municipal Alerts</h3>
+      </div>
+      {% if unread_count > 0 %}
+        <span class="badge" style="background-color: #fee2e2; color: #b91c1c;">
+          {{ unread_count }} Unread
+        </span>
+      {% else %}
+        <span class="badge" style="background-color: #dcfce7; color: var(--status-resolved);">
+          All Read
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="card-body" style="padding: 1.25rem;">
+      {% if notifications %}
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          {% for notif in notifications %}
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem; border-radius: var(--radius-sm); border-left: 4px solid {% if notif.is_read %}var(--border-color){% else %}var(--primary){% endif %}; background-color: {% if notif.is_read %}#ffffff; border: 1px solid var(--border-color); border-left: 4px solid var(--border-color);{% else %}var(--primary-bg); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary);{% endif %};">
+              <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
+                  <strong style="color: var(--secondary); font-size: 0.95rem;">{{ notif.title }}</strong>
+                  {% if not notif.is_read %}
+                    <span class="badge" style="background: #2563eb; color: #ffffff; font-size: 0.68rem; padding: 1px 6px;">NEW</span>
+                  {% endif %}
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 0.5rem; line-height: 1.5;">
+                  {{ notif.message }}
+                </p>
+                <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.78rem; color: var(--text-muted);">
+                  <span>🕒 {{ notif.created_at|datetime_format("%b %d, %Y at %I:%M %p") }}</span>
+                  {% if notif.complaint_id %}
+                    <a href="{{ url_for('complaints.details', complaint_number=notif.complaint_number or notif.complaint_id) }}" style="font-weight: 600;">
+                      View Complaint Details &rarr;
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+
+              {% if not notif.is_read %}
+                <form method="POST" action="{{ url_for('citizen.read_notification', notif_id=notif.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-outline btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;" title="Mark as read">
+                    ✓ Read
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: 3rem 1rem;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔕</div>
+          <h4>No Notifications</h4>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            You have no notifications at this time. You will receive updates as your complaints change status.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

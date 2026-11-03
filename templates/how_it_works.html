@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}How It Works - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Citizen Walkthrough</span>
+    <h1 style="margin-top: 0.5rem; font-size: 2.25rem;">How Smart City Connect Works</h1>
+    <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
+      Understand how your civic complaint travels from your screen to on-ground municipal rectification.
+    </p>
+  </div>
+
+  <div class="card" style="padding: 2rem; margin-bottom: 2rem; border-left: 5px solid var(--primary);">
+    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+      <div style="font-size: 2.5rem; line-height: 1;">1️⃣</div>
+      <div>
+        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Citizen Registration & Verification</h3>
+        <p style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+          Register with your name, mobile number, and email. You will receive immediate access to the citizen portal where all your grievances and tracking histories are privately cataloged.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 2rem; margin-bottom: 2rem; border-left: 5px solid var(--status-assigned);">
+    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+      <div style="font-size: 2.5rem; line-height: 1;">2️⃣</div>
+      <div>
+        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Lodge Grievance with Photo & Landmark</h3>
+        <p style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+          Fill out the brief complaint form. Select the category (e.g. Potholes, Water leak, Streetlight), describe the issue, specify the street location and nearby landmark, and optionally upload a photograph (up to 5 MB).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 2rem; margin-bottom: 2rem; border-left: 5px solid var(--status-in-progress);">
+    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+      <div style="font-size: 2.5rem; line-height: 1;">3️⃣</div>
+      <div>
+        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Municipal Review & Department Assignment</h3>
+        <p style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+          Municipal administrators review incoming complaints in the central dashboard. Urgent safety hazards are prioritized. The request is assigned to the appropriate department engineer or division officer, advancing the status to <em>Assigned</em> and then <em>In Progress</em>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 2rem; border-left: 5px solid var(--status-resolved);">
+    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+      <div style="font-size: 2.5rem; line-height: 1;">4️⃣</div>
+      <div>
+        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Field Inspection, Repair & Resolution</h3>
+        <p style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+          Field crews perform the physical repair. The administrative officer inspects the site, adds resolution notes, and marks the complaint <em>Resolved</em>. The citizen is notified immediately via in-app alerts.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 3rem;">
+    <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 1rem;">
+      Get Started Now
+    </a>
+  </div>
+</div>
+{% endblock %}

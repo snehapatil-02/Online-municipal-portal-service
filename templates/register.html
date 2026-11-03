@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}शिरपूर नागरिक नोंदणी | Citizen Registration - Shirpur Warwade Municipal Council{% endblock %}
+
+{% block content %}
+<div style="max-width: 640px; margin: 2rem auto;">
+  <div class="card" style="box-shadow: var(--shadow-md); border-top: 4px solid var(--primary);">
+    <div class="card-header" style="text-align: center; display: block; padding: 1.75rem 1.5rem 1.25rem;">
+      <div style="font-size: 2.25rem; margin-bottom: 0.5rem;">🏛️</div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">शिरपूर वरवाडे नागरिक नोंदणी</h2>
+      <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem;">Shirpur Warwade Municipal Citizen Account</div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.45rem; line-height: 1.5;">
+        नोंदणी करा व आपल्या परिसरातील नागरी समस्या (रस्ते, पाणी, स्वच्छता, पथदिवे) थेट नगरपरिषदेकडे नोंदवून जलद निवारण मिळवा.
+      </p>
+    </div>
+
+    <!-- Official Real Data Notice -->
+    <div style="margin: 0 1.5rem; padding: 0.75rem 1rem; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); font-size: 0.82rem; color: #166534; display: flex; align-items: center; gap: 0.5rem;">
+      <span>✅</span>
+      <span><strong>अधिकृत नागरी पोर्टल:</strong> कृपया आपली खरी माहिती भरा. आपला संपर्क क्रमांक व प्रभाग (वॉर्ड) संबंधित नगरपरिषद विभागाकडे तक्रार निवारणासाठी वापरला जातो.</span>
+    </div>
+
+    <div class="card-body">
+      <form id="registerForm" method="POST" action="{{ url_for('auth.register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="full_name">
+            पूर्ण नाव / Full Legal Name <span class="required">*</span>
+          </label>
+          <input type="text" id="full_name" name="full_name" class="form-control" placeholder="उदा. राहुल दीपक पाटील / Rahul D. Patil" value="{{ full_name or '' }}" required minlength="2">
+          <div class="form-help">Enter your real full name as per Aadhaar or official ID</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <!-- Email Address -->
+          <div class="form-group">
+            <label class="form-label" for="email">
+              ईमेल पत्ता / Email Address <span class="required">*</span>
+            </label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="rahul@example.com" value="{{ email or '' }}" required>
+            <div class="form-help">Used for portal login & updates</div>
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="form-group">
+            <label class="form-label" for="mobile">
+              मोबाईल नंबर / Mobile (10-Digit) <span class="required">*</span>
+            </label>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <span style="background: #e2e8f0; padding: 0.55rem 0.65rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.88rem; color: #334155;">+91</span>
+              <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="9823012345" value="{{ mobile or '' }}" required pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" maxlength="10">
+            </div>
+            <div class="form-help">10 digits starting with 6, 7, 8, or 9</div>
+          </div>
+        </div>
+
+        <!-- Ward / Prabhag Selection -->
+        <div class="form-group">
+          <label class="form-label" for="ward">
+            शिरपूर प्रभाग / वॉर्ड निवडा (Ward / Locality) <span class="required">*</span>
+          </label>
+          <select id="ward" name="ward" class="form-control" required>
+            <option value="">-- प्रभाग / परिसर निवडा (Select Your Shirpur Ward) --</option>
+            {% for w in wards %}
+              <option value="{{ w }}" {% if ward == w %}selected{% endif %}>{{ w }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-help">Helps municipal field officers immediately identify your neighborhood</div>
+        </div>
+
+        <!-- Residential Address & Pincode -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="address">
+              शिरपूर स्थानिक पत्ता (Street Address / Landmark) <span class="required">*</span>
+            </label>
+            <input type="text" id="address" name="address" class="form-control" placeholder="उदा. घर क्र. १२, निमझरी नाका जवळ, शिरपूर" value="{{ address or '' }}" required minlength="5">
+            <div class="form-help">House/Flat No., Road name, Colony in Shirpur</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pincode">पिनकोड (Pincode)</label>
+            <input type="text" id="pincode" name="pincode" class="form-control" value="{{ pincode or '425405' }}" readonly style="background-color: #f8fafc; font-weight: 600;">
+            <div class="form-help">Shirpur Town: 425405</div>
+          </div>
+        </div>
+
+        <!-- Passwords -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="regPassword">पासवर्ड / Password <span class="required">*</span></label>
+            <input type="password" id="regPassword" name="password" class="form-control" placeholder="किमान ६ अक्षरे (Min 6 chars)" required minlength="6">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">पासवर्ड पुष्टी / Confirm Password <span class="required">*</span></label>
+            <input type="password" id="regConfirmPassword" name="confirm_password" class="form-control" placeholder="पुन्हा पासवर्ड टाका" required minlength="6">
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 0.8rem; font-size: 1rem; font-weight: 600;">
+            नोंदणी पूर्ण करा (Create Real Account)
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer" style="text-align: center; font-size: 0.88rem;">
+      आधीपासून खाते आहे का? (Already registered?) <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: var(--primary);">येथे साइन इन करा (Sign In)</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

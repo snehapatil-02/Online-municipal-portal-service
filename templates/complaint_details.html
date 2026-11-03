@@ -1,0 +1,337 @@
+{% extends 'base.html' %}
+
+{% block title %}Complaint {{ complaint.complaint_number }} - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+        <h2 style="font-family: monospace; color: var(--primary-dark); font-size: 1.6rem; margin: 0;">
+          {{ complaint.complaint_number }}
+        </h2>
+        <span class="badge {{ complaint.status|status_class }}">{{ complaint.status }}</span>
+        <span class="badge {{ complaint.priority|priority_class }}">{{ complaint.priority }} Priority</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        Registered on <strong>{{ complaint.created_at|datetime_format("%B %d, %Y at %I:%M %p") }}</strong>
+      </p>
+    </div>
+
+    <div>
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('admin.complaints') }}" class="btn btn-outline">&larr; Back to Admin Management</a>
+      {% else %}
+        <a href="{{ url_for('complaints.my_complaints') }}" class="btn btn-outline">&larr; Back to My Complaints</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Workflow Stepper -->
+<div class="card" style="padding: 1.5rem 2rem; margin-bottom: 1.75rem;">
+  <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 1.5rem; text-align: center;">
+    Municipal Resolution Lifecycle Workflow
+  </h4>
+  <ul class="stepper" style="margin: 1rem 0 0.5rem;">
+    <!-- Step 1: Submitted -->
+    {% set is_step1_done = complaint.status in ['Assigned', 'In Progress', 'Resolved'] %}
+    {% set is_step1_curr = complaint.status == 'Submitted' %}
+    <li class="step-item {% if is_step1_done %}completed{% elif is_step1_curr %}active{% endif %}">
+      <div class="step-circle">{% if is_step1_done %}✓{% else %}1{% endif %}</div>
+      <div class="step-title" style="{% if is_step1_curr or is_step1_done %}color: var(--secondary); font-weight: 700;{% endif %}">
+        1. Submitted
+      </div>
+      <small style="color: var(--text-muted); font-size: 0.75rem;">Grievance Logged</small>
+    </li>
+
+    <!-- Step 2: Assigned -->
+    {% set is_step2_done = complaint.status in ['In Progress', 'Resolved'] %}
+    {% set is_step2_curr = complaint.status == 'Assigned' %}
+    <li class="step-item {% if is_step2_done %}completed{% elif is_step2_curr %}active{% endif %}">
+      <div class="step-circle">{% if is_step2_done %}✓{% else %}2{% endif %}</div>
+      <div class="step-title" style="{% if is_step2_curr or is_step2_done %}color: var(--secondary); font-weight: 700;{% endif %}">
+        2. Assigned
+      </div>
+      <small style="color: var(--text-muted); font-size: 0.75rem;">Department Routed</small>
+    </li>
+
+    <!-- Step 3: In Progress -->
+    {% set is_step3_done = complaint.status == 'Resolved' %}
+    {% set is_step3_curr = complaint.status == 'In Progress' %}
+    <li class="step-item {% if is_step3_done %}completed{% elif is_step3_curr %}active{% endif %}">
+      <div class="step-circle">{% if is_step3_done %}✓{% else %}3{% endif %}</div>
+      <div class="step-title" style="{% if is_step3_curr or is_step3_done %}color: var(--secondary); font-weight: 700;{% endif %}">
+        3. In Progress
+      </div>
+      <small style="color: var(--text-muted); font-size: 0.75rem;">Field Work Active</small>
+    </li>
+
+    <!-- Step 4: Resolved -->
+    {% set is_step4_done = complaint.status == 'Resolved' %}
+    <li class="step-item {% if is_step4_done %}completed{% endif %}">
+      <div class="step-circle">{% if is_step4_done %}✓{% else %}4{% endif %}</div>
+      <div class="step-title" style="{% if is_step4_done %}color: var(--status-resolved); font-weight: 700;{% endif %}">
+        4. Resolved
+      </div>
+      <small style="color: var(--text-muted); font-size: 0.75rem;">Closed & Verified</small>
+    </li>
+  </ul>
+</div>
+
+<!-- Main Details Grid -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: start;">
+
+  <!-- Left Column: Complaint Details & Timeline -->
+  <div>
+    <!-- Issue Overview Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ complaint.title }}</h3>
+        <span class="badge" style="background: #f1f5f9; color: var(--secondary);">{{ complaint.category }}</span>
+      </div>
+
+      <div class="card-body">
+        <div style="margin-bottom: 1.25rem;">
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.4rem;">
+            Description
+          </h4>
+          <p style="white-space: pre-line; line-height: 1.6; font-size: 0.95rem; color: var(--text-main);">
+            {{ complaint.description }}
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background-color: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Location</div>
+            <div style="font-weight: 600; font-size: 0.92rem; margin-top: 0.2rem;">📍 {{ complaint.location }}</div>
+          </div>
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Landmark</div>
+            <div style="font-weight: 500; font-size: 0.92rem; margin-top: 0.2rem;">{{ complaint.landmark or 'Not specified' }}</div>
+          </div>
+        </div>
+
+        <!-- Evidence Attachment Preview -->
+        {% if complaint.image_path %}
+          <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.6rem;">
+              Attached Evidence Photo
+            </h4>
+            <div style="max-width: 420px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+              <a href="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" target="_blank" title="Click to view full image">
+                <img src="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" alt="Complaint Photo" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
+              </a>
+            </div>
+            <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
+              Click image to open full-resolution attachment in new tab.
+            </small>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Status Audit Trail History Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Status History & Audit Trail</h3>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Updated By</th>
+                <th>Official Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for h in history %}
+                <tr>
+                  <td style="font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">
+                    {{ h.changed_at|datetime_format("%b %d, %Y %I:%M %p") }}
+                  </td>
+                  <td>
+                    <span class="badge {{ h.new_status|status_class }}">{{ h.new_status }}</span>
+                  </td>
+                  <td style="font-size: 0.88rem;">
+                    <strong>{{ h.changed_by_name }}</strong>
+                    <small style="color: var(--text-muted); text-transform: capitalize;">({{ h.changed_by_role }})</small>
+                  </td>
+                  <td style="font-size: 0.88rem; color: var(--text-main);">
+                    {{ h.remarks or 'No remarks recorded.' }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Meta Info & Admin Controls -->
+  <div>
+    <!-- Department & Assignment Info Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Assignment & Routing</h3>
+      </div>
+      <div class="card-body" style="font-size: 0.9rem;">
+        <div style="margin-bottom: 1rem;">
+          <small style="text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Department</small>
+          <div style="font-weight: 700; color: var(--secondary); margin-top: 0.2rem;">
+            {{ complaint.department_name or 'Unassigned' }}
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <small style="text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Assigned Officer</small>
+          <div style="font-weight: 600; margin-top: 0.2rem;">
+            {{ complaint.staff_name or 'Pending Officer Assignment' }}
+          </div>
+          {% if complaint.staff_email %}
+            <small style="color: var(--text-muted);">✉️ {{ complaint.staff_email }}</small>
+          {% endif %}
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <small style="text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Complainant Details</small>
+          <div style="font-weight: 600; margin-top: 0.2rem;">{{ complaint.citizen_name }}</div>
+          <small style="color: var(--text-muted); display: block;">✉️ {{ complaint.citizen_email }}</small>
+          <small style="color: var(--text-muted); display: block;">📞 {{ complaint.citizen_mobile }}</small>
+        </div>
+
+        <div>
+          <small style="text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Last Activity</small>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+            {{ complaint.updated_at|datetime_format("%b %d, %Y %I:%M %p") }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Action Panel (Visible to Admins only) -->
+    {% if current_user.role == 'admin' %}
+      <div class="card" style="border: 2px solid var(--primary-border); box-shadow: var(--shadow-md);">
+        <div class="card-header" style="background-color: var(--primary-bg);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>⚙️</span>
+            <h3 style="color: var(--primary-dark);">Admin Action Center</h3>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- 1. Update Status Form -->
+          <form method="POST" action="{{ url_for('admin.update_status', complaint_id=complaint.id) }}" style="margin-bottom: 1.5rem;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 0.5rem;">
+              Update Workflow Status
+            </h4>
+
+            <div class="form-group">
+              <label class="form-label" for="new_status">New Status <span class="required">*</span></label>
+              <select id="new_status" name="new_status" class="form-control" required>
+                <option value="Submitted" {% if complaint.status == 'Submitted' %}selected{% endif %}>Submitted</option>
+                <option value="Assigned" {% if complaint.status == 'Assigned' %}selected{% endif %}>Assigned</option>
+                <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="status_remarks">Official Remarks</label>
+              <textarea id="status_remarks" name="remarks" class="form-control" rows="2" placeholder="e.g. Field inspection completed. Asphalt patching scheduled for 3 PM."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-sm">
+              Update Status & Notify Citizen
+            </button>
+          </form>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1.25rem 0;">
+
+          <!-- 2. Assign Department & Staff Form -->
+          <form method="POST" action="{{ url_for('admin.assign', complaint_id=complaint.id) }}" style="margin-bottom: 1.5rem;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 0.5rem;">
+              Assign Department & Officer
+            </h4>
+
+            <div class="form-group">
+              <label class="form-label" for="assignDeptSelect">Department <span class="required">*</span></label>
+              <select id="assignDeptSelect" name="department_id" class="form-control" required>
+                <option value="">-- Choose Department --</option>
+                {% for dept in departments %}
+                  <option value="{{ dept.id }}" {% if complaint.department_id == dept.id %}selected{% endif %}>{{ dept.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="assignStaffSelect">Assign Officer (Optional)</label>
+              <select id="assignStaffSelect" name="staff_id" class="form-control">
+                <option value="">-- Unassigned / General Dept Pool --</option>
+                {% for staff in staff_members %}
+                  <option value="{{ staff.id }}" data-dept="{{ staff.department_id }}" {% if complaint.assigned_staff_id == staff.id %}selected{% endif %}>
+                    {{ staff.full_name }} ({{ staff.department_name }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="assign_remarks">Assignment Instructions</label>
+              <input type="text" id="assign_remarks" name="remarks" class="form-control" placeholder="e.g. Assigned to crew for immediate inspection">
+            </div>
+
+            <button type="submit" class="btn btn-outline-primary btn-block btn-sm">
+              Assign to Department
+            </button>
+          </form>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1.25rem 0;">
+
+          <!-- 3. Reclassify Priority & Category Form -->
+          <form method="POST" action="{{ url_for('admin.update_details', complaint_id=complaint.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 0.5rem;">
+              Adjust Priority & Category
+            </h4>
+
+            <div class="form-group">
+              <label class="form-label" for="edit_priority">Priority</label>
+              <select id="edit_priority" name="priority" class="form-control">
+                {% for p in priorities %}
+                  <option value="{{ p }}" {% if complaint.priority == p %}selected{% endif %}>{{ p }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit_category">Category</label>
+              <select id="edit_category" name="category" class="form-control">
+                {% for c in categories %}
+                  <option value="{{ c }}" {% if complaint.category == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="details_remarks">Reason for Modification</label>
+              <input type="text" id="details_remarks" name="remarks" class="form-control" placeholder="e.g. Escalated due to public hazard">
+            </div>
+
+            <button type="submit" class="btn btn-outline btn-block btn-sm">
+              Update Classification
+            </button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

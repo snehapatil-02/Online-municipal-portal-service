@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}500 Internal Server Error - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 560px; margin: 3rem auto; text-align: center;">
+  <div class="card" style="padding: 2.5rem 1.5rem;">
+    <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🛠️</div>
+    <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">500 - Server Encountered an Error</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+      {{ description or "An internal municipal server error occurred. Our engineering operations team has been notified." }}
+    </p>
+    <div style="display: flex; justify-content: center; gap: 1rem;">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Return Home</a>
+      <a href="{{ url_for('contact') }}" class="btn btn-outline">Civic Help Desk</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

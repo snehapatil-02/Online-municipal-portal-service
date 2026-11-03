@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}तक्रार नोंदवा | Submit Complaint - Shirpur Warwade Municipal Council{% endblock %}
+
+{% block content %}
+<div style="max-width: 820px; margin: 1.5rem auto;">
+  <div class="card" style="box-shadow: var(--shadow-md); border-top: 4px solid var(--primary);">
+    <div class="card-header">
+      <div>
+        <h2 data-i18n="submit_heading">शिरपूर नागरी तक्रार नोंदवा (Submit Municipal Service Request)</h2>
+        <small style="color: var(--text-muted);" data-i18n="submit_subheading">शिरपूर वरवाडे नगरपरिषदेच्या संबंधित विभागाकडे समस्या नोंदवून प्रत्यक्ष निवारण मिळवा</small>
+      </div>
+      <a href="{{ url_for('citizen.dashboard') }}" class="btn btn-outline btn-sm">&larr; Back</a>
+    </div>
+
+    <div class="card-body">
+      <form id="complaintForm" method="POST" action="{{ url_for('complaints.submit') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Complaint Title -->
+        <div class="form-group">
+          <label class="form-label" for="title"><span data-i18n="label_title">तक्रारीचा विषय / Complaint Title</span> <span class="required">*</span></label>
+          <input type="text" id="title" name="title" class="form-control" placeholder="उदा. करवंद नाक्याजवळ रस्त्यावर खोल खड्डा पडला आहे" data-i18n-placeholder="placeholder_title" value="{{ title or '' }}" required minlength="5" maxlength="120">
+          <div class="form-help" data-i18n="help_title">Provide a concise, descriptive title (minimum 5 characters)</div>
+        </div>
+
+        <!-- Category & Priority Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div class="form-group">
+            <label class="form-label" for="category"><span data-i18n="label_category">समस्येचा विभाग / Municipal Category</span> <span class="required">*</span></label>
+            <select id="category" name="category" class="form-control" required>
+              <option value="" data-i18n="select_category">-- विभाग निवडा (Select Municipal Category) --</option>
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if category == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-help" data-i18n="help_category">Automatically routes to the appropriate municipal department</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="priority"><span data-i18n="label_priority">प्राधान्य पातळी / Priority Level</span> <span class="required">*</span></label>
+            <select id="priority" name="priority" class="form-control" required>
+              {% for pri in priorities %}
+                <option value="{{ pri }}" {% if (priority or 'Medium') == pri %}selected{% endif %}>{{ pri }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-help" data-i18n="help_priority">Select 'Urgent' for immediate public safety hazards</div>
+          </div>
+        </div>
+
+        <!-- Shirpur Ward Selection -->
+        <div class="form-group">
+          <label class="form-label" for="ward">शिरपूर प्रभाग / वॉर्ड (Ward / Locality) <span class="required">*</span></label>
+          <select id="ward" name="ward" class="form-control" required>
+            <option value="">-- प्रभाग निवडा (Select Shirpur Ward) --</option>
+            {% for w in wards %}
+              <option value="{{ w }}" {% if ward == w %}selected{% endif %}>{{ w }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-help">Helps ward inspectors and maintenance crews reach the spot rapidly</div>
+        </div>
+
+        <!-- Location & Landmark -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div class="form-group">
+            <label class="form-label" for="location"><span data-i18n="label_location">अचूक रस्ता किंवा गल्ली / Exact Street Address</span> <span class="required">*</span></label>
+            <input type="text" id="location" name="location" class="form-control" placeholder="उदा. करवंद नाका चौक, आर. सी. पटेल मुख्य रस्ता" data-i18n-placeholder="placeholder_location" value="{{ location or '' }}" required minlength="5">
+            <div class="form-help" data-i18n="help_location">Street name, crossroad, or area name in Shirpur</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="landmark"><span data-i18n="label_landmark">जवळची ओळख / Landmark</span></label>
+            <input type="text" id="landmark" name="landmark" list="shirpurLandmarksList" class="form-control" placeholder="उदा. निमझरी नाका जवळ / बस स्टँड मागे" data-i18n-placeholder="placeholder_landmark" value="{{ landmark or '' }}">
+            <datalist id="shirpurLandmarksList">
+              {% for lm in landmarks %}
+                <option value="{{ lm }}"></option>
+              {% endfor %}
+            </datalist>
+            <div class="form-help" data-i18n="help_landmark">Pick from suggestions or enter landmark to locate easily</div>
+          </div>
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="form-group">
+          <label class="form-label" for="description"><span data-i18n="label_description">तपशीलवार माहिती / Detailed Description</span> <span class="required">*</span></label>
+          <textarea id="description" name="description" class="form-control" rows="5" placeholder="समस्येचे स्वरूप, नुकसान, किती दिवसांपासून आहे, आणि नागरिकांची अडचण स्पष्टपणे लिहा..." data-i18n-placeholder="placeholder_description" required minlength="15">{{ description or '' }}</textarea>
+          <div class="form-help" data-i18n="help_description">Please be specific (minimum 15 characters). Accurate details accelerate municipal resolution.</div>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="form-group">
+          <label class="form-label" for="imageFile"><span data-i18n="label_photo">समस्येचा फोटो जोडा / Attach Photo Evidence (Optional)</span></label>
+          <input type="file" id="imageFile" name="image" class="form-control" accept="image/png, image/jpeg, image/jpg">
+          <div id="fileError" style="color: #dc2626; font-size: 0.8rem; margin-top: 0.35rem;"></div>
+          <div class="form-help" data-i18n="help_photo">Accepted formats: JPG, JPEG, PNG. Max file size: 5 MB. Visual evidence helps verify issues quickly.</div>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+          <button type="reset" class="btn btn-outline" data-i18n="btn_clear_form">Clear Form</button>
+          <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-weight: 600;" data-i18n="btn_submit_grievance">
+            नगरपरिषदेकडे तक्रार नोंदवा (Submit Grievance)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Municipal Services Catalog - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto;">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Civic Services Catalog</span>
+    <h1 style="margin-top: 0.5rem; font-size: 2.25rem;">Supported Municipal Complaint Categories</h1>
+    <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
+      Find the correct service department to report civic defects in your sector or ward.
+    </p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛣️</div>
+      <h3 style="margin-bottom: 0.5rem;">Road Damage & Potholes</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Pothole formation, asphalt subsidence, missing manhole rims, broken kerbstones, and damaged speed cushions.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Roads & Public Works</div>
+    </div>
+
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">💧</div>
+      <h3 style="margin-bottom: 0.5rem;">Water Supply Problems</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Drinking water supply disruptions, pipeline leaks, discolored or foul-smelling tap water, and low supply pressure.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Water Supply Division</div>
+    </div>
+
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">🌊</div>
+      <h3 style="margin-bottom: 0.5rem;">Drainage & Sewage</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Underground sewer blockages, sewage spilling onto residential streets, clogged stormwater gratings, and open drain hazards.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Drainage & Sewerage</div>
+    </div>
+
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">🗑️</div>
+      <h3 style="margin-bottom: 0.5rem;">Garbage & Sanitation</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Commercial dumpster overflow, missed doorstep collection, dumping on vacant plots, and unsanitary animal waste.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Sanitation & Solid Waste</div>
+    </div>
+
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">💡</div>
+      <h3 style="margin-bottom: 0.5rem;">Streetlight Outages</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Non-working sodium/LED fixtures, dark pedestrian zones, tilted lamp posts, and hazardous live wires dangling from poles.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Electrical Department</div>
+    </div>
+
+    <div class="card" style="padding: 1.75rem;">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">🌳</div>
+      <h3 style="margin-bottom: 0.5rem;">Public Parks & Property</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Broken children's swings, dangerous overhanging tree branches, damaged municipal fencing, and public park illumination.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">Handled by: Parks & Infrastructure</div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 3rem;">
+    {% if current_user and current_user.role == 'citizen' %}
+      <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 1rem;">
+        Submit a Complaint Now
+      </a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 1rem;">
+        Sign In to Lodge a Request
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

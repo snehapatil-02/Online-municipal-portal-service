@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Citizen Sign In - Smart City Connect{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 2rem auto;">
+  <div class="card" style="box-shadow: var(--shadow-md);">
+    <div class="card-header" style="text-align: center; display: block; padding: 1.5rem 1.5rem 1rem;">
+      <div style="font-size: 2.25rem; margin-bottom: 0.5rem;">🔑</div>
+      <h2>Citizen Portal Login</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem;">
+        Sign in to submit complaints and track resolutions
+      </p>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="e.g. citizen@smartcity.gov" value="{{ email or '' }}" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password <span class="required">*</span></label>
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <div style="margin-top: 1.75rem;">
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 0.75rem; font-size: 0.95rem; font-weight: 600;">
+            साइन इन करा (Sign In to Account)
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer" style="text-align: center; font-size: 0.88rem;">
+      खाते नाही का? (New Citizen?) <a href="{{ url_for('auth.register') }}" style="font-weight: 600; color: var(--primary);">येथे नवीन नोंदणी करा (Register)</a>
+      <div style="margin-top: 0.6rem; border-top: 1px solid var(--border-color); padding-top: 0.6rem; font-size: 0.82rem;">
+        नगरपरिषद अधिकारी व कर्मचारी? <a href="{{ url_for('auth.admin_login') }}">प्रशासकीय लॉगिन (Admin Portal) &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

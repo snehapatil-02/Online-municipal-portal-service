@@ -1,0 +1,561 @@
+{% extends 'base.html' %}
+
+{% block title %}Smart City Connect - Digital Municipal Service Request Portal{% endblock %}
+
+{% block content %}
+</div> <!-- Close container for full-width hero -->
+
+<!-- Hero Banner Section: Shirpur Warwade Municipal Council (Styled like sample) -->
+<section class="hero" id="shirpurHero">
+  <!-- Left / Right Carousel Arrow Buttons -->
+  <button type="button" class="hero-arrow hero-arrow-left" onclick="slideHero(-1)" aria-label="Previous Slide">‹</button>
+  <button type="button" class="hero-arrow hero-arrow-right" onclick="slideHero(1)" aria-label="Next Slide">›</button>
+
+  <div class="container hero-slider-container">
+    <!-- Slide 1: Transparent & Accountable Governance (Exact match to sample image) -->
+    <div class="hero-slide active" data-slide="0">
+      <div class="hero-content">
+        <div class="hero-council-tag">
+          🏛️ शिरपूर वरवाडे नगरपरिषद • धुळे
+        </div>
+        <h1 data-i18n="hero_title_1">Transparent & Accountable Governance</h1>
+        <p data-i18n="hero_desc_1">
+          Access RTI information, resolutions, budgets and audit reports — all publicly available for the citizens of Shirpur.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{{ url_for('about') }}" class="btn-hero-primary" data-i18n="hero_btn_rti">
+            View RTI Info &rarr;
+          </a>
+          <a href="{{ url_for('services') }}" class="btn-hero-secondary" data-i18n="hero_btn_budget">
+            Budget Report
+          </a>
+          {% if not current_user %}
+            <a href="{{ url_for('auth.login') }}" class="btn-hero-secondary">
+              🔑 Citizen Login
+            </a>
+          {% else %}
+            <a href="{{ url_for('complaints.submit') }}" class="btn-hero-primary" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+              📝 Submit Grievance
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Clean, Green & Smart Shirpur -->
+    <div class="hero-slide" data-slide="1">
+      <div class="hero-content">
+        <div class="hero-council-tag">
+          🌿 स्वच्छ व सुंदर शिरपूर मोहीम
+        </div>
+        <h1 data-i18n="hero_title_2">Clean, Green & Smart Shirpur</h1>
+        <p data-i18n="hero_desc_2">
+          Partnering with every citizen of Shirpur Warwade for zero-waste neighborhoods, 100% door-to-door waste collection, and rapid civic repairs.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{{ url_for('complaints.submit') }}" class="btn-hero-primary" data-i18n="hero_btn_sanitation">
+            Lodge Sanitation Grievance &rarr;
+          </a>
+          <a href="{{ url_for('services') }}" class="btn-hero-secondary" data-i18n="hero_btn_catalog">
+            Municipal Services Catalog
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: 24x7 Citizen Grievance Redressal -->
+    <div class="hero-slide" data-slide="2">
+      <div class="hero-content">
+        <div class="hero-council-tag">
+          ⚡ २४x७ जलद नागरी तक्रार निवारण
+        </div>
+        <h1 data-i18n="hero_title_3">Citizen-Centric Digital Municipal Services</h1>
+        <p data-i18n="hero_desc_3">
+          Report road potholes, drinking water leaks, and streetlight outages with photographic proof. Track resolution status in real time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{% if current_user %}{{ url_for('complaints.my_complaints') }}{% else %}{{ url_for('auth.login') }}{% endif %}" class="btn-hero-primary" data-i18n="hero_btn_track">
+            Track Grievance Status &rarr;
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn-hero-secondary" data-i18n="hero_btn_emergency">
+            Emergency Helpline
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Carousel Indicator Dots (matching bottom center of sample image) -->
+  <div class="hero-dots">
+    <span class="hero-dot active" onclick="setHeroSlide(0)"></span>
+    <span class="hero-dot" onclick="setHeroSlide(1)"></span>
+    <span class="hero-dot" onclick="setHeroSlide(2)"></span>
+  </div>
+</section>
+
+<!-- ===================================================================
+     LIVE UPDATES NEWS TICKER (Matches reference screenshot below hero)
+     =================================================================== -->
+<div class="live-ticker-wrap">
+  <div class="container">
+    <div class="live-ticker-card">
+      <div class="ticker-badge">
+        <span class="pulse-dot"></span> <span data-i18n="ticker_badge_label">LIVE UPDATES</span>
+      </div>
+      <div class="ticker-content">
+        <div class="ticker-track">
+          <span class="ticker-item" data-i18n="ticker_text_1">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — Shirpur Warwade Municipal Council.</span>
+          <span class="ticker-divider">•</span>
+          <span class="ticker-item" data-i18n="ticker_text_2">शिरपूर वरवाडे नगरपरिषद: स्वच्छ व सुंदर शहर मोहीम अंतर्गत ऑनलाइन तक्रार निवारण सेवा २४x७ सुरू.</span>
+          <span class="ticker-divider">•</span>
+          <span class="ticker-item" data-i18n="ticker_text_3">आपत्कालीन नागरी नियंत्रण कक्ष: ०२५६३-२२२१०० | टोल-फ्री क्रमांक: १८००-स्मार्ट-सिटी</span>
+          <span class="ticker-divider">•</span>
+          <span class="ticker-item">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — Shirpur Warwade Municipal Council.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top: 1rem;">
+
+  <!-- Live Municipal Counters -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3.5rem;">
+    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #2563eb;">
+      <div style="font-size: 2.2rem; background: #eff6ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">📝</div>
+      <div>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary); line-height: 1;">{{ stats.total }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_total_complaints">Civic Complaints Logged</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #16a34a;">
+      <div style="font-size: 2.2rem; background: #dcfce7; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">✅</div>
+      <div>
+        <div style="font-size: 2rem; font-weight: 800; color: #16a34a; line-height: 1;">{{ stats.resolved }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_resolved_complaints">Resolved & Closed</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #f59e0b;">
+      <div style="font-size: 2.2rem; background: #fef3c7; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏢</div>
+      <div>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary); line-height: 1;">{{ stats.departments }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_active_departments">Active Municipal Depts</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #9333ea;">
+      <div style="font-size: 2.2rem; background: #f3e8ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏛️</div>
+      <div>
+        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">शिरपूर वरवाडे</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">धुळे जिल्हा • महाराष्ट्र</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       DEDICATED MULTILINGUAL CIVIC ASSISTANCE SECTION (MARATHI & HINDI)
+       =================================================================== -->
+  <section class="multilingual-section" id="citizenLanguageHub">
+    <div class="multilingual-header">
+      <div class="multilingual-badge" data-i18n="lang_section_badge">
+        🌐 MULTILINGUAL CIVIC ASSISTANCE
+      </div>
+      <h2 data-i18n="lang_section_title">
+        नागरिक भाषा सहाय्य मंच / Citizen Support in Your Preferred Language
+      </h2>
+      <p data-i18n="lang_section_desc">
+        नागरिकांच्या सुलभतेसाठी आणि आरामासाठी हे पोर्टल संपूर्ण मराठी व हिंदी भाषेत उपलब्ध आहे. आपल्या आवडीची भाषा निवडा व एका क्लिकवर संपूर्ण पोर्टल बदला.
+      </p>
+    </div>
+
+    <!-- Language Navigation Tabs -->
+    <div class="lang-tabs">
+      <button type="button" class="lang-tab-btn active" data-target="both" onclick="switchLangSectionTab('both')">
+        <span data-i18n="tab_both">🌐 दोन्ही भाषा पहा / View Both</span>
+      </button>
+      <button type="button" class="lang-tab-btn" data-target="marathi" onclick="switchLangSectionTab('marathi')">
+        <span>🚩 मराठी नागरी विभाग (Section 1)</span>
+      </button>
+      <button type="button" class="lang-tab-btn" data-target="hindi" onclick="switchLangSectionTab('hindi')">
+        <span>🚩 हिंदी नागरिक अनुभाग (Section 2)</span>
+      </button>
+    </div>
+
+    <!-- Dual Cards for Marathi and Hindi -->
+    <div class="lang-cards-grid">
+      
+      <!-- Section 1: Marathi (मराठी नागरी सहाय्य विभाग) -->
+      <article class="lang-civic-card marathi-theme" id="marathiSectionCard">
+        <div>
+          <span class="lang-card-pill">विभाग १ • मराठी भाषा सहाय्य</span>
+          <h3 data-i18n="marathi_card_title">नागरिक सुलभता व मराठी भाषा सहाय्य कक्ष</h3>
+          <p class="card-intro" data-i18n="marathi_card_intro">
+            आपल्या सोयीसाठी आणि सुलभतेसाठी स्मार्ट सिटी कनेक्ट पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या वॉर्डातील किंवा परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.
+          </p>
+
+          <div class="lang-feature-list">
+            <div class="lang-feature-row">
+              <div class="f-icon">📝</div>
+              <div>
+                <h4 data-i18n="marathi_f1_title">जलद तक्रार नोंदणी</h4>
+                <p data-i18n="marathi_f1_desc">कोणत्याही कागदपत्रांशिवाय अवघ्या २ मिनिटांत फोटो, पत्ता आणि समस्येचे स्वरूप जोडून तक्रार नोंदवा.</p>
+              </div>
+            </div>
+
+            <div class="lang-feature-row">
+              <div class="f-icon">🔍</div>
+              <div>
+                <h4 data-i18n="marathi_f2_title">थेट स्थिती ट्रॅकिंग (Live Status)</h4>
+                <p data-i18n="marathi_f2_desc">तक्रार कोणत्या विभागात प्रलंबित आहे, कोणता अधिकारी काम करत आहे याची संपूर्ण माहिती २४x७ ऑनलाइन पहा.</p>
+              </div>
+            </div>
+
+            <div class="lang-feature-row">
+              <div class="f-icon">📞</div>
+              <div>
+                <h4 data-i18n="marathi_f3_title">नागरी हेल्पलाईन व संपर्क</h4>
+                <p data-i18n="marathi_f3_desc">महानगरपालिका टोल-फ्री क्रमांक १८००-स्मार्ट-सिटी आणि वॉर्ड नियंत्रण कक्ष सतत आपल्या सेवेत हजर.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lang-card-actions">
+          <button type="button" class="btn-lang-action primary-mr" onclick="setLanguage('mr')">
+            🚩 मराठीत पोर्टल वापरा
+          </button>
+          {% if current_user and current_user.role == 'citizen' %}
+            <a href="{{ url_for('complaints.submit') }}" class="btn-lang-action outline-light">
+              📝 नवी तक्रार नोंदवा
+            </a>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn-lang-action outline-light">
+              🔑 नागरिक लॉगिन
+            </a>
+          {% endif %}
+          <a href="{{ url_for('contact') }}" class="btn-lang-action outline-light">
+            📞 मदत निर्देशिका
+          </a>
+        </div>
+      </article>
+
+      <!-- Section 2: Hindi (हिंदी नागरिक सहायता अनुभाग) -->
+      <article class="lang-civic-card hindi-theme" id="hindiSectionCard">
+        <div>
+          <span class="lang-card-pill">विभाग २ • हिंदी नागरिक सहायता</span>
+          <h3 data-i18n="hindi_card_title">नागरिक सुविधा एवं हिंदी भाषा सहायता केंद्र</h3>
+          <p class="card-intro" data-i18n="hindi_card_intro">
+            सभी नागरिकों की सहूलियत और आराम के लिए स्मार्ट सिटी कनेक्ट पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले या सेक्टर की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।
+          </p>
+
+          <div class="lang-feature-list">
+            <div class="lang-feature-row">
+              <div class="f-icon">📝</div>
+              <div>
+                <h4 data-i18n="hindi_f1_title">सरल ऑनलाइन शिकायत</h4>
+                <p data-i18n="hindi_f1_desc">बिना किसी कतार या कार्यालय गए, फोटो और सही पते के साथ मात्र 2 मिनट में अपनी शिकायत ऑनलाइन दर्ज करें।</p>
+              </div>
+            </div>
+
+            <div class="lang-feature-row">
+              <div class="f-icon">🔍</div>
+              <div>
+                <h4 data-i18n="hindi_f2_title">लाइव स्टेटस ट्रैकिंग</h4>
+                <p data-i18n="hindi_f2_desc">अपनी शिकायत की वास्तविक प्रगति, संबंधित विभाग और क्षेत्रीय अधिकारी की जांच रिपोर्ट कभी भी ऑनलाइन देखें।</p>
+              </div>
+            </div>
+
+            <div class="lang-feature-row">
+              <div class="f-icon">📞</div>
+              <div>
+                <h4 data-i18n="hindi_f3_title">24x7 हेल्पलाइन व सहायता</h4>
+                <p data-i18n="hindi_f3_desc">नगर निगम टोल-फ्री हेल्पलाइन 1800-SMART-CITY और आपातकालीन सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lang-card-actions">
+          <button type="button" class="btn-lang-action primary-hi" onclick="setLanguage('hi')">
+            🚩 हिंदी में पोर्टल देखें
+          </button>
+          {% if current_user and current_user.role == 'citizen' %}
+            <a href="{{ url_for('complaints.submit') }}" class="btn-lang-action outline-light">
+              📝 नई शिकायत दर्ज करें
+            </a>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn-lang-action outline-light">
+              🔑 नागरिक साइन इन
+            </a>
+          {% endif %}
+          <a href="{{ url_for('contact') }}" class="btn-lang-action outline-light">
+            📞 हेल्पलाइन संपर्क
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Visual Complaint Lifecycle Workflow -->
+  <section style="margin-bottom: 4rem;">
+    <div style="text-align: center; max-width: 650px; margin: 0 auto 2.5rem;">
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;" data-i18n="workflow_eyebrow">Workflow Transparency</span>
+      <h2 style="font-size: 1.85rem; margin-top: 0.4rem;" data-i18n="workflow_title">The 4-Step Municipal Resolution Lifecycle</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="workflow_desc">
+        Every service grievance follows an auditable, timestamped workflow from citizen submission to on-ground municipal rectification.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--status-submitted);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <span style="font-size: 1.5rem;">📝</span>
+          <span class="badge status-submitted">Step 1</span>
+        </div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="step1_title">1. Submitted</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);" data-i18n="step1_desc">
+          Citizen files an issue online with photographic evidence, street location, and category. A unique tracking reference number is generated instantly.
+        </p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--status-assigned);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <span style="font-size: 1.5rem;">🏢</span>
+          <span class="badge status-assigned">Step 2</span>
+        </div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="step2_title">2. Assigned</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);" data-i18n="step2_desc">
+          Municipal central administration inspects the priority and routes the grievance to the dedicated department (Roads, Water, Sanitation, Electrical).
+        </p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--status-in-progress);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <span style="font-size: 1.5rem;">🔧</span>
+          <span class="badge status-in-progress">Step 3</span>
+        </div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="step3_title">3. In Progress</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);" data-i18n="step3_desc">
+          Field repair crews and specialized contractors are deployed to the site. Operational remarks and status progress updates are recorded in real-time.
+        </p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--status-resolved);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <span style="font-size: 1.5rem;">✅</span>
+          <span class="badge status-resolved">Step 4</span>
+        </div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="step4_title">4. Resolved</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);" data-i18n="step4_desc">
+          Work is inspected and certified complete. Citizen receives instant in-app resolution notification with detailed administrative remarks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Categories -->
+  <section style="margin-bottom: 4rem;">
+    <div style="text-align: center; max-width: 650px; margin: 0 auto 2.5rem;">
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;" data-i18n="services_eyebrow">Service Catalog</span>
+      <h2 style="font-size: 1.85rem; margin-top: 0.4rem;" data-i18n="services_title">What Can You Report?</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="services_desc">
+        Comprehensive coverage of urban services managed by your local Municipal Corporation.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-box">🛣️</div>
+        <h3 data-i18n="cat_roads_title">Road Damage & Potholes</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_roads_desc">
+          Report hazardous potholes, damaged asphalt, missing road dividers, and broken speed breakers.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">💧</div>
+        <h3 data-i18n="cat_water_title">Water Supply Problems</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_water_desc">
+          Report burst drinking water mains, contaminated tap supply, low distribution pressure, and leaking valves.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🗑️</div>
+        <h3 data-i18n="cat_garbage_title">Garbage & Sanitation</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_garbage_desc">
+          Report uncollected commercial dumpsters, roadside garbage piles, missed door-to-door waste pickups, and dead animals.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🌊</div>
+        <h3 data-i18n="cat_drainage_title">Drainage & Sewerage</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_drainage_desc">
+          Report overflowing sewer lines, clogged storm drains causing street waterlogging, and missing manhole covers.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">💡</div>
+        <h3 data-i18n="cat_lights_title">Streetlight Outages</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_lights_desc">
+          Report dark street poles, blinking bulbs, damaged control boxes, and exposed municipal wiring.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🌳</div>
+        <h3 data-i18n="cat_parks_title">Parks & Public Property</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cat_parks_desc">
+          Report broken playground swings, fallen tree branches blocking sidewalks, damaged park benches, and civic vandalism.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key System Capabilities -->
+  <section style="margin-bottom: 4rem;">
+    <div style="background-color: var(--primary-bg); border: 1px solid var(--primary-border); border-radius: var(--radius-lg); padding: 3rem 2.5rem;">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 2.5rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase;">Key Platform Capabilities</span>
+        <h2 style="font-size: 1.85rem; margin-top: 0.4rem; color: var(--primary-dark);">Built for Accountable Municipal Service</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <div style="font-size: 1.8rem; margin-bottom: 0.75rem;">📸</div>
+          <h4 style="margin-bottom: 0.5rem;">Photographic Evidence</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Upload photos of the civic defect. Securely stored and served only to assigned field officers and authenticated citizens.
+          </p>
+        </div>
+
+        <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <div style="font-size: 1.8rem; margin-bottom: 0.75rem;">🔍</div>
+          <h4 style="margin-bottom: 0.5rem;">Real-Time Status Tracking</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Check your complaint's progress at any hour using its reference code without visiting municipal ward offices in person.
+          </p>
+        </div>
+
+        <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <div style="font-size: 1.8rem; margin-bottom: 0.75rem;">🏛️</div>
+          <h4 style="margin-bottom: 0.5rem;">Centralized Administration</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Municipal officers prioritize urgent requests, assign departments, track staff performance, and log verifiable audit trails.
+          </p>
+        </div>
+
+        <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <div style="font-size: 1.8rem; margin-bottom: 0.75rem;">🔔</div>
+          <h4 style="margin-bottom: 0.5rem;">In-App Citizen Alerts</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Receive immediate notifications whenever status changes or when administrative inspection remarks are submitted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section style="margin-bottom: 4rem;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <div class="card" style="padding: 2rem;">
+        <h3 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>👥</span> Benefits for Citizens
+        </h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem;">
+          <li>✔️ <strong>No Paperwork:</strong> Eliminate physical ward office visits and manual paper registration forms.</li>
+          <li>✔️ <strong>Transparent Tracking:</strong> Complete timeline of which officer or department is handling the issue.</li>
+          <li>✔️ <strong>Photo Verification:</strong> Attach photos showing exact location and severity of the defect.</li>
+          <li>✔️ <strong>Privacy Protected:</strong> Your complaints and profile are strictly isolated and never shown to other users.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 2rem;">
+        <h3 style="color: var(--secondary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>🏛️</span> Benefits for Municipal Authorities
+        </h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem;">
+          <li>✔️ <strong>Centralized Visibility:</strong> Real-time dashboard showing unassigned, high-priority, and aging complaints.</li>
+          <li>✔️ <strong>Efficient Resource Allocation:</strong> Dispatch specialized department crews according to issue type.</li>
+          <li>✔️ <strong>Audit & Accountability:</strong> Timestamped history prevents misplaced grievances or unaccountable delays.</li>
+          <li>✔️ <strong>Data-Driven Planning:</strong> Analyze complaint frequency across wards to plan civic capital improvements.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions (Accordion) -->
+  <section style="margin-bottom: 4rem;">
+    <div style="text-align: center; max-width: 650px; margin: 0 auto 2rem;">
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Help & Support</span>
+      <h2 style="font-size: 1.85rem; margin-top: 0.4rem;">Frequently Asked Questions</h2>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="faq-item active">
+        <div class="faq-question">
+          <span>How do I track my submitted complaint?</span>
+          <span>▾</span>
+        </div>
+        <div class="faq-answer">
+          Once you submit an issue, a unique reference ID (e.g. SCC-20261010-ABCD) is generated. You can check the complete status, assigned department, and audit history anytime under the "My Complaints" tab in your citizen dashboard.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What formats and file sizes are supported for photo evidence?</span>
+          <span>▾</span>
+        </div>
+        <div class="faq-answer">
+          You can attach pictures in JPG, JPEG, or PNG formats up to 5 MB per file. Uploaded photos are verified and securely hosted to prevent unauthorized access.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Who has access to my complaint details?</span>
+          <span>▾</span>
+        </div>
+        <div class="faq-answer">
+          Your complaint details and images are private. Only you (the submitting citizen) and authorized municipal administration staff assigned to resolve the issue can access them.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What happens if my issue was marked resolved but the problem persists?</span>
+          <span>▾</span>
+        </div>
+        <div class="faq-answer">
+          Municipal administrators have the capability to reopen resolved tickets with a formal reason, moving them back into "In Progress" for further crew re-inspection.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Banner -->
+  <section style="background: linear-gradient(135deg, var(--secondary), #1e293b); color: #ffffff; border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; margin-bottom: 3rem;">
+    <h2 style="color: #ffffff; font-size: 2rem; margin-bottom: 1rem;">Ready to improve your neighborhood?</h2>
+    <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto 2rem; font-size: 1.05rem;">
+      Register in under a minute and start collaborating with municipal departments to build a cleaner, smarter city.
+    </p>
+    <div>
+      {% if not current_user %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 1rem;">Create Citizen Account</a>
+      {% else %}
+        <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 1rem;">Submit a Service Request</a>
+      {% endif %}
+    </div>
+  </section>
+
+{% endblock %}

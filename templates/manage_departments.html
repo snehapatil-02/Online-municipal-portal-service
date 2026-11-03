@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Municipal Departments - Admin{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h2>Municipal Departments & Staff Directory</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Configure municipal divisions, manage operational statuses, and assign field officers.
+    </p>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline">
+    &larr; Admin Dashboard
+  </a>
+</div>
+
+<!-- Top Section: 2 columns - Add Department & Add Staff Forms -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+
+  <!-- Form 1: Add New Department -->
+  <div class="card">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>🏢</span>
+        <h3>Add Municipal Department</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('departments.add') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label class="form-label" for="dept_name">Department Name <span class="required">*</span></label>
+          <input type="text" id="dept_name" name="name" class="form-control" placeholder="e.g. Public Health and Pest Control" required minlength="3">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="dept_desc">Scope & Description</label>
+          <textarea id="dept_desc" name="description" class="form-control" rows="2" placeholder="Brief outline of civic responsibilities and operational mandate"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          ➕ Register Department
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Form 2: Add Department Staff -->
+  <div class="card">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>👷</span>
+        <h3>Add Department Staff / Field Officer</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('departments.add_staff') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label class="form-label" for="staff_name">Officer Full Name <span class="required">*</span></label>
+          <input type="text" id="staff_name" name="full_name" class="form-control" placeholder="e.g. Inspector Ramesh Chawla" required minlength="2">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="staff_email">Official Email <span class="required">*</span></label>
+            <input type="email" id="staff_email" name="email" class="form-control" placeholder="ramesh@smartcity.gov" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="staff_phone">Phone / Mobile</label>
+            <input type="tel" id="staff_phone" name="phone" class="form-control" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="staff_dept">Assigned Department <span class="required">*</span></label>
+          <select id="staff_dept" name="department_id" class="form-control" required>
+            <option value="">-- Select Department --</option>
+            {% for d in departments %}
+              {% if d.active %}
+                <option value="{{ d.id }}">{{ d.name }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          ➕ Register Staff Member
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- Departments List Table -->
+<div class="card" style="margin-bottom: 2rem;">
+  <div class="card-header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span>🏛️</span>
+      <h3>Registered Municipal Departments ({{ departments|length }})</h3>
+    </div>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Department Name</th>
+            <th>Description</th>
+            <th>Officers Assigned</th>
+            <th>Status</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in departments %}
+            <tr>
+              <td>
+                <strong style="color: var(--secondary); font-size: 0.95rem;">{{ d.name }}</strong>
+              </td>
+              <td style="font-size: 0.88rem; color: var(--text-muted); max-width: 400px;">
+                {{ d.description or 'No description provided.' }}
+              </td>
+              <td>
+                {% set staff_count = staff_members|selectattr('department_id', 'equalto', d.id)|list|length %}
+                <span class="badge" style="background: #e2e8f0; color: var(--secondary);">
+                  {{ staff_count }} staff
+                </span>
+              </td>
+              <td>
+                {% if d.active %}
+                  <span class="badge" style="background-color: #dcfce7; color: var(--status-resolved);">Active</span>
+                {% else %}
+                  <span class="badge" style="background-color: #fee2e2; color: #dc2626;">Inactive</span>
+                {% endif %}
+              </td>
+              <td style="text-align: right; white-space: nowrap;">
+                <form method="POST" action="{{ url_for('departments.toggle', dept_id=d.id) }}" style="display: inline;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Toggle status for department {{ d.name }}?');">
+                    {% if d.active %}Deactivate{% else %}Activate{% endif %}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Staff Directory Table -->
+<div class="card">
+  <div class="card-header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span>👥</span>
+      <h3>Department Staff & Field Officers ({{ staff_members|length }})</h3>
+    </div>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Officer Name</th>
+            <th>Department</th>
+            <th>Contact Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in staff_members %}
+            <tr>
+              <td>
+                <strong style="font-size: 0.92rem; color: var(--secondary);">{{ s.full_name }}</strong>
+              </td>
+              <td style="font-size: 0.88rem;">{{ s.department_name }}</td>
+              <td style="font-size: 0.88rem; color: var(--text-muted);">{{ s.email }}</td>
+              <td style="font-size: 0.88rem; color: var(--text-muted);">{{ s.phone or 'N/A' }}</td>
+              <td>
+                {% if s.active %}
+                  <span class="badge" style="background-color: #dcfce7; color: var(--status-resolved);">On Duty</span>
+                {% else %}
+                  <span class="badge" style="background-color: #fee2e2; color: #dc2626;">Inactive</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
