@@ -8,6 +8,7 @@ from routes.utils import generate_csrf_token, validate_csrf
 from services.auth_service import get_user_by_id
 from services.notification_service import get_unread_notification_count
 from services.complaint_service import CATEGORIES
+from site_info import SITE
 
 def create_app(config_class=Config):
     """Application factory for Smart City Connect."""
@@ -49,6 +50,10 @@ def create_app(config_class=Config):
             'unread_notifications_count': g.unread_notifs if hasattr(g, 'unread_notifs') else 0,
             'all_categories': CATEGORIES
         }
+
+    @app.context_processor
+    def inject_site_info():
+        return {"site": SITE}
 
     # Custom Jinja Template Filters
     @app.template_filter('datetime_format')

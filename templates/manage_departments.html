@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Manage Municipal Departments - Admin{% endblock %}
+{% block title %}Manage Departments - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
@@ -67,12 +67,12 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <div class="form-group">
             <label class="form-label" for="staff_email">Official Email <span class="required">*</span></label>
-            <input type="email" id="staff_email" name="email" class="form-control" placeholder="ramesh@smartcity.gov" required>
+            <input type="email" id="staff_email" name="email" class="form-control" placeholder="name@example.com" required>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="staff_phone">Phone / Mobile</label>
-            <input type="tel" id="staff_phone" name="phone" class="form-control" placeholder="+91 98765 43210">
+            <input type="tel" id="staff_phone" name="phone" class="form-control" placeholder="+91 98230 00000">
           </div>
         </div>
 

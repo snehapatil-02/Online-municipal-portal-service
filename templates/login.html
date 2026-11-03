@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Citizen Sign In - Smart City Connect{% endblock %}
+{% block title %}Citizen Sign In - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 480px; margin: 2rem auto;">
@@ -19,7 +19,7 @@
 
         <div class="form-group">
           <label class="form-label" for="email">Email Address <span class="required">*</span></label>
-          <input type="email" id="email" name="email" class="form-control" placeholder="e.g. citizen@smartcity.gov" value="{{ email or '' }}" required autofocus>
+          <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" value="{{ email or '' }}" required autofocus>
         </div>
 
         <div class="form-group">

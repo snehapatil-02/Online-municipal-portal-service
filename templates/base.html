@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}शिरपूर वरवाडे नगरपरिषद | Shirpur Warwade Municipal Council{% endblock %}</title>
+  <title>{% block title %}{{ site.council_name_mr }}{% endblock %}</title>
   <!-- Google Fonts: Playfair Display for majestic serif headings, plus Inter and Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,9 +23,7 @@
         <span>महाराष्ट्र शासन • नगरविकास विभाग | Government of Maharashtra</span>
       </div>
       <div class="gov-top-right">
-        <span class="helpline-top">📞 २४x७ नियंत्रण कक्ष: <strong>०२५६३-२५५०१३</strong></span>
-        <span class="divider-v">|</span>
-        <span class="tollfree-top">टोल-फ्री: <strong>1800-233-5013</strong></span>
+        <span class="helpline-top">📞 २४x७ नियंत्रण कक्ष / Helpline: <strong>{{ site.helpline }}</strong></span>
       </div>
     </div>
   </div>
@@ -36,8 +34,8 @@
       <a href="{{ url_for('index') }}" class="brand-link">
         <div class="brand-icon">🏛️</div>
         <div class="brand-text">
-          <h1 data-i18n="brand_title">शिरपूर वरवाडे नगरपरिषद</h1>
-          <small data-i18n="brand_subtitle">Shirpur Warwade Municipal Council • जिल्हा धुळे</small>
+          <h1 lang="mr">{{ site.council_name_mr }}</h1>
+          <small>{{ site.council_name_en }}, {{ site.district }}</small>
         </div>
       </a>
 
@@ -51,7 +49,7 @@
         <!-- Corporation Dropdown -->
         <div class="nav-dropdown">
           <a href="{{ url_for('about') }}" class="dropdown-trigger {% if request.endpoint == 'about' %}active{% endif %}">
-            <span>🏛️</span> <span data-i18n="nav_corp">Corporation</span> <span class="caret">▾</span>
+            <span>🏛️</span> <span data-i18n="nav_corp">Municipal Council</span> <span class="caret">▾</span>
           </a>
           <div class="dropdown-content">
             <a href="{{ url_for('about') }}">About Council (माहिती)</a>
@@ -108,7 +106,6 @@
           <div class="dropdown-content">
             <a href="{{ url_for('contact') }}">Emergency Control Room</a>
             <a href="{{ url_for('contact') }}">Department Helplines</a>
-            <a href="{{ url_for('download_zip') }}">Project Documentation</a>
           </div>
         </div>
 
@@ -184,12 +181,12 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>शिरपूर वरवाडे नगरपरिषद</h4>
+          <h4>{{ site.council_name_mr }}</h4>
           <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem;">
-            शिरपूर शहरातील सर्व नागरिकांसाठी पारदर्शक, गतिमान व डिजिटल नागरी सेवा व तक्रार निवारण पोर्टल.
+            {{ site.taluka }} शहरातील सर्व नागरिकांसाठी पारदर्शक, गतिमान व डिजिटल नागरी सेवा व तक्रार निवारण पोर्टल.
           </p>
           <div style="font-size: 0.82rem; color: #94a3b8;">
-            🏛️ प्रशासकीय भवन, सुभाष रोड, शिरपूर, जि. धुळे &ndash; 425405
+            🏛️ {{ site.address }}, {{ site.taluka }}, {{ site.district }} &ndash; {{ site.pincode }}
           </div>
         </div>
 
@@ -209,26 +206,25 @@
             <li><a href="{{ url_for('auth.admin_login') }}">Municipal Admin Login</a></li>
             <li><a href="{{ url_for('about') }}">About Council (माहिती)</a></li>
             <li><a href="{{ url_for('contact') }}">Department Directory (संपर्क)</a></li>
-            <li><a href="{{ url_for('download_zip') }}" style="color: #60a5fa; font-weight: 600;">📥 Download Project ZIP</a></li>
           </ul>
         </div>
 
         <div>
           <h4 data-i18n="footer_help_title">नागरी मदत व हेल्पलाईन</h4>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_tollfree">
-            📞 नागरी दूरध्वनी: <strong>02563-255013</strong> / <strong>1800-233-5013</strong>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
+            📞 नागरी दूरध्वनी: <strong>{{ site.helpline }}</strong>
           </p>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_email">
-            ✉️ ईमेल: <strong>contact@shirpurmc.gov.in</strong>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
+            ✉️ ईमेल: <strong>{{ site.helpdesk_email }}</strong>
           </p>
-          <p style="font-size: 0.82rem; color: #94a3b8;" data-i18n="footer_available">
-            पोलीस: 112 / 02563-255033 | अग्निशामक: 101 / 02563-255022
+          <p style="font-size: 0.82rem; color: #94a3b8;">
+            कार्यालयीन कामकाजाची वेळ: <strong>{{ site.office_hours }}</strong>
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; {{ current_year }} <span data-i18n="footer_copyright">शिरपूर वरवाडे नगरपरिषद | Shirpur Warwade Municipal Council. सर्व हक्क सुरक्षित.</span></p>
+        <p>&copy; {{ site.copyright_year }} {{ site.council_name_mr }} | {{ site.council_name_en }}. सर्व हक्क सुरक्षित.</p>
       </div>
     </div>
   </footer>

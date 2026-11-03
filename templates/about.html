@@ -1,25 +1,33 @@
 {% extends 'base.html' %}
 
-{% block title %}परिषदेबद्दल | About Shirpur Warwade Municipal Council{% endblock %}
+{% block title %}About - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 950px; margin: 0 auto 3rem;">
   <div style="margin-bottom: 2.5rem; text-align: center;">
     <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">नगरपरिषद परिचय व ध्येय</span>
-    <h1 style="margin-top: 0.5rem; font-size: 2.25rem;">शिरपूर वरवाडे नगरपरिषद</h1>
-    <div style="font-weight: 600; color: var(--primary); font-size: 1.05rem;">Shirpur Warwade Municipal Council • Dist. Dhule, Maharashtra</div>
+    <h1 style="margin-top: 0.5rem; font-size: 2.25rem;">{{ site.council_name_mr }}</h1>
+    <div style="font-weight: 600; color: var(--primary); font-size: 1.05rem;">{{ site.council_name_en }} • Dist. {{ site.district }}, {{ site.state }}</div>
     <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem; max-width: 750px; margin-left: auto; margin-right: auto;">
-      पारदर्शक कारभार, गतिमान नागरी सुविधा आणि लोकसहभागातून समृद्ध व सुंदर शिरपूर घडविण्याचा अविरत संकल्प.
+      पारदर्शक कारभार, गतिमान नागरी सुविधा आणि लोकसहभागातून समृद्ध व सुंदर {{ site.taluka }} घडविण्याचा अविरत संकल्प.
     </p>
   </div>
 
   <div class="card" style="padding: 2rem; margin-bottom: 2rem; border-top: 4px solid var(--primary);">
-    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🏛️ शिरपूर नगरपरिषदेची पार्श्वभूमी व ध्येय (Vision & Mission)</h2>
+    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🏛️ {{ site.council_name_mr }} पार्श्वभूमी व ध्येय (Vision & Mission)</h2>
+    
+    <figure class="council-building-figure" style="margin: 1.25rem 0; text-align: center;">
+      <img src="{{ url_for('static', filename='images/council-building-800.jpg') }}" 
+           alt="शिरपूर-वरवाडे नगरपरिषद कार्यालय / Shirpur-Varwade Municipal Council Office"
+           loading="lazy" class="img-fluid" style="max-width: 100%; height: auto; border-radius: 8px;">
+      <figcaption lang="mr" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">{{ site.council_name_mr }} प्रशासकीय कार्यालय</figcaption>
+    </figure>
+
     <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1rem;">
-      शिरपूर वरवाडे नगरपरिषद ही धुळे जिल्ह्यातील अत्यंत अग्रगण्य व विकासाभिमुख स्थानिक स्वराज्य संस्था आहे. तापी व अरुणावती खोऱ्यात वसलेले शिरपूर शहर आपल्या अद्वितीय शैक्षणिक संकुलांसाठी, सुनियोजित नागरी पायाभूत सुविधांसाठी आणि जगप्रसिद्ध <strong>'शिरपूर पॅटर्न' (Shirpur Water Conservation Pattern)</strong> मुळे संपूर्ण महाराष्ट्रात आणि देशात आदर्श म्हणून ओळखले जाते.
+      {{ site.council_name_mr }} ही {{ site.district }} जिल्ह्यातील अग्रगण्य व विकासाभिमुख स्थानिक स्वराज्य संस्था आहे. तापी व अरुणावती खोऱ्यात वसलेले {{ site.taluka }} शहर आपल्या अद्वितीय शैक्षणिक संकुलांसाठी, सुनियोजित नागरी पायाभूत सुविधांसाठी आणि जलसंधारणाच्या आदर्श उपक्रमांसाठी संपूर्ण महाराष्ट्रात ओळखले जाते.
     </p>
     <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
-      नागरिकांच्या तक्रारींचे तात्काळ निवारण करण्यासाठी, कागदी फायलींचा वेळ वाचवण्यासाठी आणि प्रत्येक वॉर्डात समान विकास पोहोचवण्यासाठी हे डिजिटल नागरी तक्रार व सेवा निवारण पोर्टल कार्यान्वित करण्यात आले आहे.
+      नागरिकांच्या तक्रारींचे तात्काळ निवारण करण्यासाठी, कागदी फायलींचा वेळ वाचवण्यासाठी आणि प्रत्येक वॉर्डात पारदर्शक विकास पोहोचवण्यासाठी हे डिजिटल नागरी तक्रार व सेवा निवारण पोर्टल कार्यान्वित करण्यात आले आहे.
     </p>
   </div>
 

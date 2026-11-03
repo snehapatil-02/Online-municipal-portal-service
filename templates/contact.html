@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 
-{% block title %}शिरपूर संपर्क व हेल्पलाईन | Municipal Contact Directory - Shirpur Warwade Municipal Council{% endblock %}
+{% block title %}Contact & Helplines - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 1050px; margin: 0 auto 3rem;">
   <div style="text-align: center; margin-bottom: 2.5rem;">
     <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">अधिकृत संपर्क व नागरी डिरेक्टरी</span>
-    <h1 style="margin-top: 0.4rem; font-size: 2.2rem;">शिरपूर वरवाडे नगरपरिषद हेल्पलाईन व संपर्क</h1>
+    <h1 style="margin-top: 0.4rem; font-size: 2.2rem;">{{ site.council_name_mr }} हेल्पलाईन व संपर्क</h1>
     <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.4rem; max-width: 750px; margin-left: auto; margin-right: auto;">
-      शिरपूर शहरातील सर्व नागरिक, वॉर्ड प्रतिनिधी व आपत्कालीन सेवेसाठी अधिकृत संपर्क क्रमांक आणि विभागीय दूरध्वनी सूची.
+      {{ site.taluka }} शहरातील सर्व नागरिक, वॉर्ड प्रतिनिधी व आपत्कालीन सेवेसाठी अधिकृत संपर्क क्रमांक आणि विभागीय दूरध्वनी सूची.
     </p>
   </div>
 
@@ -75,26 +75,24 @@
     <!-- Municipal Council Headquarters -->
     <div class="card" style="padding: 2rem;">
       <h3 style="color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🏛️</span> शिरपूर वरवाडे नगरपरिषद मुख्य कार्यालय
+        <span>🏛️</span> {{ site.council_name_mr }} मुख्य कार्यालय
       </h3>
       <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
         <strong>कार्यालयीन पत्ता:</strong><br>
-        शिरपूर वरवाडे नगरपरिषद प्रशासकीय भवन,<br>
-        सुभाष रोड, पोस्ट - शिरपूर,<br>
-        तालुका: शिरपूर, जिल्हा: धुळे, महाराष्ट्र &ndash; <strong>425405</strong>
+        {{ site.address }}<br>
+        तालुका: {{ site.taluka }}, जिल्हा: {{ site.district }}, {{ site.state }} &ndash; <strong>{{ site.pincode }}</strong>
       </p>
 
       <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
-        <strong>कार्यालयीन दूरध्वनी (EPABX):</strong> <a href="tel:02563255013">02563-255013</a>, <a href="tel:02563255014">02563-255014</a><br>
-        <strong>नागरी तक्रार कक्ष (Grievance Cell):</strong> <a href="tel:02563255013">02563-255013</a> (Ext: 11)<br>
-        <strong>टोल-फ्री नागरी हेल्पलाईन:</strong> <span style="font-weight: 700; color: var(--primary);">1800-233-5013</span><br>
-        <strong>अधिकृत ईमेल:</strong> <a href="mailto:contact@shirpurmc.gov.in">contact@shirpurmc.gov.in</a> / <a href="mailto:copshirpur@gmail.com">copshirpur@gmail.com</a>
+        <strong>नागरी हेल्पलाईन:</strong> {{ site.helpline }}<br>
+        <strong>WhatsApp:</strong> {{ site.whatsapp }}<br>
+        <strong>अधिकृत ईमेल:</strong> {{ site.helpdesk_email }}<br>
+        <strong>अधिकृत संकेतस्थळ:</strong> {{ site.official_website }}
       </div>
 
       <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-main);">
         <strong>कार्यालयीन कामकाजाची वेळ:</strong><br>
-        सोमवार ते शनिवार: सकाळी ९:४५ ते संध्याकाळी ६:१५<br>
-        (२रा व ४था शनिवार व सार्वजनिक सुट्टीचे दिवस कार्यालय बंद राहील; आपत्कालीन नियंत्रण कक्ष २४x७ सुरू)
+        {{ site.office_hours }}
       </p>
     </div>
 
@@ -106,31 +104,27 @@
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.92rem; padding: 0;">
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
           💧 <strong>पाणीपुरवठा विभाग (Water Works):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 21) / 02563-255018
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Water Supply'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
           🗑️ <strong>आरोग्य व स्वच्छता विभाग (Sanitation & Solid Waste):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 25) &bull; घंटागाडी व कचरा संकलन
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Sanitation and Garbage Collection'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
           🛣️ <strong>सार्वजनिक बांधकाम विभाग (PWD & Roads):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 22) &bull; रस्ते व दुरुस्ती
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Roads and Public Works'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
           💡 <strong>विद्युत व पथदिवे विभाग (Street Lighting):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 24) &bull; पथदिवे बिघाड
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Electrical and Street Lighting'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
           🌊 <strong>भूमिगत गटार व सांडपाणी विभाग (Drainage):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 23) &bull; गटार चोकअप
-        </li>
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🏠 <strong>घरपट्टी व पाणीपट्टी कर संकलन (Tax Dept):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 15) &bull; कर पावती व देयके
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Drainage and Sewerage'] }}
         </li>
         <li>
-          📜 <strong>जन्म, मृत्यू व विवाह नोंदणी (Birth & Death Registration):</strong><br>
-          <span style="color: #64748b;">दूरध्वनी:</span> 02563-255013 (Ext: 18)
+          🌳 <strong>उद्याने व सार्वजनिक पायाभूत सुविधा (Parks & Infrastructure):</strong><br>
+          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Parks and Public Infrastructure'] }}
         </li>
       </ul>
     </div>

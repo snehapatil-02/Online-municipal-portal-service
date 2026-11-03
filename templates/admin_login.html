@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 
-{% block title %}प्रशासकीय लॉगिन | Municipal Admin Portal - Shirpur Warwade Municipal Council{% endblock %}
+{% block title %}Municipal Admin Portal - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 500px; margin: 2rem auto;">
   <div class="card" style="box-shadow: var(--shadow-md); border-top: 4px solid var(--primary-dark);">
     <div class="card-header" style="text-align: center; display: block; padding: 1.75rem 1.5rem 1.25rem;">
       <div style="font-size: 2.25rem; margin-bottom: 0.5rem;">🏛️</div>
-      <h2 style="font-size: 1.45rem;">शिरपूर वरवाडे प्रशासकीय लॉगिन</h2>
-      <div style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">Shirpur Municipal Administration Portal</div>
+      <h2 style="font-size: 1.45rem;">{{ site.council_name_mr }} प्रशासकीय लॉगिन</h2>
+      <div style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">{{ site.council_name_en }} Administration Portal</div>
       <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem;">
         अधिकृत नगरपरिषद अधिकारी, विभागप्रमुख व क्षेत्रीय अभियंत्यांसाठी
       </p>
@@ -20,7 +20,7 @@
 
         <div class="form-group">
           <label class="form-label" for="email">अधिकृत प्रशासकीय ईमेल / Official Email <span class="required">*</span></label>
-          <input type="email" id="email" name="email" class="form-control" placeholder="admin@shirpurmc.gov.in" value="{{ email or '' }}" required autofocus>
+          <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" value="{{ email or '' }}" required autofocus>
         </div>
 
         <div class="form-group">

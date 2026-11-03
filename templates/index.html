@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
-{% block title %}Smart City Connect - Digital Municipal Service Request Portal{% endblock %}
+{% block title %}मुखपृष्ठ - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
 </div> <!-- Close container for full-width hero -->
 
-<!-- Hero Banner Section: Shirpur Warwade Municipal Council (Styled like sample) -->
-<section class="hero" id="shirpurHero">
+<!-- Hero Banner Section: Shirpur-Varwade Municipal Council -->
+<section class="hero hero--council" id="shirpurHero">
   <!-- Left / Right Carousel Arrow Buttons -->
   <button type="button" class="hero-arrow hero-arrow-left" onclick="slideHero(-1)" aria-label="Previous Slide">‹</button>
   <button type="button" class="hero-arrow hero-arrow-right" onclick="slideHero(1)" aria-label="Next Slide">›</button>
@@ -16,7 +16,7 @@
     <div class="hero-slide active" data-slide="0">
       <div class="hero-content">
         <div class="hero-council-tag">
-          🏛️ शिरपूर वरवाडे नगरपरिषद • धुळे
+          🏛️ {{ site.council_name_mr }} • {{ site.district }}
         </div>
         <h1 data-i18n="hero_title_1">Transparent & Accountable Governance</h1>
         <p data-i18n="hero_desc_1">
@@ -107,13 +107,13 @@
       </div>
       <div class="ticker-content">
         <div class="ticker-track">
-          <span class="ticker-item" data-i18n="ticker_text_1">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — Shirpur Warwade Municipal Council.</span>
+          <span class="ticker-item" data-i18n="ticker_text_1">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — {{ site.council_name_en }}.</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item" data-i18n="ticker_text_2">शिरपूर वरवाडे नगरपरिषद: स्वच्छ व सुंदर शहर मोहीम अंतर्गत ऑनलाइन तक्रार निवारण सेवा २४x७ सुरू.</span>
+          <span class="ticker-item" data-i18n="ticker_text_2">{{ site.council_name_mr }}: स्वच्छ व सुंदर शहर मोहीम अंतर्गत ऑनलाइन तक्रार निवारण सेवा २४x७ सुरू.</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item" data-i18n="ticker_text_3">आपत्कालीन नागरी नियंत्रण कक्ष: ०२५६३-२२२१०० | टोल-फ्री क्रमांक: १८००-स्मार्ट-सिटी</span>
+          <span class="ticker-item" data-i18n="ticker_text_3">आपत्कालीन नागरी नियंत्रण कक्ष: {{ site.helpline }} | टोल-फ्री हेल्पलाईन: {{ site.helpline }}</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — Shirpur Warwade Municipal Council.</span>
+          <span class="ticker-item">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — {{ site.council_name_en }}.</span>
         </div>
       </div>
     </div>
@@ -151,8 +151,8 @@
     <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #9333ea;">
       <div style="font-size: 2.2rem; background: #f3e8ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏛️</div>
       <div>
-        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">शिरपूर वरवाडे</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">धुळे जिल्हा • महाराष्ट्र</div>
+        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">{{ site.council_name_mr }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">{{ site.district }} जिल्हा • {{ site.state }}</div>
       </div>
     </div>
   </div>
@@ -195,7 +195,7 @@
           <span class="lang-card-pill">विभाग १ • मराठी भाषा सहाय्य</span>
           <h3 data-i18n="marathi_card_title">नागरिक सुलभता व मराठी भाषा सहाय्य कक्ष</h3>
           <p class="card-intro" data-i18n="marathi_card_intro">
-            आपल्या सोयीसाठी आणि सुलभतेसाठी स्मार्ट सिटी कनेक्ट पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या वॉर्डातील किंवा परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.
+            आपल्या सोयीसाठी आणि सुलभतेसाठी {{ site.council_name_mr }} पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या वॉर्डातील किंवा परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.
           </p>
 
           <div class="lang-feature-list">
@@ -274,7 +274,7 @@
               <div class="f-icon">📞</div>
               <div>
                 <h4 data-i18n="hindi_f3_title">24x7 हेल्पलाइन व सहायता</h4>
-                <p data-i18n="hindi_f3_desc">नगर निगम टोल-फ्री हेल्पलाइन 1800-SMART-CITY और आपातकालीन सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।</p>
+                <p data-i18n="hindi_f3_desc">नगरपरिषद हेल्पलाइन {{ site.helpline }} और सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।</p>
               </div>
             </div>
           </div>
@@ -365,7 +365,7 @@
       <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;" data-i18n="services_eyebrow">Service Catalog</span>
       <h2 style="font-size: 1.85rem; margin-top: 0.4rem;" data-i18n="services_title">What Can You Report?</h2>
       <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="services_desc">
-        Comprehensive coverage of urban services managed by your local Municipal Corporation.
+        Comprehensive coverage of urban services managed by your local Municipal Council.
       </p>
     </div>
 
@@ -507,7 +507,7 @@
           <span>▾</span>
         </div>
         <div class="faq-answer">
-          Once you submit an issue, a unique reference ID (e.g. SCC-20261010-ABCD) is generated. You can check the complete status, assigned department, and audit history anytime under the "My Complaints" tab in your citizen dashboard.
+          Once you submit an issue, a unique reference ID (e.g. SVN-20260101-0001) is generated. You can check the complete status, assigned department, and audit history anytime under the "My Complaints" tab in your citizen dashboard.
         </div>
       </div>
 
