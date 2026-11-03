@@ -863,10 +863,10 @@ textarea.form-control {
   position: relative;
   background-color: #06162d;
   background-image: 
-    linear-gradient(90deg, rgba(6, 20, 40, 0.94) 0%, rgba(6, 20, 40, 0.85) 45%, rgba(6, 20, 40, 0.42) 75%, rgba(6, 20, 40, 0.65) 100%),
-    url('/static/images/shirpur_hero.jpg');
+    linear-gradient(90deg, rgba(6, 20, 40, 0.92) 0%, rgba(6, 20, 40, 0.78) 55%, rgba(6, 20, 40, 0.45) 100%),
+    url('../images/council-building.jpg');
   background-size: cover;
-  background-position: center 38%;
+  background-position: center;
   background-repeat: no-repeat;
   color: #ffffff;
   min-height: 550px;
@@ -880,6 +880,11 @@ textarea.form-control {
 .hero--council {
   position: relative;
   background-color: #06162d;
+  background-image: 
+    linear-gradient(90deg, rgba(6, 20, 40, 0.92) 0%, rgba(6, 20, 40, 0.78) 55%, rgba(6, 20, 40, 0.45) 100%),
+    url("../images/council-building.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 /* Background Cross-Fade Layers for Carousel Slides */

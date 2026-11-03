@@ -12,14 +12,18 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 @admin_bp.route('/dashboard')
 @admin_required
 def dashboard():
-    """Municipal Administration Dashboard with KPIs, live charts, and recent activity."""
+    """Municipal Administration Dashboard with KPIs, live charts, and full complaint resolution center."""
     stats = get_admin_stats()
-    recent_complaints, _ = get_all_complaints(page=1, per_page=6)
+    unresolved_complaints, _ = get_all_complaints(page=1, per_page=15, status='unresolved')
+    resolved_complaints, _ = get_all_complaints(page=1, per_page=10, status='Resolved')
+    recent_complaints, _ = get_all_complaints(page=1, per_page=8)
     departments = get_all_departments(include_inactive=False)
 
     return render_template(
         'admin_dashboard.html',
         stats=stats,
+        unresolved_complaints=unresolved_complaints,
+        resolved_complaints=resolved_complaints,
         recent_complaints=recent_complaints,
         departments=departments,
         categories=CATEGORIES,

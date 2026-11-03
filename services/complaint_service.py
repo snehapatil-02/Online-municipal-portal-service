@@ -177,7 +177,9 @@ def get_citizen_complaints(citizen_id, search=None, status=None, category=None, 
         where_clauses.append("(c.complaint_number LIKE ? OR c.title LIKE ? OR c.location LIKE ?)")
         params.extend([s, s, s])
 
-    if status and status != 'all':
+    if status in ('unresolved', 'pending'):
+        where_clauses.append("c.status IN ('Submitted', 'Assigned', 'In Progress')")
+    elif status and status != 'all':
         where_clauses.append("c.status = ?")
         params.append(status)
 
@@ -223,7 +225,9 @@ def get_all_complaints(search=None, status=None, category=None, priority=None, d
         where_clauses.append("(c.complaint_number LIKE ? OR c.title LIKE ? OR c.location LIKE ? OR u.full_name LIKE ?)")
         params.extend([s, s, s, s])
 
-    if status and status != 'all':
+    if status in ('unresolved', 'pending'):
+        where_clauses.append("c.status IN ('Submitted', 'Assigned', 'In Progress')")
+    elif status and status != 'all':
         where_clauses.append("c.status = ?")
         params.append(status)
 
