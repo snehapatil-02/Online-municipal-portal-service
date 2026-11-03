@@ -140,14 +140,6 @@ def create_app(config_class=Config):
     def contact():
         return render_template('contact.html')
 
-    @app.route('/download-zip')
-    def download_zip():
-        from flask import send_file, abort
-        zip_path = Path(app.root_path) / 'Smart_City_Connect_Project.zip'
-        if zip_path.exists():
-            return send_file(zip_path, as_attachment=True, download_name='Smart_City_Connect_Project.zip')
-        abort(404, description="Project ZIP archive not found.")
-
     # Error Handlers
     @app.errorhandler(400)
     def bad_request(error):
@@ -180,4 +172,5 @@ if __name__ == '__main__':
         print("Initialization complete!")
 
     port = int(os.environ.get('PORT', 5000))
-    app.run(host='127.0.0.1', port=port, debug=True)
+    debug_mode = os.environ.get('FLASK_DEBUG', '0') == '1'
+    app.run(host='127.0.0.1', port=port, debug=debug_mode)
