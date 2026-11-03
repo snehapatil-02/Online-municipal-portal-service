@@ -3,14 +3,18 @@
 {% block title %}Municipal Services Catalog - {{ site.council_name_mr }}{% endblock %}
 
 {% block content %}
-<div style="max-width: 1000px; margin: 0 auto;">
-  <div style="text-align: center; margin-bottom: 3rem;">
-    <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Civic Services Catalog</span>
-    <h1 style="margin-top: 0.5rem; font-size: 2.25rem;">Supported Municipal Complaint Categories</h1>
-    <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem;">
-      Find the correct service department to report civic defects in your ward.
+<!-- Page Banner: Shirpur Aerial / Ward Infrastructure Background -->
+<div class="page-banner page-banner-services">
+  <div class="page-banner-content">
+    <span class="page-banner-tag">नागरी सेवा सूची • Civic Services Catalog</span>
+    <h1>Supported Municipal Complaint Categories</h1>
+    <p>
+      {{ site.council_name_mr }} अंतर्गत सर्व प्रभागांमधील नागरी समस्या व तक्रारींसाठी अधिकृत विभागीय सेवा सूची.
     </p>
   </div>
+</div>
+
+<div style="max-width: 1000px; margin: 0 auto;">
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
     <div class="card" style="padding: 1.75rem;">

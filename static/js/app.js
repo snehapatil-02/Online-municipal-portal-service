@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentHeroSlide = 0;
   const heroSlides = document.querySelectorAll('.hero-slide');
   const heroDots = document.querySelectorAll('.hero-dot');
+  const heroBgLayers = document.querySelectorAll('.hero-bg-layer');
 
   window.setHeroSlide = function (index) {
     if (!heroSlides.length) return;
@@ -102,6 +103,12 @@ document.addEventListener('DOMContentLoaded', function () {
     heroDots.forEach((dot, i) => {
       dot.classList.toggle('active', i === currentHeroSlide);
     });
+
+    if (heroBgLayers.length) {
+      heroBgLayers.forEach((layer, i) => {
+        layer.classList.toggle('active', i === currentHeroSlide);
+      });
+    }
   };
 
   window.slideHero = function (direction) {

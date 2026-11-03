@@ -72,3 +72,4 @@ All 6 core municipal departments have been seeded in `departments` table with pl
    - Authentic Shirpur-Varwade council building photo deployed as `council-building.jpg` and `council-building-800.jpg` with `loading="lazy"`.
    - Devanagari typography (`Nirmala UI`, `Mukta`) integrated into CSS design system.
    - Open Graph tags added to `base.html` for social sharing.
+
