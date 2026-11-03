@@ -13,7 +13,7 @@ class Config:
     INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
     
     # Database path
-    DATABASE_PATH = os.environ.get('DATABASE_PATH', str(INSTANCE_DIR / 'smart_city.db'))
+    DATABASE_PATH = os.environ.get('DATABASE_PATH', str(INSTANCE_DIR / 'shirpur_portal.db'))
     
     # File upload settings
     UPLOAD_FOLDER = BASE_DIR / os.environ.get('UPLOAD_FOLDER', 'uploads')

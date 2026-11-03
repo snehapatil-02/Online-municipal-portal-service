@@ -9,102 +9,74 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from database.db import init_db, get_db
-from config import Config
 
-def seed_database(db_path=None):
-    """Seed the database with Shirpur Warwade Municipal Council departments, staff, admin, and authentic sample complaints."""
-    conn = init_db(db_path)
+DEPARTMENTS = [
+    ("Roads and Public Works", "Pothole repairs, asphalt resurfacing, road dividers, speed breakers, and paver blocks across Shirpur-Varwade."),
+    ("Water Supply", "Water distribution network, pipeline leak repairs, overhead tanks, and water pressure control."),
+    ("Sanitation and Garbage Collection", "Door-to-door waste collection, public dustbins, street sweeping, and solid waste management."),
+    ("Drainage and Sewerage", "Underground sewer maintenance, storm water drains, manholes, and drainage clearance."),
+    ("Electrical and Street Lighting", "LED streetlights, high-mast illumination, maintenance of fixtures, and municipal electrical systems."),
+    ("Parks and Public Infrastructure", "Public gardens, children play equipment, civic monuments, and green spaces.")
+]
+
+def seed_departments(conn):
+    """Seed the 6 municipal departments and placeholder officers."""
     cur = conn.cursor()
-
-    print("Checking database schema and seeding Shirpur Warwade Municipal Council data...")
-
-    # 1. Seed Municipal Departments
-    departments = [
-        ("Roads and Public Works", "Pothole repairs, asphalt resurfacing, road dividers, speed breakers, and paver blocks across Shirpur wards."),
-        ("Water Supply", "Tapi & Arunavati river water distribution, pipeline leak repairs, overhead tanks, and water pressure control (शिरपूर पॅटर्न)."),
-        ("Sanitation and Garbage Collection", "Door-to-door ghanta-gadi waste collection, public dustbins, street sweeping, and solid waste composting."),
-        ("Drainage and Sewerage", "Underground sewer jetting, storm water drains, manholes, and flood mitigation."),
-        ("Electrical and Street Lighting", "LED streetlights, high-mast lights at circles (Karvand/Nimzari Naka), transformers, and municipal cables."),
-        ("Parks and Public Infrastructure", "Public gardens (Balaji Udyan, Priyadarshini Park), children play equipment, civic monuments, and green spaces.")
-    ]
-
-    for name, desc in departments:
+    for name, desc in DEPARTMENTS:
         cur.execute("""
             INSERT INTO departments (name, description, active)
             VALUES (?, ?, 1)
             ON CONFLICT(name) DO UPDATE SET description=excluded.description;
         """, (name, desc))
 
-    # Fetch department IDs
     cur.execute("SELECT id, name FROM departments")
     dept_map = {row['name']: row['id'] for row in cur.fetchall()}
 
-    # 2. Seed Shirpur Municipal Staff
-    sample_staff = [
-        ("Er. D. S. Patil (PWD City Engineer)", "pwd@shirpurmc.gov.in", "+91 94222 55013", dept_map["Roads and Public Works"]),
-        ("Er. R. M. Chaudhari (Water Works Superintendent)", "water@shirpurmc.gov.in", "+91 94222 55014", dept_map["Water Supply"]),
-        ("Shri. S. B. Marathe (Chief Sanitation Inspector)", "sanitation@shirpurmc.gov.in", "+91 94222 55015", dept_map["Sanitation and Garbage Collection"]),
-        ("Er. K. V. Sonawane (Drainage Engineer)", "drainage@shirpurmc.gov.in", "+91 94222 55016", dept_map["Drainage and Sewerage"]),
-        ("Shri. N. P. Girase (Electrical Supervisor)", "electrical@shirpurmc.gov.in", "+91 94222 55017", dept_map["Electrical and Street Lighting"]),
-        ("Er. M. A. Wagh (Town Planning & Parks)", "parks@shirpurmc.gov.in", "+91 94222 55018", dept_map["Parks and Public Infrastructure"])
-    ]
+    for dept_name, dept_id in dept_map.items():
+        cur.execute("SELECT id FROM staff WHERE department_id = ?", (dept_id,))
+        if not cur.fetchone():
+            cur.execute("""
+                INSERT INTO staff (full_name, email, phone, department_id, active)
+                VALUES (?, NULL, NULL, ?, 1)
+            """, ("Officer in charge (name pending)", dept_id))
 
-    for full_name, email, phone, dept_id in sample_staff:
-        cur.execute("""
-            INSERT INTO staff (full_name, email, phone, department_id, active)
-            VALUES (?, ?, ?, ?, 1)
-            ON CONFLICT(email) DO UPDATE SET full_name=excluded.full_name, phone=excluded.phone;
-        """, (full_name, email, phone, dept_id))
+    return dept_map
 
-    cur.execute("SELECT id, full_name, department_id FROM staff")
-    staff_records = cur.fetchall()
-    staff_by_dept = {row['department_id']: row['id'] for row in staff_records}
+def seed_demo_data(conn):
+    """Seed optional demo users and complaints for testing and development."""
+    cur = conn.cursor()
+    cur.execute("SELECT id, name FROM departments")
+    dept_map = {row['name']: row['id'] for row in cur.fetchall()}
 
-    # 3. Seed Users (Official Shirpur Admin & Real Citizens)
-    # Primary Official Admin
-    shirpur_admin_email = "admin@shirpurmc.gov.in"
-    shirpur_admin_hash = generate_password_hash("Admin@shirpur2026")
+    cur.execute("SELECT id, department_id FROM staff")
+    staff_by_dept = {row['department_id']: row['id'] for row in cur.fetchall()}
+
+    # Demo users using reserved .invalid domain
+    admin_email = "admin@example.invalid"
+    admin_hash = generate_password_hash("Admin@123")
     cur.execute("""
         INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
-        VALUES (?, ?, ?, ?, 'admin', 'Ward 24 - Gandhi Statue & Nagar Parishad Office Parisar', ?, '425405')
+        VALUES (?, ?, ?, ?, 'admin', 'Ward 24 - Administrative Zone', ?, '425405')
         ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("मुख्याधिकारी / Municipal Council Administrator", shirpur_admin_email, "+91 94222 55013", shirpur_admin_hash, "शिरपूर वरवाडे नगरपरिषद प्रशासकीय भवन, सुभाष रोड, शिरपूर"))
+    """, ("Municipal Council Administrator", admin_email, "+91 98765 00001", admin_hash, "Shirpur-Varwade Municipal Council Office"))
 
-    # Legacy Demo Admin Alias (Ensures older passwords continue to function)
-    legacy_admin_email = "admin@smartcity.gov"
-    legacy_admin_hash = generate_password_hash("Admin@123")
+    citizen1_email = "citizen@example.invalid"
+    c1_hash = generate_password_hash("Citizen@123")
     cur.execute("""
         INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
-        VALUES (?, ?, ?, ?, 'admin', 'Ward 24 - Gandhi Statue & Nagar Parishad Office Parisar', ?, '425405')
+        VALUES (?, ?, ?, ?, 'citizen', 'Ward 2 - Karvand Naka', ?, '425405')
         ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("Municipal Super Administrator", legacy_admin_email, "+91 98765 00001", legacy_admin_hash, "Shirpur Warwade Nagar Parishad Central Office"))
+    """, ("Demo Citizen", citizen1_email, "+91 98230 12345", c1_hash, "Karvand Naka, Shirpur"))
 
-    # Shirpur Citizens
-    citizen1_email = "rahul.patil@shirpur.in"
-    citizen1_hash = generate_password_hash("Citizen@123")
+    citizen2_email = "sarah@example.invalid"
+    c2_hash = generate_password_hash("Citizen@123")
     cur.execute("""
         INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
-        VALUES (?, ?, ?, ?, 'citizen', 'Ward 2 - Karvand Naka & R.C. Patel Campus Area', ?, '425405')
+        VALUES (?, ?, ?, ?, 'citizen', 'Ward 1 - Nimzari Naka', ?, '425405')
         ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("राहुल दीपक पाटील (Rahul Patil)", citizen1_email, "+91 98230 12345", citizen1_hash, "फ्लॅट २०४, श्रीराम हाइट्स, करवंद नाका, शिरपूर"))
+    """, ("Secondary Citizen", citizen2_email, "+91 98230 12346", c2_hash, "Nimzari Naka, Shirpur"))
 
-    citizen2_email = "priya.sharma@shirpur.in"
-    citizen2_hash = generate_password_hash("Citizen@123")
-    cur.execute("""
-        INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
-        VALUES (?, ?, ?, ?, 'citizen', 'Ward 1 - Nimzari Naka & Anand Nagar', ?, '425405')
-        ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("प्रिया शर्मा (Priya Sharma)", citizen2_email, "+91 98230 12346", citizen2_hash, "प्लॉट १२, आनंद नगर, निमझरी नाक्याजवळ, शिरपूर"))
-
-    # Legacy demo citizen alias
-    demo_citizen_email = "citizen@smartcity.gov"
-    cur.execute("""
-        INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
-        VALUES (?, ?, ?, ?, 'citizen', 'Ward 3 - Subhash Chowk & Central Bazar', ?, '425405')
-        ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("नागरिक (Demo Citizen)", demo_citizen_email, "+91 98230 00002", citizen1_hash, "सुभाष चौक, मेन रोड, शिरपूर"))
-
-    cur.execute("SELECT id FROM users WHERE email = ?", (shirpur_admin_email,))
+    cur.execute("SELECT id FROM users WHERE email = ?", (admin_email,))
     admin_id = cur.fetchone()['id']
 
     cur.execute("SELECT id FROM users WHERE email = ?", (citizen1_email,))
@@ -113,58 +85,58 @@ def seed_database(db_path=None):
     cur.execute("SELECT id FROM users WHERE email = ?", (citizen2_email,))
     c2_id = cur.fetchone()['id']
 
-    # 4. Seed Authentic Shirpur Grievances
-    complaints_data = [
+    # Sample demo complaints
+    demo_complaints = [
         {
-            "num": "SCC-20261010-1001",
+            "num": "SVN-20261001-1001",
             "citizen": c1_id,
-            "title": "Severe Potholes on Karvand Road near R. C. Patel Campus Gate",
-            "desc": "A continuous stretch of damaged asphalt and multiple deep potholes roughly 5 inches deep have appeared near the college main gate. Two students skidded on two-wheelers yesterday.",
+            "title": "Severe Potholes on Main Approach Road",
+            "desc": "A continuous stretch of damaged asphalt and multiple deep potholes roughly 5 inches deep have appeared near the main road junction.",
             "cat": "Road damage and potholes",
-            "ward": "Ward 2 - Karvand Naka & R.C. Patel Campus Area",
-            "loc": "Karvand Naka Chowk, near R. C. Patel Campus Road",
-            "landmark": "Near R.C. Patel Educational Complex",
+            "ward": "Ward 2 - Karvand Naka",
+            "loc": "Main Approach Road, near College Campus",
+            "landmark": "Near Main Junction",
             "priority": "High",
             "status": "In Progress",
-            "dept": dept_map["Roads and Public Works"],
-            "staff": staff_by_dept[dept_map["Roads and Public Works"]],
+            "dept": dept_map.get("Roads and Public Works"),
+            "staff": staff_by_dept.get(dept_map.get("Roads and Public Works")),
             "resolved_at": None,
             "history": [
-                (c1_id, None, "Submitted", "Complaint registered via Shirpur Municipal Portal."),
-                (admin_id, "Submitted", "Assigned", "Assigned to PWD City Engineer. Road inspection team dispatched."),
-                (admin_id, "Assigned", "In Progress", "Paver block and cold-mix asphalt patching underway.")
+                (c1_id, None, "Submitted", "Complaint registered via municipal portal."),
+                (admin_id, "Submitted", "Assigned", "Assigned to PWD division. Road inspection team dispatched."),
+                (admin_id, "Assigned", "In Progress", "Paver block and asphalt patching underway.")
             ],
-            "notif": "Work is in progress for your complaint regarding Karvand Road pothole repair."
+            "notif": "Work is in progress for your complaint regarding road pothole repair."
         },
         {
-            "num": "SCC-20261011-1002",
+            "num": "SVN-20261001-1002",
             "citizen": c2_id,
-            "title": "Drinking Water Feeder Pipeline Leakage near Nimzari Naka",
-            "desc": "Fresh drinking water pipeline joint has burst near the crossway. Clean drinking water flooding the street and causing low tap pressure in Anand Nagar residences.",
+            "title": "Drinking Water Feeder Pipeline Leakage",
+            "desc": "Fresh drinking water pipeline joint has burst near the crossway. Clean drinking water flooding the street and causing low tap pressure.",
             "cat": "Water supply problems",
-            "ward": "Ward 1 - Nimzari Naka & Anand Nagar",
-            "loc": "Nimzari Naka, Main Subhash Road Junction",
-            "landmark": "Near Nimzari Naka Chowk",
+            "ward": "Ward 1 - Nimzari Naka",
+            "loc": "Nimzari Naka, Main Junction",
+            "landmark": "Near Chowk",
             "priority": "Urgent",
             "status": "Assigned",
-            "dept": dept_map["Water Supply"],
-            "staff": staff_by_dept[dept_map["Water Supply"]],
+            "dept": dept_map.get("Water Supply"),
+            "staff": staff_by_dept.get(dept_map.get("Water Supply")),
             "resolved_at": None,
             "history": [
                 (c2_id, None, "Submitted", "Complaint registered by citizen with photo evidence."),
-                (admin_id, "Submitted", "Assigned", "Assigned urgently to Water Supply Division. Valve technician deployed.")
+                (admin_id, "Submitted", "Assigned", "Assigned urgently to Water Supply Division.")
             ],
-            "notif": "Your complaint regarding pipeline leak at Nimzari Naka has been assigned to Water Supply Dept."
+            "notif": "Your complaint regarding pipeline leak has been assigned to Water Supply Dept."
         },
         {
-            "num": "SCC-20261011-1003",
+            "num": "SVN-20261001-1003",
             "citizen": c1_id,
-            "title": "Overflowing Garbage Bins behind Subhash Chowk Vegetable Market",
-            "desc": "Commercial vegetable waste dumpsters have overflowed onto the road. Stray cattle causing traffic obstruction and foul smell affecting market shoppers.",
+            "title": "Overflowing Garbage Bins behind Vegetable Market",
+            "desc": "Commercial vegetable waste dumpsters have overflowed onto the road. Waste collection vehicle requested.",
             "cat": "Garbage collection and sanitation",
-            "ward": "Ward 3 - Subhash Chowk & Central Bazar",
-            "loc": "Central Vegetable Market Back Lane, Subhash Chowk",
-            "landmark": "Near Subhash Chowk Circle",
+            "ward": "Ward 3 - Central Bazar",
+            "loc": "Central Vegetable Market Back Lane",
+            "landmark": "Near Circle",
             "priority": "Medium",
             "status": "Submitted",
             "dept": None,
@@ -176,40 +148,40 @@ def seed_database(db_path=None):
             "notif": "Your sanitation grievance has been queued for municipal review."
         },
         {
-            "num": "SCC-20261012-1004",
+            "num": "SVN-20261001-1004",
             "citizen": c1_id,
-            "title": "High-Mast Streetlight Outage at Karvand Naka Circle",
-            "desc": "The high mast floodlight illumination at the central Karvand circle has been non-functional for 3 consecutive days, creating a complete blind spot for highway traffic at night.",
+            "title": "High-Mast Streetlight Outage at Main Chowk",
+            "desc": "The high mast floodlight illumination at the central circle has been non-functional for 3 consecutive days.",
             "cat": "Streetlight problems",
-            "ward": "Ward 2 - Karvand Naka & R.C. Patel Campus Area",
-            "loc": "Karvand Naka Circle, Highway Bypass Road",
-            "landmark": "Near Karvand Naka Chowk",
+            "ward": "Ward 2 - Karvand Naka",
+            "loc": "Central Circle, Bypass Road",
+            "landmark": "Near Chowk",
             "priority": "Low",
             "status": "Resolved",
-            "dept": dept_map["Electrical and Street Lighting"],
-            "staff": staff_by_dept[dept_map["Electrical and Street Lighting"]],
+            "dept": dept_map.get("Electrical and Street Lighting"),
+            "staff": staff_by_dept.get(dept_map.get("Electrical and Street Lighting")),
             "resolved_at": "2026-10-12 17:00:00",
             "history": [
                 (c1_id, None, "Submitted", "Complaint registered."),
                 (admin_id, "Submitted", "Assigned", "Assigned to Electrical maintenance supervisor."),
-                (admin_id, "Assigned", "In Progress", "High-mast bucket lift vehicle deployed to replace 2x400W LED flood modules."),
+                (admin_id, "Assigned", "In Progress", "High-mast bucket lift vehicle deployed to replace flood modules."),
                 (admin_id, "In Progress", "Resolved", "Replaced burnt LED modules and reset timer switch. Verified operational.")
             ],
-            "notif": "Your complaint regarding Karvand Naka high-mast streetlight has been RESOLVED."
+            "notif": "Your complaint regarding high-mast streetlight has been RESOLVED."
         },
         {
-            "num": "SCC-20261012-1005",
+            "num": "SVN-20261001-1005",
             "citizen": c2_id,
-            "title": "Choked Storm Water Drain causing Stagnation near Warwade Gaothan",
-            "desc": "Drainage canal is choked with plastic silt and debris. Light showers lead to stagnant water backing up in front of homes in Galli No. 3.",
+            "title": "Choked Storm Water Drain causing Stagnation",
+            "desc": "Drainage canal is choked with silt and debris. Light showers lead to stagnant water backing up in front of homes.",
             "cat": "Drainage and sewage",
-            "ward": "Ward 7 - Warwade Gaothan (Old Town)",
+            "ward": "Ward 7 - Warwade Gaothan",
             "loc": "Old Warwade Gaothan, Galli No. 3",
-            "landmark": "Near Holkar Wada (Old Gaothan)",
+            "landmark": "Near Old Gaothan",
             "priority": "High",
             "status": "In Progress",
-            "dept": dept_map["Drainage and Sewerage"],
-            "staff": staff_by_dept[dept_map["Drainage and Sewerage"]],
+            "dept": dept_map.get("Drainage and Sewerage"),
+            "staff": staff_by_dept.get(dept_map.get("Drainage and Sewerage")),
             "resolved_at": None,
             "history": [
                 (c2_id, None, "Submitted", "Complaint lodged by citizen."),
@@ -220,7 +192,7 @@ def seed_database(db_path=None):
         }
     ]
 
-    for item in complaints_data:
+    for item in demo_complaints:
         cur.execute("SELECT id FROM complaints WHERE complaint_number = ?", (item["num"],))
         existing = cur.fetchone()
         if existing:
@@ -248,34 +220,34 @@ def seed_database(db_path=None):
             ))
             complaint_id = cur.lastrowid
 
-            # Insert history entries
-            for changer, old_st, new_st, remarks in item["history"]:
-                cur.execute("""
-                    INSERT INTO complaint_history (complaint_id, changed_by, old_status, new_status, remarks)
-                    VALUES (?, ?, ?, ?, ?)
-                """, (complaint_id, changer, old_st, new_st, remarks))
+        # Insert history entries
+        for changer, old_st, new_st, remarks in item["history"]:
+            cur.execute("""
+                INSERT INTO complaint_history (complaint_id, changed_by, old_status, new_status, remarks)
+                VALUES (?, ?, ?, ?, ?)
+            """, (complaint_id, changer, old_st, new_st, remarks))
 
-            # Insert notification
-            if item["notif"]:
-                cur.execute("""
-                    INSERT INTO notifications (user_id, complaint_id, title, message, is_read)
-                    VALUES (?, ?, ?, ?, 0)
-                """, (item["citizen"], complaint_id, f"Complaint Update: {item['num']}", item["notif"]))
+        # Insert notification
+        if item["notif"]:
+            cur.execute("""
+                INSERT INTO notifications (user_id, complaint_id, title, message, is_read)
+                VALUES (?, ?, ?, ?, 0)
+            """, (item["citizen"], complaint_id, f"Complaint Update: {item['num']}", item["notif"]))
+
+
+def seed_database(db_path=None, include_demo=False):
+    """Seed the database with Shirpur-Varwade Municipal Council departments and placeholder officers."""
+    conn = init_db(db_path)
+    seed_departments(conn)
+
+    if include_demo:
+        seed_demo_data(conn)
 
     conn.commit()
-    print("Database initialization and Shirpur Warwade seeding completed successfully!")
-    print("\n========================================================")
-    print("SHIRPUR WARWADE MUNICIPAL COUNCIL - ACTIVE ACCOUNTS")
-    print("========================================================")
-    print("Official Admin:   admin@shirpurmc.gov.in / Admin@shirpur2026")
-    print("Legacy Admin:     admin@smartcity.gov   / Admin@123")
-    print("Citizen 1 (Patil): rahul.patil@shirpur.in / Citizen@123")
-    print("Citizen 2 (Sharma): priya.sharma@shirpur.in / Citizen@123")
-    print("Demo Citizen:     citizen@smartcity.gov / Citizen@123")
-    print("========================================================\n")
+    print("Database initialization and Shirpur-Varwade Municipal Council department seeding completed successfully.")
     return conn
 
 
 if __name__ == '__main__':
-    seed_database()
-
+    include_demo = '--demo' in sys.argv
+    seed_database(include_demo=include_demo)

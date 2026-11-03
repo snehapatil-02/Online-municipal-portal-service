@@ -40,6 +40,9 @@ def get_db(db_path=None):
         conn.execute("PRAGMA foreign_keys = ON;")
         return conn
 
+# Alias for compatibility with scripts and tools
+get_db_connection = get_db
+
 def close_db(e=None):
     """Close the database connection at the end of the request."""
     db = g.pop('db', None)
