@@ -1,5 +1,11 @@
 import io
+import sys
+from pathlib import Path
 import pytest
+
+# Ensure project root is on sys.path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from app import create_app
 from config import TestConfig
 from database.db import get_db, init_db
@@ -11,8 +17,8 @@ def app():
     app = create_app(TestConfig)
     
     with app.app_context():
-        # Initialize and seed in-memory test database
-        seed_database(':memory:')
+        # Initialize and seed in-memory test database with demo fixtures
+        seed_database(':memory:', include_demo=True)
         yield app
 
 @pytest.fixture
@@ -31,7 +37,7 @@ def test_citizen_registration_and_login(client):
     """Verify citizen registration, validation, and subsequent login."""
     # 1. Register a new citizen
     reg_data = {
-        'full_name': 'Aarav Patel',
+        'full_name': 'Aarav Patil',
         'email': 'aarav@example.com',
         'mobile': '+91 9123456789',
         'password': 'Password@123',
@@ -50,12 +56,12 @@ def test_citizen_registration_and_login(client):
     resp = client.post('/login', data=login_data, follow_redirects=True)
     assert resp.status_code == 200
     assert b"Citizen Dashboard" in resp.data
-    assert b"Aarav Patel" in resp.data
+    assert b"Aarav Patil" in resp.data
 
 def test_citizen_complaint_submission_workflow(client):
     """Verify complaint submission with image upload, ref number generation, and tracking."""
     # Login as seeded demo citizen
-    client.post('/login', data={'email': 'citizen@smartcity.gov', 'password': 'Citizen@123'}, follow_redirects=True)
+    client.post('/login', data={'email': 'citizen@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
 
     # Submit complaint with fake test image
     fake_image = (io.BytesIO(b"fake image data"), "pothole.jpg")
@@ -63,15 +69,15 @@ def test_citizen_complaint_submission_workflow(client):
         'title': 'Broken Water Valve Spewing on Street',
         'category': 'Water supply problems',
         'priority': 'High',
-        'location': 'Sector 14, 2nd Avenue Corner',
-        'landmark': 'Next to Mother Dairy Booth',
+        'location': 'Near Karvand Naka Chowk',
+        'landmark': 'Near R.C. Patel Educational Campus',
         'description': 'Main supply valve is broken and leaking clean drinking water continuously for the last 6 hours.',
         'image': fake_image
     }
     resp = client.post('/complaints/submit', data=comp_data, follow_redirects=True, content_type='multipart/form-data')
     assert resp.status_code == 200
     assert b"Grievance Successfully Registered" in resp.data
-    assert b"SCC-" in resp.data
+    assert b"SVN-" in resp.data
 
     # View my complaints list
     resp = client.get('/complaints/my')
@@ -80,22 +86,22 @@ def test_citizen_complaint_submission_workflow(client):
 
 def test_complaint_access_authorization(client):
     """Verify citizen privacy: Citizen A cannot view Citizen B's complaint, but Admin can."""
-    # Seed complaint 1 belongs to citizen@smartcity.gov
-    # Login as sarah@smartcity.gov (secondary citizen)
-    client.post('/login', data={'email': 'sarah@smartcity.gov', 'password': 'Citizen@123'}, follow_redirects=True)
+    # Seed complaint 1 belongs to citizen@example.invalid
+    # Login as sarah@example.invalid (secondary citizen)
+    client.post('/login', data={'email': 'sarah@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
     
-    # Sarah attempts to access John's complaint (SCC-20261001-1001)
-    resp = client.get('/complaints/SCC-20261001-1001')
+    # Sarah attempts to access complaint 1 (SVN-20261001-1001)
+    resp = client.get('/complaints/SVN-20261001-1001')
     assert resp.status_code == 403
 
     # Logout Sarah and login as Admin
     client.get('/logout')
-    client.post('/admin/login', data={'email': 'admin@smartcity.gov', 'password': 'Admin@123'}, follow_redirects=True)
+    client.post('/admin/login', data={'email': 'admin@example.invalid', 'password': 'Admin@123'}, follow_redirects=True)
     
-    # Admin accesses John's complaint (SCC-20261001-1001) successfully
-    resp = client.get('/complaints/SCC-20261001-1001')
+    # Admin accesses complaint 1 (SVN-20261001-1001) successfully
+    resp = client.get('/complaints/SVN-20261001-1001')
     assert resp.status_code == 200
-    assert b"SCC-20261001-1001" in resp.data
+    assert b"SVN-20261001-1001" in resp.data
 
 def test_role_based_access_control(client):
     """Verify that citizens cannot access admin endpoints and unauthenticated users are redirected."""
@@ -104,14 +110,14 @@ def test_role_based_access_control(client):
     assert resp.status_code in [302, 403]
 
     # 2. Login as citizen and try to access admin dashboard
-    client.post('/login', data={'email': 'citizen@smartcity.gov', 'password': 'Citizen@123'}, follow_redirects=True)
+    client.post('/login', data={'email': 'citizen@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
     resp = client.get('/admin/dashboard')
     assert resp.status_code == 403
 
 def test_admin_workflow_lifecycle(client):
     """Verify admin login, viewing, assignment, and status updates through the workflow."""
     # Login as admin
-    resp = client.post('/admin/login', data={'email': 'admin@smartcity.gov', 'password': 'Admin@123'}, follow_redirects=True)
+    resp = client.post('/admin/login', data={'email': 'admin@example.invalid', 'password': 'Admin@123'}, follow_redirects=True)
     assert resp.status_code == 200
     assert b"Municipal Operations Command Center" in resp.data
 
@@ -140,7 +146,7 @@ def test_admin_workflow_lifecycle(client):
 def test_department_and_staff_management(client):
     """Verify adding departments and staff members."""
     # Login as admin
-    client.post('/admin/login', data={'email': 'admin@smartcity.gov', 'password': 'Admin@123'}, follow_redirects=True)
+    client.post('/admin/login', data={'email': 'admin@example.invalid', 'password': 'Admin@123'}, follow_redirects=True)
 
     # 1. Add new department
     resp = client.post('/admin/departments/add', data={
@@ -153,7 +159,7 @@ def test_department_and_staff_management(client):
     # 2. Add staff member
     resp = client.post('/admin/departments/staff/add', data={
         'full_name': 'Officer Harish Rao',
-        'email': 'harish.forestry@smartcity.gov',
+        'email': 'harish.forestry@example.invalid',
         'phone': '+91 9988776655',
         'department_id': '1'
     }, follow_redirects=True)
@@ -162,7 +168,7 @@ def test_department_and_staff_management(client):
 
 def test_notifications_flow(client):
     """Verify citizen notification listing and marking as read."""
-    client.post('/login', data={'email': 'citizen@smartcity.gov', 'password': 'Citizen@123'}, follow_redirects=True)
+    client.post('/login', data={'email': 'citizen@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
     resp = client.get('/citizen/notifications')
     assert resp.status_code == 200
     assert b"Notifications & Status Updates" in resp.data

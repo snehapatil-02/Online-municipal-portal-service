@@ -97,16 +97,14 @@ def seed_demo_data(conn):
             "loc": "Main Approach Road, near College Campus",
             "landmark": "Near Main Junction",
             "priority": "High",
-            "status": "In Progress",
+            "status": "Submitted",
             "dept": dept_map.get("Roads and Public Works"),
             "staff": staff_by_dept.get(dept_map.get("Roads and Public Works")),
             "resolved_at": None,
             "history": [
-                (c1_id, None, "Submitted", "Complaint registered via municipal portal."),
-                (admin_id, "Submitted", "Assigned", "Assigned to PWD division. Road inspection team dispatched."),
-                (admin_id, "Assigned", "In Progress", "Paver block and asphalt patching underway.")
+                (c1_id, None, "Submitted", "Complaint registered via municipal portal.")
             ],
-            "notif": "Work is in progress for your complaint regarding road pothole repair."
+            "notif": "Your complaint regarding road pothole repair has been registered."
         },
         {
             "num": "SVN-20261001-1002",
