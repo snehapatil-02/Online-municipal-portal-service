@@ -48,16 +48,16 @@ SHIRPUR_LANDMARKS = [
 ]
 
 def generate_complaint_number():
-    """Generate a unique complaint reference number like SCC-20261010-4A8F."""
+    """Generate a unique complaint reference number like SVN-20261010-4A8F."""
     db = get_db()
     today_str = datetime.datetime.now().strftime("%Y%m%d")
     for _ in range(20):
         suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
-        candidate = f"SCC-{today_str}-{suffix}"
+        candidate = f"SVN-{today_str}-{suffix}"
         row = db.execute("SELECT id FROM complaints WHERE complaint_number = ?", (candidate,)).fetchone()
         if not row:
             return candidate
-    return f"SCC-{today_str}-{random.randint(1000, 9999)}"
+    return f"SVN-{today_str}-{random.randint(1000, 9999)}"
 
 def create_complaint(citizen_id, title, description, category, location, landmark="", priority="Medium", image_path=None, ward=""):
     """
@@ -87,7 +87,7 @@ def create_complaint(citizen_id, title, description, category, location, landmar
         # Initial history entry
         db.execute("""
             INSERT INTO complaint_history (complaint_id, changed_by, old_status, new_status, remarks)
-            VALUES (?, ?, NULL, 'Submitted', 'Complaint submitted via Smart City Connect portal.')
+            VALUES (?, ?, NULL, 'Submitted', 'Complaint submitted via Shirpur-Varwade Municipal Council portal.')
         """, (complaint_id, citizen_id))
 
         db.commit()

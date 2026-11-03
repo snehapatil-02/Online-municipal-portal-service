@@ -1,5 +1,5 @@
 /**
- * Smart City Connect: Frontend Application Script
+ * Shirpur-Varwade Municipal Council: Frontend Application Script
  */
 
 document.addEventListener('DOMContentLoaded', function () {

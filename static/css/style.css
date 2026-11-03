@@ -45,7 +45,7 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
-  --font-family: 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-family: 'Nirmala UI', 'Mukta', 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 /* Base Styles */
@@ -818,6 +818,12 @@ textarea.form-control {
   padding: 5rem 0 5.5rem;
   overflow: hidden;
   border-bottom: 3px solid #f97316;
+}
+
+.hero--council {
+  background-image: linear-gradient(rgba(10,25,60,0.7), rgba(10,25,60,0.7)), url("../images/council-building.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 .hero::after {

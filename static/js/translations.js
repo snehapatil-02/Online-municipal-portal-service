@@ -1,5 +1,5 @@
 /**
- * Smart City Connect: Multilingual Engine (English, मराठी, हिंदी)
+ * Shirpur-Varwade Municipal Council: Multilingual Engine (English, मराठी, हिंदी)
  * Provides seamless in-browser translation, reactive UI updates,
  * and state persistence for citizen comfort and civic accessibility.
  */
@@ -189,9 +189,9 @@ const TRANSLATIONS = {
     "priority_urgent": "Urgent",
 
     // Footer
-    "footer_about_title": "Smart City Connect",
+    "footer_about_title": "Shirpur-Varwade Municipal Council",
     "footer_about_text": "A centralized digital municipal service request and complaint management platform designed to foster civic participation, streamline municipal workflows, and promote transparency.",
-    "footer_division": "🏛️ Municipal Corporation Civic Operations Division",
+    "footer_division": "🏛️ Shirpur-Varwade Municipal Council Nagar Parishad Service Portal",
     "footer_services_title": "Citizen Services",
     "footer_link_submit": "Submit New Complaint",
     "footer_link_track": "Track Service Request",
@@ -202,11 +202,11 @@ const TRANSLATIONS = {
     "footer_link_about": "About the Platform",
     "footer_link_contact": "Department Directory",
     "footer_link_download": "📥 Download Project ZIP",
-    "footer_help_title": "नागरी मदत व हेल्पलाईन",
-    "footer_tollfree": "📞 Civic Phone: 02563-255013 | Toll-Free: 1800-233-5013",
-    "footer_email": "✉️ Email: contact@shirpurmc.gov.in",
-    "footer_available": "Police: 112 / 02563-255033 | Fire: 101 / 02563-255022",
-    "footer_copyright": "Shirpur Warwade Municipal Council — Citizen Service & Grievance Portal. All rights reserved."
+    "footer_help_title": "Helpline & Support",
+    "footer_tollfree": "📞 Civic Helpline: माहिती लवकरच उपलब्ध होईल / Information pending",
+    "footer_email": "✉️ Email: माहिती लवकरच उपलब्ध होईल / Information pending",
+    "footer_available": "24x7 Available for emergency civic services.",
+    "footer_copyright": "Shirpur-Varwade Municipal Council — Citizen Service & Grievance Portal. All rights reserved."
   },
 
   mr: {
@@ -226,7 +226,7 @@ const TRANSLATIONS = {
     "nav_submit_request": "तक्रार नोंदवा",
     "nav_admin_dashboard": "प्रशासन डॅशबोर्ड",
     "nav_manage_complaints": "तक्रार व्यवस्थापन",
-    "nav_departments": "महानगरपालिका विभाग",
+    "nav_departments": "नगरपरिषद विभाग",
     "nav_sign_out": "बाहेर पडा (Sign Out)",
     "nav_login": "नागरिक लॉगिन",
     "nav_register": "नोंदणी करा",
@@ -251,7 +251,7 @@ const TRANSLATIONS = {
     "ticker_badge_label": "ताजे अपडेट्स",
     "ticker_text_1": "शिरपूर वरवाडे नगरपरिषद: नागरी विकास व लोकसहभाग जनजागृती मोहीम २०२६ सुरू.",
     "ticker_text_2": "शिरपूर वरवाडे नगरपरिषद: स्वच्छ व सुंदर शहर मोहीम अंतर्गत ऑनलाइन तक्रार निवारण सेवा २४x७ सुरू.",
-    "ticker_text_3": "आपत्कालीन नागरी नियंत्रण कक्ष: ०२५६३-२२२१०० | टोल-फ्री क्रमांक: १८००-स्मार्ट-सिटी",
+    "ticker_text_3": "आपत्कालीन नागरी नियंत्रण कक्ष व टोल-फ्री क्रमांक: माहिती लवकरच उपलब्ध होईल / Information pending",
 
     "hero_badge": "🌟 नगरपरिषद नागरी सेवा व तक्रार निवारण पोर्टल",
     "hero_title": "पारदर्शक आणि उत्तरदायी नागरी प्रशासन",
@@ -296,20 +296,20 @@ const TRANSLATIONS = {
     "marathi_f2_title": "थेट स्थिती ट्रॅकिंग (Live Status)",
     "marathi_f2_desc": "तक्रार कोणत्या विभागात प्रलंबित आहे, कोणता अधिकारी काम करत आहे याची संपूर्ण माहिती २४x७ ऑनलाइन पहा.",
     "marathi_f3_title": "नागरी हेल्पलाईन व संपर्क",
-    "marathi_f3_desc": "महानगरपालिका टोल-फ्री क्रमांक १८००-स्मार्ट-सिटी आणि वॉर्ड नियंत्रण कक्ष सतत आपल्या सेवेत हजर.",
+    "marathi_f3_desc": "नगरपरिषद हेल्पलाईन व नियंत्रण कक्ष सतत आपल्या सेवेत हजर.",
     "btn_switch_marathi": "मराठीत पोर्टल वापरा (Active in Marathi)",
     "btn_marathi_lodge": "📝 नवी तक्रार नोंदवा",
 
     // Hindi Card Specifics
-    "hindi_card_badge": "नगर निगम नागरिक सेवा एवं शिकायत निवारण",
+    "hindi_card_badge": "नगरपरिषद नागरिक सेवा एवं शिकायत निवारण",
     "hindi_card_title": "नागरिक सुविधा एवं हिंदी भाषा सहायता केंद्र",
-    "hindi_card_intro": "सभी नागरिकों की सहूलियत और आराम के लिए स्मार्ट सिटी कनेक्ट पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले या सेक्टर की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।",
+    "hindi_card_intro": "सभी नागरिकों की सहूलियत और आराम के लिए शिरपूर-वरवाडे नगरपरिषद पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।",
     "hindi_f1_title": "सरल ऑनलाइन शिकायत",
     "hindi_f1_desc": "बिना किसी कतार या कार्यालय गए, फोटो और सही पते के साथ मात्र 2 मिनट में अपनी शिकायत ऑनलाइन दर्ज करें।",
     "hindi_f2_title": "लाइव स्टेटस ट्रैकिंग",
     "hindi_f2_desc": "अपनी शिकायत की वास्तविक प्रगति, संबंधित विभाग और क्षेत्रीय अधिकारी की जांच रिपोर्ट कभी भी ऑनलाइन देखें।",
     "hindi_f3_title": "24x7 हेल्पलाइन व सहायता",
-    "hindi_f3_desc": "नगर निगम टोल-फ्री हेल्पलाइन 1800-SMART-CITY और आपातकालीन सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।",
+    "hindi_f3_desc": "नगरपरिषद हेल्पलाइन और सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।",
     "btn_switch_hindi": "हिंदी में पोर्टल देखें (Switch to Hindi)",
     "btn_hindi_lodge": "📝 नई शिकायत दर्ज करें",
 
@@ -393,24 +393,23 @@ const TRANSLATIONS = {
     "priority_urgent": "तातडीचे (Urgent)",
 
     // Footer
-    "footer_about_title": "स्मार्ट सिटी कनेक्ट",
-    "footer_about_text": "नागरिकांच्या सक्रिय सहभागासाठी, पारदर्शकतेसाठी आणि जलद नागरी सेवांसाठी तयार केलेले आधुनिक डिजिटल महापालिका पोर्टल.",
-    "footer_division": "🏛️ महानगरपालिका नागरी सेवा व जनसंपर्क विभाग",
+    "footer_about_title": "शिरपूर-वरवाडे नगरपरिषद",
+    "footer_about_text": "नागरिकांच्या सक्रिय सहभागासाठी, पारदर्शकतेसाठी आणि जलद नागरी सेवांसाठी तयार केलेले आधुनिक डिजिटल नगरपरिषद पोर्टल.",
+    "footer_division": "🏛️ नगरपरिषद नागरी सेवा व जनसंपर्क विभाग",
     "footer_services_title": "नागरिक सेवा",
     "footer_link_submit": "नवीन तक्रार नोंदवा",
     "footer_link_track": "तक्रारीची स्थिती तपासा",
     "footer_link_catalog": "नागरी सेवा सूची",
     "footer_link_lifecycle": "निवारण कार्यप्रणाली",
     "footer_admin_title": "प्रशासन व प्रकल्प",
-    "footer_link_admin": "महानगरपालिका प्रशासक लॉगिन",
+    "footer_link_admin": "नगरपरिषद प्रशासक लॉगिन",
     "footer_link_about": "पोर्टलबद्दल माहिती",
     "footer_link_contact": "विभाग संपर्क निर्देशिका",
-    "footer_link_download": "📥 प्रकल्प झिप (ZIP) डाउनलोड करा",
     "footer_help_title": "हेल्पलाईन व नागरी मदत",
-    "footer_tollfree": "📞 नागरी टोल-फ्री: १८००-स्मार्ट-सिटी",
-    "footer_email": "✉️ ई-मेल: support@smartcity.gov",
+    "footer_tollfree": "📞 नागरी हेल्पलाईन: माहिती लवकरच उपलब्ध होईल / Information pending",
+    "footer_email": "✉️ ई-मेल: माहिती लवकरच उपलब्ध होईल / Information pending",
     "footer_available": "नागरी आपत्कालीन सेवांसाठी २४x७ उपलब्ध.",
-    "footer_copyright": "स्मार्ट सिटी कनेक्ट — महानगरपालिका सेवा व तक्रार निवारण पोर्टल. सर्व हक्क राखीव."
+    "footer_copyright": "शिरपूर-वरवाडे नगरपरिषद — नागरी सेवा व तक्रार निवारण पोर्टल. सर्व हक्क राखीव."
   },
 
   hi: {
@@ -453,9 +452,9 @@ const TRANSLATIONS = {
 
     // Live Ticker (Hindi)
     "ticker_badge_label": "ताज़ा अपडेट्स",
-    "ticker_text_1": "शिरपुर वरवाडे नगरपरिषद: नागरिक विकास एवं जनसहभागिता अभियान 2026 जारी।",
-    "ticker_text_2": "शिरपुर वरवाडे नगरपरिषद: स्वच्छ व सुंदर शहर अभियान अंतर्गत ऑनलाइन शिकायत निवारण सेवा 24x7 सक्रिय।",
-    "ticker_text_3": "आपातकालीन नियंत्रण कक्ष: 02563-222100 | टोल-फ्री नंबर: 1800-SMART-CITY",
+    "ticker_text_1": "शिरपूर-वरवाडे नगरपरिषद: नागरिक विकास एवं जनसहभागिता अभियान 2026 जारी।",
+    "ticker_text_2": "शिरपूर-वरवाडे नगरपरिषद: स्वच्छ व सुंदर शहर अभियान अंतर्गत ऑनलाइन शिकायत निवारण सेवा 24x7 सक्रिय।",
+    "ticker_text_3": "आपातकालीन नियंत्रण कक्ष: माहिती लवकरच उपलब्ध होईल / Information pending",
 
     "hero_badge": "🌟 नगरपरिषद नागरिक सेवा एवं शिकायत निवारण पोर्टल",
     "hero_title": "पारदर्शी एवं जवाबदेह नागरिक प्रशासन",
@@ -468,7 +467,7 @@ const TRANSLATIONS = {
     "btn_admin_dashboard": "💼 प्रशासन डैशबोर्ड खोलें",
     "stat_total_complaints": "कुल दर्ज नागरिक शिकायतें",
     "stat_resolved_complaints": "सफलतापूर्वक हल की गईं",
-    "stat_active_departments": "सक्रिय नगर निगम विभाग",
+    "stat_active_departments": "सक्रिय नगर परिषद विभाग",
 
     // 4-Step Lifecycle
     "workflow_eyebrow": "पारदर्शी कार्यप्रणाली",
@@ -477,7 +476,7 @@ const TRANSLATIONS = {
     "step1_title": "1. दर्ज की गई (Submitted)",
     "step1_desc": "नागरिक फोटो, सटीक पते और श्रेणी के साथ ऑनलाइन शिकायत दर्ज करते हैं। तुरंत ट्रैकिंग नंबर जारी होता है।",
     "step2_title": "2. आवंटित (Assigned)",
-    "step2_desc": "नगर निगम प्रशासन प्राथमिकता जांचकर शिकायत को संबंधित विभाग (सड़क, जल, स्वच्छता, विद्युत) को सौंपता है।",
+    "step2_desc": "नगर परिषद प्रशासन प्राथमिकता जांचकर शिकायत को संबंधित विभाग (सड़क, जल, स्वच्छता, विद्युत) को सौंपता है।",
     "step3_title": "3. प्रगति पर (In Progress)",
     "step3_desc": "फील्ड कर्मचारी मौके पर पहुंचकर कार्य शुरू करते हैं और पोर्टल पर काम की स्थिति अपडेट करते हैं।",
     "step4_title": "4. हल किया गया (Resolved)",
@@ -492,35 +491,35 @@ const TRANSLATIONS = {
     "tab_both": "🌐 दोनों भाषाएं देखें / View Both",
 
     // Marathi Card Specifics
-    "marathi_card_badge": "महाराष्ट्र शासन व महानगरपालिका नागरी सेवा",
+    "marathi_card_badge": "महाराष्ट्र शासन व नगरपरिषद नागरी सेवा",
     "marathi_card_title": "नागरिक सुलभता व मराठी भाषा सहाय्य कक्ष",
-    "marathi_card_intro": "आपल्या सोयीसाठी आणि सुलभतेसाठी स्मार्ट सिटी कनेक्ट पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या वॉर्डातील किंवा परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.",
+    "marathi_card_intro": "आपल्या सोयीसाठी आणि सुलभतेसाठी शिरपूर-वरवाडे नगरपरिषद पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.",
     "marathi_f1_title": "जलद तक्रार नोंदणी",
     "marathi_f1_desc": "कोणत्याही कागदपत्रांशिवाय अवघ्या २ मिनिटांत फोटो, पत्ता आणि समस्येचे स्वरूप जोडून तक्रार नोंदवा.",
     "marathi_f2_title": "थेट स्थिती ट्रॅकिंग (Live Status)",
     "marathi_f2_desc": "तक्रार कोणत्या विभागात प्रलंबित आहे, कोणता अधिकारी काम करत आहे याची संपूर्ण माहिती २४x७ ऑनलाइन पहा.",
     "marathi_f3_title": "नागरी हेल्पलाईन व संपर्क",
-    "marathi_f3_desc": "महानगरपालिका टोल-फ्री क्रमांक १८००-स्मार्ट-सिटी आणि वॉर्ड नियंत्रण कक्ष सतत आपल्या सेवेत हजर.",
+    "marathi_f3_desc": "नगरपरिषद हेल्पलाईन आणि नियंत्रण कक्ष सतत आपल्या सेवेत हजर.",
     "btn_switch_marathi": "मराठीत पोर्टल वापरा (Switch to Marathi)",
     "btn_marathi_lodge": "📝 नवी तक्रार नोंदवा",
 
     // Hindi Card Specifics
-    "hindi_card_badge": "नगर निगम नागरिक सेवा एवं शिकायत निवारण",
+    "hindi_card_badge": "नगर परिषद नागरिक सेवा एवं शिकायत निवारण",
     "hindi_card_title": "नागरिक सुविधा एवं हिंदी भाषा सहायता केंद्र",
-    "hindi_card_intro": "सभी नागरिकों की सहूलियत और आराम के लिए स्मार्ट सिटी कनेक्ट पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले या सेक्टर की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।",
+    "hindi_card_intro": "सभी नागरिकों की सहूलियत और आराम के लिए शिरपूर-वरवाडे नगरपरिषद पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके क्षेत्र की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।",
     "hindi_f1_title": "सरल ऑनलाइन शिकायत",
     "hindi_f1_desc": "बिना किसी कतार या कार्यालय गए, फोटो और सही पते के साथ मात्र 2 मिनट में अपनी शिकायत ऑनलाइन दर्ज करें।",
     "hindi_f2_title": "लाइव स्टेटस ट्रैकिंग",
     "hindi_f2_desc": "अपनी शिकायत की वास्तविक प्रगति, संबंधित विभाग और क्षेत्रीय अधिकारी की जांच रिपोर्ट कभी भी ऑनलाइन देखें।",
     "hindi_f3_title": "24x7 हेल्पलाइन व सहायता",
-    "hindi_f3_desc": "नगर निगम टोल-फ्री हेल्पलाइन 1800-SMART-CITY और आपातकालीन सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।",
+    "hindi_f3_desc": "नगर परिषद हेल्पलाइन और आपातकालीन सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।",
     "btn_switch_hindi": "हिंदी में पोर्टल देखें (Active in Hindi)",
     "btn_hindi_lodge": "📝 नई शिकायत दर्ज करें",
 
     // Service Categories
     "services_eyebrow": "नागरिक सेवा सूची",
     "services_title": "आप किन समस्याओं की शिकायत कर सकते हैं?",
-    "services_desc": "आपके स्थानीय नगर निगम द्वारा प्रदान की जाने वाली सभी प्रमुख शहरी सेवाओं की सूची।",
+    "services_desc": "आपकी स्थानीय नगर परिषद द्वारा प्रदान की जाने वाली सभी प्रमुख शहरी सेवाओं की सूची।",
     "cat_roads_title": "सड़क क्षति एवं गड्ढे",
     "cat_roads_desc": "सड़क के खतरनाक गड्ढे, उखड़ा डामर, टूटे डिवाइडर और स्पीड ब्रेकर की मरम्मत की शिकायत दर्ज करें।",
     "cat_water_title": "पेयजल आपूर्ति समस्याएं",
@@ -597,24 +596,24 @@ const TRANSLATIONS = {
     "priority_urgent": "अति-आवश्यक (Urgent)",
 
     // Footer
-    "footer_about_title": "स्मार्ट सिटी कनेक्ट",
-    "footer_about_text": "नागरिक भागीदारी बढ़ाने, कार्यप्रवाह को सुव्यवस्थित करने और पारदर्शिता को बढ़ावा देने के लिए डिज़ाइन किया गया एक आधुनिक डिजिटल नगर निगम पोर्टल।",
-    "footer_division": "🏛️ नगर निगम नागरिक संचालन एवं जनसंपर्क प्रभाग",
+    "footer_about_title": "शिरपूर-वरवाडे नगरपरिषद",
+    "footer_about_text": "नागरिक भागीदारी बढ़ाने, कार्यप्रवाह को सुव्यवस्थित करने और पारदर्शिता को बढ़ावा देने के लिए डिज़ाइन किया गया एक आधुनिक डिजिटल नगर परिषद पोर्टल।",
+    "footer_division": "🏛️ नगर परिषद नागरिक संचालन एवं जनसंपर्क प्रभाग",
     "footer_services_title": "नागरिक सेवाएं",
     "footer_link_submit": "नई शिकायत दर्ज करें",
     "footer_link_track": "शिकायत की स्थिति जांचें",
     "footer_link_catalog": "नागरिक सेवा कैटलॉग",
     "footer_link_lifecycle": "समाधान जीवनचक्र",
     "footer_admin_title": "प्रशासन एवं प्रोजेक्ट",
-    "footer_link_admin": "नगर निगम व्यवस्थापक लॉगिन",
+    "footer_link_admin": "नगर परिषद व्यवस्थापक लॉगिन",
     "footer_link_about": "पोर्टल के बारे में",
     "footer_link_contact": "विभाग निर्देशिका",
     "footer_link_download": "📥 प्रोजेक्ट ज़िप (ZIP) डाउनलोड करें",
     "footer_help_title": "हेल्पलाइन एवं नागरिक सहायता",
-    "footer_tollfree": "📞 नागरिक टोल-फ्री: 1800-SMART-CITY",
-    "footer_email": "✉️ ईमेल: support@smartcity.gov",
+    "footer_tollfree": "📞 नागरिक हेल्पलाइन: माहिती लवकरच उपलब्ध होईल / Information pending",
+    "footer_email": "✉️ ईमेल: माहिती लवकरच उपलब्ध होईल / Information pending",
     "footer_available": "आपातकालीन नागरिक सेवाओं के लिए 24x7 उपलब्ध।",
-    "footer_copyright": "स्मार्ट सिटी कनेक्ट — नगर निगम सेवा एवं शिकायत पोर्टल। सर्वाधिकार सुरक्षित।"
+    "footer_copyright": "शिरपूर-वरवाडे नगरपरिषद — नगर परिषद सेवा एवं शिकायत पोर्टल। सर्वाधिकार सुरक्षित।"
   }
 };
 
@@ -695,7 +694,7 @@ function applyTranslations(lang) {
         "Streetlight problems": "पथदिवे / स्ट्रीटलाइट समस्या (Streetlight problems)",
         "Public infrastructure damage": "सार्वजनिक पायाभूत सुविधा नुकसान (Public infrastructure)",
         "Public park and public property issues": "सार्वजनिक बागा व उद्याने (Public parks & property)",
-        "Other municipal issues": "इतर महापालिका समस्या (Other municipal issues)"
+        "Other municipal issues": "इतर नगरपरिषद समस्या (Other municipal issues)"
       },
       hi: {
         "Road damage and potholes": "सड़क क्षति एवं गड्ढे (Road damage & potholes)",
@@ -705,7 +704,7 @@ function applyTranslations(lang) {
         "Streetlight problems": "स्ट्रीटलाइट समस्या (Streetlight problems)",
         "Public infrastructure damage": "सार्वजनिक बुनियादी ढांचा क्षति (Public infrastructure)",
         "Public park and public property issues": "पार्क एवं सार्वजनिक संपत्ति (Public parks & property)",
-        "Other municipal issues": "अन्य नगर निगम समस्याएं (Other municipal issues)"
+        "Other municipal issues": "अन्य नगर परिषद समस्याएं (Other municipal issues)"
       }
     };
 

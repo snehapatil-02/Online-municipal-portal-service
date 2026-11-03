@@ -1,5 +1,5 @@
 /**
- * Smart City Connect: Client-Side Form Validation
+ * Shirpur-Varwade Municipal Council: Client-Side Form Validation
  */
 
 document.addEventListener('DOMContentLoaded', function () {
