@@ -6,13 +6,13 @@ BASE_DIR = Path(__file__).resolve().parent
 
 class Config:
     """Base application configuration."""
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'scc-dev-secret-key-32-chars-safe-default-2026')
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'svn-dev-secret-key-32-chars-safe-default-2026')
     
     # In production, enforce that a custom secure SECRET_KEY is set
     if os.environ.get('FLASK_ENV') == 'production':
         if not os.environ.get('SECRET_KEY') or os.environ.get('SECRET_KEY') in (
-            'scc-dev-secret-key-32-chars-safe-default-2026',
-            'scc-dev-secret-key-change-in-production-2026-secure'
+            'svn-dev-secret-key-32-chars-safe-default-2026',
+            'svn-dev-secret-key-change-in-production-2026-secure'
         ):
             raise RuntimeError("CRITICAL: A secure, unique SECRET_KEY must be configured when FLASK_ENV is production.")
     

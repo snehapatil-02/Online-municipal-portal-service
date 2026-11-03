@@ -14,7 +14,7 @@ const TRANSLATIONS = {
     "nav_services": "Services",
     "nav_how_it_works": "How It Works",
     "nav_contact": "Contact",
-    "nav_corp": "Corporation",
+    "nav_corp": "Municipal Council",
     "nav_admin": "Administration",
     "nav_citizen": "Citizen",
     "nav_dashboard": "Dashboard",
@@ -112,7 +112,7 @@ const TRANSLATIONS = {
     // Service Categories
     "services_eyebrow": "Service Catalog",
     "services_title": "What Can You Report?",
-    "services_desc": "Comprehensive coverage of urban services managed by your local Municipal Corporation.",
+    "services_desc": "Comprehensive coverage of urban services managed by your local Municipal Council.",
     "cat_roads_title": "Road Damage & Potholes",
     "cat_roads_desc": "Report hazardous potholes, damaged asphalt, missing road dividers, and broken speed breakers.",
     "cat_water_title": "Water Supply Problems",
@@ -153,7 +153,7 @@ const TRANSLATIONS = {
 
     // Submit Complaint Page
     "submit_heading": "Submit Municipal Service Request / Complaint",
-    "submit_subheading": "Fill in the details below to report an issue to your municipal corporation",
+    "submit_subheading": "Fill in the details below to report an issue to your municipal council",
     "label_title": "Complaint Title",
     "placeholder_title": "e.g. Deep pothole damaging vehicles on Main St",
     "help_title": "Provide a concise, descriptive title (minimum 5 characters)",

@@ -58,7 +58,7 @@ def seed_demo_data(conn):
         INSERT INTO users (full_name, email, mobile, password_hash, role, ward, address, pincode)
         VALUES (?, ?, ?, ?, 'admin', 'Ward 24 - Administrative Zone', ?, '425405')
         ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash;
-    """, ("Municipal Council Administrator", admin_email, "+91 98765 00001", admin_hash, "Shirpur-Varwade Municipal Council Office"))
+    """, ("Municipal Council Administrator", admin_email, "+91 00000 00000", admin_hash, "Shirpur-Varwade Municipal Council Office"))
 
     citizen1_email = "citizen@example.invalid"
     c1_hash = generate_password_hash("Citizen@123")
