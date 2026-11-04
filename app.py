@@ -140,6 +140,18 @@ def create_app(config_class=Config):
     def contact():
         return render_template('contact.html')
 
+    @app.route('/tenders')
+    def tenders():
+        return render_template('placeholder.html', title_mr='ई-निविदा व लिलाव प्रसिद्धी', title_en='E-Tenders & Auctions', category='निविदा कक्ष / Tenders Cell')
+
+    @app.route('/notices')
+    def notices():
+        return render_template('placeholder.html', title_mr='जाहीर सूचना व परिपत्रके', title_en='Public Notices & Circulars', category='प्रशासकीय सूचना / Public Notices')
+
+    @app.route('/recruitment')
+    def recruitment():
+        return render_template('placeholder.html', title_mr='भरती व सेवा भरती निकाल', title_en='Recruitment & Results', category='सामान्य प्रशासन विभाग / General Administration')
+
     # Error Handlers
     @app.errorhandler(400)
     def bad_request(error):
