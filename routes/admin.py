@@ -18,6 +18,7 @@ def dashboard():
     resolved_complaints, _ = get_all_complaints(page=1, per_page=10, status='Resolved')
     recent_complaints, _ = get_all_complaints(page=1, per_page=8)
     departments = get_all_departments(include_inactive=False)
+    staff_members = get_department_staff(active_only=True)
 
     return render_template(
         'admin_dashboard.html',
@@ -26,6 +27,7 @@ def dashboard():
         resolved_complaints=resolved_complaints,
         recent_complaints=recent_complaints,
         departments=departments,
+        staff_members=staff_members,
         categories=CATEGORIES,
         priorities=PRIORITIES,
         statuses=STATUSES
