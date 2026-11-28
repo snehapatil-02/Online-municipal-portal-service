@@ -1,115 +1,114 @@
 {% extends 'base.html' %}
 
-{% block title %}About - {{ site.council_name_mr }}{% endblock %}
+{% block title %}About - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
-<!-- Page Banner: Love Shirpur Landmark Background -->
+<!-- Page Banner: Council Landmark Background -->
 <div class="page-banner page-banner-about">
   <div class="page-banner-content">
-    <span class="page-banner-tag">नगरपरिषद परिचय व ध्येय</span>
-    <h1>{{ site.council_name_mr }}</h1>
+    <span class="page-banner-tag" data-i18n="nav_overview">Council Overview &amp; Mission</span>
+    <h1 data-i18n="brand_title">{{ site.council_name_en }}</h1>
     <div style="font-weight: 600; color: #93c5fd; font-size: 1.1rem; margin-bottom: 0.5rem;">
-      {{ site.council_name_en }} • Dist. {{ site.district }}, {{ site.state }}
+      {{ site.council_name_en }} &bull; Dist. {{ site.district }}, {{ site.state }}
     </div>
     <p>
-      पारदर्शक कारभार, गतिमान नागरी सुविधा आणि लोकसहभागातून समृद्ध व सुंदर {{ site.taluka }} घडविण्याचा अविरत संकल्प.
+      Dedicated to transparent governance, responsive municipal services, and collaborative civic development for {{ site.taluka }}.
     </p>
   </div>
 </div>
 
 <div style="max-width: 950px; margin: 0 auto 3rem;">
   <div class="card" style="padding: 2rem; margin-bottom: 2rem; border-top: 4px solid var(--primary);">
-    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🏛️ {{ site.council_name_mr }} प्रशासकीय इमारत व पार्श्वभूमी</h2>
+    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🏛️ {{ site.council_name_en }} Administrative Headquarters &amp; Background</h2>
     
     <figure class="council-building-figure" style="margin: 1.25rem 0; text-align: center;">
       <img src="{{ url_for('static', filename='images/council-building-800.jpg') }}" 
-           alt="शिरपूर-वरवाडे नगरपरिषद कार्यालय / Shirpur-Varwade Municipal Council Office"
+           alt="Shirpur-Varwade Municipal Council Office"
            loading="lazy" class="img-fluid" style="max-width: 100%; height: auto; border-radius: 8px;">
-      <figcaption lang="mr" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">{{ site.council_name_mr }} मुख्य प्रशासकीय कार्यालय</figcaption>
+      <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">{{ site.council_name_en }} Main Administrative Headquarters</figcaption>
     </figure>
 
     <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1rem;">
-      {{ site.council_name_mr }} ही {{ site.district }} जिल्ह्यातील अग्रगण्य व विकासाभिमुख स्थानिक स्वराज्य संस्था आहे. तापी व अरुणावती खोऱ्यात वसलेले {{ site.taluka }} शहर आपल्या अद्वितीय शैक्षणिक संकुलांसाठी, सुनियोजित नागरी पायाभूत सुविधांसाठी आणि जलसंधारणाच्या आदर्श उपक्रमांसाठी संपूर्ण महाराष्ट्रात ओळखले जाते.
+      {{ site.council_name_en }} is a premier Class-B local urban municipal authority in {{ site.district }} district. Nestled along the Tapi and Arunavati river basins, {{ site.taluka }} is renowned across Maharashtra for its educational infrastructure, well-planned residential sectors, and pioneering check dam water conservation initiatives.
     </p>
     <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
-      नागरिकांच्या तक्रारींचे तात्काळ निवारण करण्यासाठी, कागदी फायलींचा वेळ वाचवण्यासाठी आणि प्रत्येक वॉर्डात पारदर्शक विकास पोहोचवण्यासाठी हे डिजिटल नागरी तक्रार व सेवा निवारण पोर्टल कार्यान्वित करण्यात आले आहे.
+      To provide immediate redressal of citizen grievances, eliminate paperwork delays, and bring accountable municipal services to every Prabhag (ward), this digital civic services portal operates 24x7.
     </p>
   </div>
 
   <!-- Shirpur City Gallery -->
   <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
-    <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--primary);">📸 शिरपूर शहर दर्शन (Shirpur City Glimpses)</h2>
+    <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--primary);">📸 Shirpur City Civic Gallery</h2>
     <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
-      शिरपूर-वरवाडे शहरातील प्रमुख नागरी आकर्षणे, सुनियोजित रस्ते व नगरपरिषद वास्तू.
+      Key municipal landmarks, well-planned roads, and civic facilities across Shirpur-Varwade.
     </p>
     <div class="shirpur-gallery-grid">
       <div class="shirpur-gallery-card">
-        <img src="{{ url_for('static', filename='images/council-building-800.jpg') }}" alt="नगरपरिषद प्रशासकीय इमारत" loading="lazy">
-        <figcaption>🏛️ नगरपरिषद प्रशासकीय इमारत</figcaption>
+        <img src="{{ url_for('static', filename='images/council-building-800.jpg') }}" alt="Council Administrative Building" loading="lazy">
+        <figcaption>🏛️ Council Administrative Building</figcaption>
       </div>
       <div class="shirpur-gallery-card">
-        <img src="{{ url_for('static', filename='images/love-shirpur.jpg') }}" alt="लव्ह शिरपूर उद्यान" loading="lazy">
-        <figcaption>💖 लव्ह शिरपूर उद्यान व सेल्फी पॉइंट</figcaption>
+        <img src="{{ url_for('static', filename='images/love-shirpur.jpg') }}" alt="Love Shirpur Public Garden" loading="lazy">
+        <figcaption>💖 Love Shirpur Public Garden</figcaption>
       </div>
       <div class="shirpur-gallery-card">
-        <img src="{{ url_for('static', filename='images/shirpur-aerial.jpg') }}" alt="शिरपूर शहर विहंगम दृश्य" loading="lazy">
-        <figcaption>🏙️ शिरपूर शहर विहंगम दृश्य</figcaption>
+        <img src="{{ url_for('static', filename='images/shirpur-aerial.jpg') }}" alt="Aerial View of Shirpur City" loading="lazy">
+        <figcaption>🏙️ Aerial View of Shirpur City</figcaption>
       </div>
       <div class="shirpur-gallery-card">
-        <img src="{{ url_for('static', filename='images/shirpur-street.jpg') }}" alt="शिरपूर मुख्य मार्ग व पथदिवे" loading="lazy">
-        <figcaption>🛣️ शिरपूर मुख्य मार्ग व पथदिवे</figcaption>
+        <img src="{{ url_for('static', filename='images/shirpur-street.jpg') }}" alt="Main Municipal Boulevard" loading="lazy">
+        <figcaption>🛣️ Main Municipal Boulevard &amp; Lighting</figcaption>
       </div>
     </div>
   </div>
 
   <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
-    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🌟 शिरपूर नागरी विकास व प्रमुख वैशिष्ट्ये</h2>
+    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">🌟 Civic Achievements &amp; Key Focus Areas</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
       <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-sm); border-left: 3px solid #0284c7;">
-        <h4 style="margin-bottom: 0.4rem; color: #0284c7;">💧 जलसंधारण 'शिरपूर पॅटर्न'</h4>
+        <h4 style="margin-bottom: 0.4rem; color: #0284c7;">💧 Water Conservation 'Shirpur Pattern'</h4>
         <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-          चेक डॅम आणि भूजल पुनर्भरणाच्या क्रांतीमुळे शिरपूर शहर व परिसरातील पिण्याच्या पाण्याचा प्रश्न शाश्वतपणे सोडविण्यात आला आहे.
+          Check dams and ground-water recharging systems ensure sustainable, reliable drinking water for urban residents and surrounding green belts year-round.
         </p>
       </div>
 
       <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-sm); border-left: 3px solid #16a34a;">
-        <h4 style="margin-bottom: 0.4rem; color: #16a34a;">🌿 स्वच्छ व हरित शिरपूर</h4>
+        <h4 style="margin-bottom: 0.4rem; color: #16a34a;">🌿 Clean &amp; Green Shirpur</h4>
         <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-          १००% दारोदारी घंटागाडीद्वारे कचरा संकलन, आधुनिक घनकचरा व्यवस्थापन, आणि शहरातील उद्यानांची नियमित देखभाल.
+          100% door-to-door waste collection with segregated bins, modern scientific processing, and beautifully maintained public parks ensure clean neighborhoods.
         </p>
       </div>
 
       <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-sm); border-left: 3px solid #7c3aed;">
-        <h4 style="margin-bottom: 0.4rem; color: #7c3aed;">📱 डिजिटल नागरी तक्रार निवारण</h4>
+        <h4 style="margin-bottom: 0.4rem; color: #7c3aed;">📱 24x7 Digital Grievance Redressal</h4>
         <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-          नागरिक घरबसल्या फोटो व अचूक प्रभागासह तक्रार नोंदवू शकतात व तिची प्रत्यक्ष स्थिती (Live Status) २४x७ ट्रॅक करू शकतात.
+          Citizens can lodge complaints with photos and location details from home, tracking live resolution and inspection remarks online.
         </p>
       </div>
     </div>
   </div>
 
   <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
-    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);">📋 नागरी सनद व तक्रार निवारण हमी (Citizen Charter)</h2>
+    <h2 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--primary);" data-i18n="nav_charter">📋 Citizen Charter &amp; Resolution Service SLA</h2>
     <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1rem;">
-      शिरपूर वरवाडे नगरपरिषद नागरिकांच्या तक्रारींचे निवारण कालमर्यादेत करण्यासाठी कटिबद्ध आहे:
+      Shirpur-Varwade Municipal Council commits to time-bound resolution of civic service grievances:
     </p>
     <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; padding: 0;">
-      <li>⚡ <strong>पथदिवे व स्ट्रीटलाइट बिघाड:</strong> २४ ते ४८ तासांच्या आत दुरुस्ती.</li>
-      <li>💧 <strong>पिण्याच्या पाण्याची पाईपलाईन गळती:</strong> १२ ते २४ तासांच्या आत तात्काळ दुरुस्ती.</li>
-      <li>🗑️ <strong>कचरा संकलन व स्वच्छता:</strong> २४ तासांच्या आत कचरा उचल व साफसफाई.</li>
-      <li>🌊 <strong>गटार चोकअप व सांडपाणी:</strong> २४ ते ३६ तासांत सक्शन मशीनद्वारे निचरा.</li>
-      <li>🛣️ <strong>रस्ते व खड्डे दुरुस्ती:</strong> प्राधान्यक्रमानुसार डांबरीकरण अथवा ब्लॉक पॅचवर्क.</li>
+      <li>⚡ <strong>Streetlight &amp; Electrical Failures:</strong> Inspected and restored within 24 to 48 hours.</li>
+      <li>💧 <strong>Drinking Water Pipeline Leaks:</strong> Priority response and repair within 12 to 24 hours.</li>
+      <li>🗑️ <strong>Garbage &amp; Sanitation Clearances:</strong> Cleaned up and cleared within 24 hours.</li>
+      <li>🌊 <strong>Drainage &amp; Sewer Clogs:</strong> De-silted and cleared with suction crews within 24 to 36 hours.</li>
+      <li>🛣️ <strong>Road Damage &amp; Potholes:</strong> Prioritized cold-mix and asphalt resurfacing.</li>
     </ul>
   </div>
 
   <div style="text-align: center; margin-top: 2rem;">
     <a href="{{ url_for('contact') }}" class="btn btn-outline" style="margin-right: 0.75rem;">
-      📞 सर्व विभागीय संपर्क पहा
+      📞 View Department Directory
     </a>
     <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary">
-      📝 नवी तक्रार नोंदवा
+      📝 Submit New Complaint
     </a>
   </div>
 </div>
 {% endblock %}
-

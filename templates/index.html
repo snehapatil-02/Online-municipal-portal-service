@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}मुखपृष्ठ - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Home - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 </div> <!-- Close container for full-width hero -->
@@ -21,7 +21,7 @@
     <div class="hero-slide active" data-slide="0">
       <div class="hero-content">
         <div class="hero-council-tag">
-          🏛️ {{ site.council_name_mr }} • {{ site.district }}
+          🏛️ {{ site.council_name_en }} • {{ site.district }}
         </div>
         <h1 data-i18n="hero_title_1">Transparent & Accountable Governance</h1>
         <p data-i18n="hero_desc_1">
@@ -52,7 +52,7 @@
     <div class="hero-slide" data-slide="1">
       <div class="hero-content">
         <div class="hero-council-tag">
-          🌿 स्वच्छ व सुंदर शिरपूर मोहीम
+          🌿 Clean & Green Shirpur Initiative
         </div>
         <h1 data-i18n="hero_title_2">Clean, Green & Smart Shirpur</h1>
         <p data-i18n="hero_desc_2">
@@ -74,7 +74,7 @@
     <div class="hero-slide" data-slide="2">
       <div class="hero-content">
         <div class="hero-council-tag">
-          ⚡ २४x७ जलद नागरी तक्रार निवारण
+          ⚡ 24x7 Digital Grievance Redressal
         </div>
         <h1 data-i18n="hero_title_3">Citizen-Centric Digital Municipal Services</h1>
         <p data-i18n="hero_desc_3">
@@ -114,9 +114,9 @@
         <div class="ticker-track">
           <span class="ticker-item" data-i18n="ticker_text_1">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — {{ site.council_name_en }}.</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item" data-i18n="ticker_text_2">{{ site.council_name_mr }}: स्वच्छ व सुंदर शहर मोहीम अंतर्गत ऑनलाइन तक्रार निवारण सेवा २४x७ सुरू.</span>
+          <span class="ticker-item" data-i18n="ticker_text_2">{{ site.council_name_en }}: 24x7 Online Citizen Grievance Redressal and Urban Civic Services Active.</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item" data-i18n="ticker_text_3">आपत्कालीन नागरी नियंत्रण कक्ष: {{ site.helpline }} | टोल-फ्री हेल्पलाईन: {{ site.helpline }}</span>
+          <span class="ticker-item" data-i18n="ticker_text_3">Civic Emergency Control Room: {{ site.helpline }} | Toll-Free Helpline: {{ site.helpline }}</span>
           <span class="ticker-divider">•</span>
           <span class="ticker-item">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — {{ site.council_name_en }}.</span>
         </div>
@@ -156,14 +156,14 @@
     <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #9333ea;">
       <div style="font-size: 2.2rem; background: #f3e8ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏛️</div>
       <div>
-        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">{{ site.council_name_mr }}</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">{{ site.district }} जिल्हा • {{ site.state }}</div>
+        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">{{ site.council_name_en }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">{{ site.district }} District • {{ site.state }}</div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================
-       DEDICATED MULTILINGUAL CIVIC ASSISTANCE SECTION (MARATHI & HINDI)
+       DEDICATED MULTILINGUAL CIVIC ASSISTANCE SECTION (ENGLISH & HINDI)
        =================================================================== -->
   <section class="multilingual-section" id="citizenLanguageHub">
     <div class="multilingual-header">
@@ -171,80 +171,80 @@
         🌐 MULTILINGUAL CIVIC ASSISTANCE
       </div>
       <h2 data-i18n="lang_section_title">
-        नागरिक भाषा सहाय्य मंच / Citizen Support in Your Preferred Language
+        Citizen Support in Your Preferred Language
       </h2>
       <p data-i18n="lang_section_desc">
-        नागरिकांच्या सुलभतेसाठी आणि आरामासाठी हे पोर्टल संपूर्ण मराठी व हिंदी भाषेत उपलब्ध आहे. आपल्या आवडीची भाषा निवडा व एका क्लिकवर संपूर्ण पोर्टल बदला.
+        We are dedicated to citizen comfort. Choose between English and Hindi for convenient, respectful, and crystal-clear civic interaction.
       </p>
     </div>
 
     <!-- Language Navigation Tabs -->
     <div class="lang-tabs">
       <button type="button" class="lang-tab-btn active" data-target="both" onclick="switchLangSectionTab('both')">
-        <span data-i18n="tab_both">🌐 दोन्ही भाषा पहा / View Both</span>
+        <span data-i18n="tab_both">🌐 View Both Portals</span>
       </button>
-      <button type="button" class="lang-tab-btn" data-target="marathi" onclick="switchLangSectionTab('marathi')">
-        <span>🚩 मराठी नागरी विभाग (Section 1)</span>
+      <button type="button" class="lang-tab-btn" data-target="en" onclick="switchLangSectionTab('en')">
+        <span>🇬🇧 English Portal (Default)</span>
       </button>
-      <button type="button" class="lang-tab-btn" data-target="hindi" onclick="switchLangSectionTab('hindi')">
-        <span>🚩 हिंदी नागरिक अनुभाग (Section 2)</span>
+      <button type="button" class="lang-tab-btn" data-target="hi" onclick="switchLangSectionTab('hi')">
+        <span>🇮🇳 हिंदी नागरिक अनुभाग (Hindi)</span>
       </button>
     </div>
 
-    <!-- Dual Cards for Marathi and Hindi -->
+    <!-- Dual Cards for English and Hindi -->
     <div class="lang-cards-grid">
       
-      <!-- Section 1: Marathi (मराठी नागरी सहाय्य विभाग) -->
-      <article class="lang-civic-card marathi-theme" id="marathiSectionCard">
+      <!-- Section 1: English (Default Primary Portal) -->
+      <article class="lang-civic-card english-theme" id="englishSectionCard">
         <div>
-          <span class="lang-card-pill">विभाग १ • मराठी भाषा सहाय्य</span>
-          <h3 data-i18n="marathi_card_title">नागरिक सुलभता व मराठी भाषा सहाय्य कक्ष</h3>
-          <p class="card-intro" data-i18n="marathi_card_intro">
-            आपल्या सोयीसाठी आणि सुलभतेसाठी {{ site.council_name_mr }} पोर्टल आता संपूर्ण मराठीत उपलब्ध आहे. आपल्या वॉर्डातील किंवा परिसरातील रस्ते, पाणीपुरवठा, स्वच्छता, सांडपाणी, पथदिवे यांसारख्या कोणत्याही समस्येचे घरबसल्या थेट निवारण करा.
+          <span class="lang-card-pill">Section 1 • English Citizen Services</span>
+          <h3 data-i18n="english_card_title">Citizen Facilitation & English Help Center</h3>
+          <p class="card-intro" data-i18n="english_card_intro">
+            For your convenience and ease of access, the {{ site.council_name_en }} portal is available in full English. Report and resolve any municipal issue in your neighborhood directly from home.
           </p>
 
           <div class="lang-feature-list">
             <div class="lang-feature-row">
               <div class="f-icon">📝</div>
               <div>
-                <h4 data-i18n="marathi_f1_title">जलद तक्रार नोंदणी</h4>
-                <p data-i18n="marathi_f1_desc">कोणत्याही कागदपत्रांशिवाय अवघ्या २ मिनिटांत फोटो, पत्ता आणि समस्येचे स्वरूप जोडून तक्रार नोंदवा.</p>
+                <h4 data-i18n="english_f1_title">Fast Grievance Submission</h4>
+                <p data-i18n="english_f1_desc">Submit a complaint in under 2 minutes with photos, exact address, and department selection without visiting council offices.</p>
               </div>
             </div>
 
             <div class="lang-feature-row">
               <div class="f-icon">🔍</div>
               <div>
-                <h4 data-i18n="marathi_f2_title">थेट स्थिती ट्रॅकिंग (Live Status)</h4>
-                <p data-i18n="marathi_f2_desc">तक्रार कोणत्या विभागात प्रलंबित आहे, कोणता अधिकारी काम करत आहे याची संपूर्ण माहिती २४x७ ऑनलाइन पहा.</p>
+                <h4 data-i18n="english_f2_title">Live Status Tracking</h4>
+                <p data-i18n="english_f2_desc">Track real-time progress, assigned field officers, and inspect inspection reports 24x7 online.</p>
               </div>
             </div>
 
             <div class="lang-feature-row">
               <div class="f-icon">📞</div>
               <div>
-                <h4 data-i18n="marathi_f3_title">नागरी हेल्पलाईन व संपर्क</h4>
-                <p data-i18n="marathi_f3_desc">महानगरपालिका टोल-फ्री क्रमांक १८००-स्मार्ट-सिटी आणि वॉर्ड नियंत्रण कक्ष सतत आपल्या सेवेत हजर.</p>
+                <h4 data-i18n="english_f3_title">Civic Helpline & Assistance</h4>
+                <p data-i18n="english_f3_desc">Shirpur-Varwade Control Room and Toll-Free assistance desk are always ready to assist citizens.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="lang-card-actions">
-          <button type="button" class="btn-lang-action primary-mr" onclick="setLanguage('mr')">
-            🚩 मराठीत पोर्टल वापरा
+          <button type="button" class="btn-lang-action primary-en" onclick="setLanguage('en')">
+            🇬🇧 Switch to English
           </button>
           {% if current_user and current_user.role == 'citizen' %}
             <a href="{{ url_for('complaints.submit') }}" class="btn-lang-action outline-light">
-              📝 नवी तक्रार नोंदवा
+              📝 Submit New Complaint
             </a>
           {% else %}
             <a href="{{ url_for('auth.login') }}" class="btn-lang-action outline-light">
-              🔑 नागरिक लॉगिन
+              🔑 Citizen Login
             </a>
           {% endif %}
           <a href="{{ url_for('contact') }}" class="btn-lang-action outline-light">
-            📞 मदत निर्देशिका
+            📞 Helpline Directory
           </a>
         </div>
       </article>
@@ -252,10 +252,10 @@
       <!-- Section 2: Hindi (हिंदी नागरिक सहायता अनुभाग) -->
       <article class="lang-civic-card hindi-theme" id="hindiSectionCard">
         <div>
-          <span class="lang-card-pill">विभाग २ • हिंदी नागरिक सहायता</span>
+          <span class="lang-card-pill">अनुभाग २ • हिंदी नागरिक सहायता</span>
           <h3 data-i18n="hindi_card_title">नागरिक सुविधा एवं हिंदी भाषा सहायता केंद्र</h3>
           <p class="card-intro" data-i18n="hindi_card_intro">
-            सभी नागरिकों की सहूलियत और आराम के लिए स्मार्ट सिटी कनेक्ट पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले या सेक्टर की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।
+            सभी नागरिकों की सहूलियत और आराम के लिए शिरपुर-वरवाडे नगर परिषद पोर्टल पूर्ण हिंदी भाषा में उपलब्ध है। आपके मोहल्ले या सेक्टर की सड़क मरम्मत, पेयजल, स्ट्रीटलाइट, सीवरेज अथवा कचरा प्रबंधन की समस्याओं का त्वरित और पारदर्शी समाधान पाएं।
           </p>
 
           <div class="lang-feature-list">
@@ -279,7 +279,7 @@
               <div class="f-icon">📞</div>
               <div>
                 <h4 data-i18n="hindi_f3_title">24x7 हेल्पलाइन व सहायता</h4>
-                <p data-i18n="hindi_f3_desc">नगरपरिषद हेल्पलाइन {{ site.helpline }} और सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।</p>
+                <p data-i18n="hindi_f3_desc">नगर परिषद हेल्पलाइन {{ site.helpline }} और सहायता डेस्क सदैव आपके सहयोग हेतु तत्पर।</p>
               </div>
             </div>
           </div>
@@ -287,7 +287,7 @@
 
         <div class="lang-card-actions">
           <button type="button" class="btn-lang-action primary-hi" onclick="setLanguage('hi')">
-            🚩 हिंदी में पोर्टल देखें
+            🇮🇳 हिंदी में पोर्टल देखें
           </button>
           {% if current_user and current_user.role == 'citizen' %}
             <a href="{{ url_for('complaints.submit') }}" class="btn-lang-action outline-light">

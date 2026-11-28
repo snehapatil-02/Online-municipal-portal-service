@@ -1,18 +1,18 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ title_mr }} - {{ site.council_name_mr }}{% endblock %}
+{% block title %}{{ title_en }} - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 <!-- Page Hero Banner -->
 <div class="page-banner page-banner-services">
   <div class="page-banner-content">
-    <span class="page-banner-tag">{{ category or 'अधिकृत नगरपरिषद कक्ष / Official Municipal Section' }}</span>
-    <h1>{{ title_mr }}</h1>
+    <span class="page-banner-tag">{{ category or 'Official Municipal Section' }}</span>
+    <h1>{{ title_en }}</h1>
     <div style="font-weight: 600; color: #93c5fd; font-size: 1.1rem; margin-bottom: 0.5rem;">
-      {{ title_en }} &bull; {{ site.council_name_en }}
+      {{ title_hi or title_en }} &bull; {{ site.council_name_en }}
     </div>
     <p>
-      {{ site.council_name_mr }} अंतर्गत अधिकृत पारदर्शक माहिती व सार्वजनिक प्रसिद्धी फलक.
+      Official public notice and announcement bulletin of {{ site.council_name_en }}.
     </p>
   </div>
 </div>
@@ -24,25 +24,25 @@
       <div style="font-size: 2rem; color: #f59e0b;">📢</div>
       <div>
         <h2 style="font-size: 1.35rem; color: var(--primary); margin-bottom: 0.5rem;">
-          {{ title_mr }} ({{ title_en }})
+          {{ title_en }} {% if title_hi %}<small style="font-size: 1rem; color: var(--text-muted);">({{ title_hi }})</small>{% endif %}
         </h2>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.6;">
-          शिरपूर-वरवाडे नगरपरिषद प्रशासकीय कार्यप्रणालीनुसार नवीनतम अधिकृत दस्तऐवज, निविदा मसुदा व सूचना प्रसिद्धी प्रक्रिया सुरू आहे.
+          Official documents, active tender notices, and recruitment circulars for {{ site.council_name_en }} are updated here regularly.
         </p>
         
         <div style="padding: 1rem 1.25rem; background: #fefce8; border: 1px solid #fef08a; border-radius: var(--radius-sm); font-size: 0.9rem; color: #854d0e; margin-bottom: 1.5rem;">
-          ℹ️ <strong>अधिकृत नोंद:</strong> {{ site.pending_text or "माहिती लवकरच उपलब्ध होईल / Information pending from council office" }}
+          ℹ️ <strong>Official Notice:</strong> {{ site.pending_text or 'Information pending from municipal council office' }}
         </div>
 
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
           <a href="{{ url_for('complaints.submit') }}" class="btn btn-primary btn-sm">
-            📝 नागरी तक्रार नोंदवा
+            📝 Submit Civic Complaint
           </a>
           <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm">
-            📞 संपर्क कक्ष निर्देशिका
+            📞 Contact Directory
           </a>
           <a href="{{ url_for('index') }}" class="btn btn-outline btn-sm">
-            🏠 मुख्यपृष्ठावर परत जा
+            🏠 Return to Home
           </a>
         </div>
       </div>
@@ -50,4 +50,3 @@
   </div>
 </div>
 {% endblock %}
-

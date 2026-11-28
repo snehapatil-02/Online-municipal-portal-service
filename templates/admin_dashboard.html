@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Admin Dashboard - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Admin Dashboard - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 
@@ -9,22 +9,22 @@
 <div class="adm-header">
   <div class="adm-header-left">
     <div class="adm-badge">💼 Municipal Operations Command Center</div>
-    <h2 class="adm-title">{{ site.council_name_mr }} तक्रार निवारण व नागरी सेवा नियंत्रण केंद्र</h2>
+    <h2 class="adm-title">{{ site.council_name_en }} Grievance Redressal & Control Center</h2>
     <p class="adm-sub">
-      प्रशासक: <strong>{{ current_user.full_name }}</strong> ({{ current_user.email }}) &bull; Municipal Operations Command Center &bull; Shirpur Warwade Grievance Oversight
+      Admin: <strong>{{ current_user.full_name }}</strong> ({{ current_user.email }}) &bull; Municipal Operations Command Center &bull; Shirpur Warwade Grievance Oversight
     </p>
   </div>
   <div class="adm-header-actions">
     <a href="{{ url_for('complaints.submit') }}" class="btn btn-warning" style="background:#f59e0b; color:#fff; border:none; font-weight:700;">
-      ➕ नवी तक्रार नोंदवा (New Ticket)
+      ➕ New Ticket
     </a>
     <a href="{{ url_for('departments.manage') }}" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">
-      🏢 विभाग व्यवस्थापन (Departments)
+      🏢 Manage Departments
     </a>
     <a href="{{ url_for('admin.complaints') }}" class="btn btn-primary">
-      📑 सर्व तक्रार नोंदवही (All Registry &rarr;)
+      📑 All Complaints Registry &rarr;
     </a>
-    <a href="{{ url_for('auth.logout') }}" class="btn btn-danger-outline">⏻ बाहेर पडा (Sign Out)</a>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-danger-outline">⏻ Sign Out</a>
   </div>
 </div>
 
@@ -35,45 +35,45 @@
 
   <div class="kpi-card kpi-blue">
     <div class="kpi-info">
-      <div class="kpi-label">एकूण तक्रारी (Total Inflow)</div>
+      <div class="kpi-label">Total Inflow (All Complaints)</div>
       <div class="kpi-number">{{ stats.total }}</div>
-      <div class="kpi-sub">नोंदणी झालेल्या सर्व तक्रारी</div>
+      <div class="kpi-sub">Total registered civic complaints</div>
     </div>
     <div class="kpi-icon">📁</div>
   </div>
 
   <div class="kpi-card kpi-amber">
     <div class="kpi-info">
-      <div class="kpi-label">नव्या तक्रारी (New Submitted)</div>
+      <div class="kpi-label">New Submitted Complaints</div>
       <div class="kpi-number">{{ stats.submitted }}</div>
-      <div class="kpi-sub">विभागाकडे वर्ग करणे बाकी</div>
+      <div class="kpi-sub">Pending assignment to department</div>
     </div>
     <div class="kpi-icon">⏳</div>
   </div>
 
   <div class="kpi-card kpi-purple">
     <div class="kpi-info">
-      <div class="kpi-label">काम प्रगतीपथावर (In Progress)</div>
+      <div class="kpi-label">In Progress (Active Work)</div>
       <div class="kpi-number" style="color: #7c3aed;">{{ stats.in_progress }}</div>
-      <div class="kpi-sub">प्रत्यक्ष दुरुस्ती सुरू असलेली कामे</div>
+      <div class="kpi-sub">On-ground repair operations underway</div>
     </div>
     <div class="kpi-icon">🔧</div>
   </div>
 
   <div class="kpi-card kpi-green">
     <div class="kpi-info">
-      <div class="kpi-label">निवारण झालेल्या (Fully Solved)</div>
+      <div class="kpi-label">Fully Resolved & Closed</div>
       <div class="kpi-number" style="color: #16a34a;">{{ stats.resolved }}</div>
-      <div class="kpi-sub">यशस्वीरीत्या पूर्ण झालेली कामे</div>
+      <div class="kpi-sub">Successfully addressed and closed</div>
     </div>
     <div class="kpi-icon">✅</div>
   </div>
 
   <div class="kpi-card kpi-crimson">
     <div class="kpi-info">
-      <div class="kpi-label">तातडीच्या तक्रारी (Urgent Priority)</div>
+      <div class="kpi-label">Urgent Priority Backlog</div>
       <div class="kpi-number" style="color: #dc2626;">{{ stats.high_priority }}</div>
-      <div class="kpi-sub">तातडीने लक्ष देण्याची गरज</div>
+      <div class="kpi-sub">Immediate public safety hazards</div>
     </div>
     <div class="kpi-icon">🚨</div>
   </div>
@@ -85,12 +85,12 @@
 ══════════════════════════════════════════════════ -->
 {% set res_rate = ((stats.resolved / stats.total * 100) | round(1)) if stats.total > 0 else 0 %}
 <div class="resolution-banner">
-  <div class="res-label">📊 शिरपूर-वरवाडे तक्रार निवारण प्रमाण (Resolution Rate)</div>
+  <div class="res-label">📊 Municipal Grievance Resolution Rate</div>
   <div class="res-bar-wrap">
     <div class="res-bar-fill" style="width: {{ res_rate }}%;"></div>
   </div>
   <div class="res-percent">{{ res_rate }}%</div>
-  <div class="res-detail">एकूण {{ stats.total }} पैकी <strong>{{ stats.resolved }}</strong> तक्रारींचे निवारण पूर्ण.</div>
+  <div class="res-detail">Total <strong>{{ stats.resolved }}</strong> of {{ stats.total }} registered complaints have been resolved.</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════
@@ -101,15 +101,15 @@
   <!-- Tabs Navigation Header -->
   <div class="dashboard-tabs-nav">
     <button type="button" class="d-tab-btn active" onclick="switchDashboardTab('tab-unresolved')">
-      ⚠️ निवारण करणे बाकी तक्रारी (To Be Solved)
+      ⚠️ Action Required / Backlog (To Be Solved)
       <span class="tab-badge-counter badge-amber">{{ unresolved_complaints|length }}</span>
     </button>
     <button type="button" class="d-tab-btn" onclick="switchDashboardTab('tab-resolved')">
-      ✅ निवारण झालेल्या तक्रारी (Fully Solved)
+      ✅ Resolved & Closed Archive (Fully Solved)
       <span class="tab-badge-counter badge-green">{{ resolved_complaints|length }}</span>
     </button>
     <button type="button" class="d-tab-btn" onclick="switchDashboardTab('tab-analytics')">
-      📈 सांख्यिकी व विभाग विश्लेषण (Analytics & Charts)
+      📈 Department Analytics & Performance Charts
     </button>
   </div>
 
@@ -118,12 +118,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
       <div>
         <h3 style="margin:0; font-size:1.15rem; color:#1e293b; display:flex; align-items:center; gap:0.5rem;">
-          <span>🛠️</span> प्रत्यक्ष जागेवर निवारण करावयाच्या प्रलंबित तक्रारी (Action Required)
+          <span>🛠️</span> Complaints Requiring Field Action & Resolution
         </h3>
-        <small style="color:var(--text-muted);">यादीतील कोणत्याही तक्रारीला थेट 'काम सुरू करा' किंवा 'निवारण झाले' म्हणून नोंदवा.</small>
+        <small style="color:var(--text-muted);">Assign departments, start field operations, or resolve tickets directly using the quick action controls.</small>
       </div>
       <a href="{{ url_for('admin.complaints') }}?status=Submitted" class="btn btn-outline-primary btn-sm">
-        सर्व प्रलंबित पाहा &rarr;
+        View All Pending &rarr;
       </a>
     </div>
 
@@ -132,13 +132,13 @@
       <table class="data-table" style="font-size:0.88rem;">
         <thead>
           <tr style="background:#f8fafc;">
-            <th>तक्रार क्र. / Ref</th>
-            <th>नागरिक / Citizen</th>
-            <th>तक्रारीचा विषय / Title &amp; Ward</th>
-            <th>विभाग / Category</th>
-            <th>प्राधान्य</th>
-            <th>स्थिती / Status</th>
-            <th style="text-align:center; min-width:210px;">थेट निवारण कृती (Quick Action)</th>
+            <th>Complaint Ref</th>
+            <th>Citizen</th>
+            <th>Title &amp; Ward</th>
+            <th>Department / Category</th>
+            <th>Priority</th>
+            <th>Status / Status</th>
+            <th style="text-align:center; min-width:210px;">Quick Resolution Action</th>
           </tr>
         </thead>
         <tbody>
@@ -163,7 +163,7 @@
             <td>
               <span style="font-weight:600; font-size:0.83rem;">{{ comp.category }}</span>
               <div style="font-size:0.75rem; color:var(--text-muted);">
-                {{ comp.department_name or 'विभागाकडे वर्ग बाकी' }}
+                {{ comp.department_name or 'Pending Assignment' }}
               </div>
             </td>
             <td>
@@ -178,8 +178,8 @@
                 <!-- Quick Assign Modal Trigger -->
                 <button type="button" class="btn btn-sm btn-outline-primary"
                         onclick="openQuickAssignModal('{{ comp.id }}', '{{ comp.complaint_number }}', '{{ comp.title|replace('\'', '\\\'') }}', '{{ comp.department_id or '' }}')"
-                        style="padding:0.35rem 0.6rem; font-size:0.78rem;" title="विभागाकडे वर्ग करा">
-                  📋 नेमणूक (Assign)
+                        style="padding:0.35rem 0.6rem; font-size:0.78rem;" title="Assign to Department">
+                  📋 Assign
                 </button>
 
                 <!-- Quick Mark In Progress -->
@@ -187,9 +187,9 @@
                 <form method="POST" action="{{ url_for('admin.update_status', complaint_id=comp.id) }}" style="display:inline;">
                   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="new_status" value="In Progress">
-                  <input type="hidden" name="remarks" value="कामाची प्रत्यक्ष पाहणी करून दुरुस्ती सुरू करण्यात आली आहे.">
-                  <button type="submit" class="btn btn-sm btn-outline-warning" title="काम सुरू करा" style="padding:0.35rem 0.6rem; font-size:0.78rem;">
-                    🔧 सुरू करा
+                  <input type="hidden" name="remarks" value="Field inspection completed and repair operations underway.">
+                  <button type="submit" class="btn btn-sm btn-outline-warning" title="Mark Work Started" style="padding:0.35rem 0.6rem; font-size:0.78rem;">
+                    🔧 Start Work
                   </button>
                 </form>
                 {% endif %}
@@ -198,12 +198,12 @@
                 <button type="button" class="btn btn-sm btn-success" 
                         onclick="openQuickResolveModal('{{ comp.id }}', '{{ comp.complaint_number }}', '{{ comp.title|replace('\'', '\\\'') }}')" 
                         style="padding:0.35rem 0.65rem; font-size:0.78rem; background:#16a34a; border-color:#16a34a; color:#fff; font-weight:700;">
-                  ✅ निवारण करा (Solve)
+                  ✅ Mark Resolved
                 </button>
 
                 <!-- Full details link -->
-                <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" class="btn btn-outline btn-sm" style="padding:0.35rem 0.55rem; font-size:0.78rem;" title="सविस्तर माहिती">
-                  तपशील &rarr;
+                <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" class="btn btn-outline btn-sm" style="padding:0.35rem 0.55rem; font-size:0.78rem;" title="Detailed View">
+                  Details &rarr;
                 </a>
               </div>
             </td>
@@ -215,8 +215,8 @@
     {% else %}
     <div style="text-align:center; padding:3rem; color:var(--text-muted);">
       <div style="font-size:2.5rem; margin-bottom:0.5rem;">🎉</div>
-      <h4>सर्व तक्रारींचे यशस्वीरीत्या निवारण झाले आहे!</h4>
-      <p style="font-size:0.9rem;">सध्या कोणत्याही प्रलंबित तक्रारी शिल्लक नाहीत.</p>
+      <h4>All complaints have been successfully resolved!</h4>
+      <p style="font-size:0.9rem;">There are currently no pending complaints in the queue.</p>
     </div>
     {% endif %}
   </div>
@@ -226,12 +226,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
       <div>
         <h3 style="margin:0; font-size:1.15rem; color:#166534; display:flex; align-items:center; gap:0.5rem;">
-          <span>✅</span> यशस्वीरीत्या निवारण झालेल्या तक्रारी (Resolved &amp; Closed Archive)
+          <span>✅</span> Resolved &amp; Closed Complaints Archive
         </h3>
-        <small style="color:var(--text-muted);">नगरपरिषदेच्या संबंधित विभागाने पूर्ण केलेल्या नागरी समस्यांची सूची.</small>
+        <small style="color:var(--text-muted);">Official register of citizen complaints successfully resolved by municipal departments.</small>
       </div>
       <a href="{{ url_for('admin.complaints') }}?status=Resolved" class="btn btn-outline-success btn-sm">
-        सर्व निवारण झालेल्या तक्रारी पाहा &rarr;
+        View Full Resolution Archive &rarr;
       </a>
     </div>
 
@@ -240,13 +240,13 @@
       <table class="data-table" style="font-size:0.88rem;">
         <thead>
           <tr style="background:#f0fdf4;">
-            <th>तक्रार क्र. / Ref</th>
-            <th>नागरिक</th>
-            <th>तक्रारीचा विषय</th>
-            <th>विभाग</th>
-            <th>निवारण दिनांक (Resolved Date)</th>
-            <th>स्थिती</th>
-            <th style="text-align:right;">तपशील</th>
+            <th>Complaint Ref</th>
+            <th>Citizen</th>
+            <th>Subject &amp; Category</th>
+            <th>Department</th>
+            <th>Resolved Date</th>
+            <th>Status</th>
+            <th style="text-align:right;">Details</th>
           </tr>
         </thead>
         <tbody>
@@ -277,7 +277,7 @@
             </td>
             <td style="text-align:right;">
               <a href="{{ url_for('complaints.details', complaint_number=comp.complaint_number) }}" class="btn btn-outline btn-sm">
-                पहा &rarr;
+                View &rarr;
               </a>
             </td>
           </tr>
@@ -287,7 +287,7 @@
     </div>
     {% else %}
     <div style="text-align:center; padding:3rem; color:var(--text-muted);">
-      <p>अद्याप कोणतीही तक्रार निवारण झालेली नाही.</p>
+      <p>No complaints have been closed yet.</p>
     </div>
     {% endif %}
   </div>
@@ -298,7 +298,7 @@
       <!-- Status Chart -->
       <div class="card adm-chart-card">
         <div class="card-header">
-          <h3>🍩 तक्रार स्थिती वितरण (Status Distribution)</h3>
+          <h3>🍩 Complaint Status Distribution</h3>
         </div>
         <div class="card-body chart-body">
           <canvas id="statusChart"></canvas>
@@ -308,7 +308,7 @@
       <!-- Category Chart -->
       <div class="card adm-chart-card adm-chart-wide">
         <div class="card-header">
-          <h3>📊 विभागनिहाय तक्रार प्रमाण (Complaints by Category)</h3>
+          <h3>📊 Complaints by Department Category</h3>
         </div>
         <div class="card-body chart-body">
           <canvas id="categoryChart"></canvas>
@@ -327,8 +327,8 @@
   <!-- Department Overview -->
   <div class="card">
     <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">🏢 नगरपरिषद विभागीय स्थिती (Departments)</h3>
-      <a href="{{ url_for('departments.manage') }}" class="btn btn-outline btn-sm">व्यवस्थापन करा &rarr;</a>
+      <h3 style="margin:0;">🏢 Municipal Departments Status</h3>
+      <a href="{{ url_for('departments.manage') }}" class="btn btn-outline btn-sm">Manage &rarr;</a>
     </div>
     <div class="card-body">
       {% if departments %}
@@ -338,14 +338,14 @@
           <div class="dept-tile-name">{{ dept.name }}</div>
           <div class="dept-tile-status">
             {% if dept.active %}
-            <span class="dept-active-dot"></span> कार्यरत (Active)
+            <span class="dept-active-dot"></span> Active
             {% else %}
-            <span class="dept-inactive-dot"></span> अकार्यरत (Inactive)
+            <span class="dept-inactive-dot"></span> Inactive
             {% endif %}
           </div>
           <div class="dept-tile-action">
             <a href="{{ url_for('admin.complaints') }}?department_id={{ dept.id }}" class="btn btn-outline-primary btn-sm" style="width:100%; text-align:center;">
-              तक्रारी पहा &rarr;
+              View Complaints &rarr;
             </a>
           </div>
         </div>
@@ -358,7 +358,7 @@
   <!-- Live Activity Audit Stream -->
   <div class="card">
     <div class="card-header">
-      <h3 style="margin:0;">⚡ थेट कृती व लॉग (Live Activity Stream)</h3>
+      <h3 style="margin:0;">⚡ Live Administrative Activity Stream</h3>
     </div>
     <div class="card-body" style="padding:1rem;">
       {% if stats.recent_activity %}
@@ -371,9 +371,9 @@
             </a>
             <span class="badge {{ act.new_status|status_class }} badge-xs">{{ act.new_status }}</span>
           </div>
-          <div class="activity-remark">{{ act.remarks or 'स्थिती अद्ययावत केली.' }}</div>
+          <div class="activity-remark">{{ act.remarks or 'Status updated.' }}</div>
           <div class="activity-meta">
-            <span>अधिकारी: <strong>{{ act.changer_name }}</strong></span>
+            <span>Officer: <strong>{{ act.changer_name }}</strong></span>
             <span>{{ act.changed_at|datetime_format("%b %d, %I:%M %p") }}</span>
           </div>
         </li>
@@ -381,7 +381,7 @@
       </ul>
       {% else %}
       <div style="text-align:center; padding:2rem 1rem; color:var(--text-muted); font-size:0.85rem;">
-        अद्याप कोणताही नवीन लॉग नाही.
+        No recent activity recorded yet.
       </div>
       {% endif %}
     </div>
@@ -395,7 +395,7 @@
 <div id="quickResolveModal" class="modal-overlay" style="display:none;">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 id="modalTitle" style="margin:0; font-size:1.2rem; color:#166534;">✅ तक्रार निवारण नोंदवा (Mark as Resolved)</h3>
+      <h3 id="modalTitle" style="margin:0; font-size:1.2rem; color:#166534;">✅ Mark Complaint as Resolved</h3>
       <button type="button" class="modal-close-btn" onclick="closeQuickResolveModal()">&times;</button>
     </div>
     <form id="quickResolveForm" method="POST" action="">
@@ -404,27 +404,27 @@
 
       <div class="modal-body">
         <div style="padding:0.75rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:var(--radius-sm); margin-bottom:1rem;">
-          <div style="font-size:0.8rem; color:#166534; font-weight:700;">तक्रार संदर्भ क्रमांक:</div>
+          <div style="font-size:0.8rem; color:#166534; font-weight:700;">Complaint Reference ID:</div>
           <div id="modalRef" style="font-weight:700; font-family:monospace; font-size:1rem; color:#0f172a;"></div>
           <div id="modalComplaintTitle" style="font-size:0.88rem; color:#334155; margin-top:0.25rem;"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="modalRemarks">
-            <strong>निवारण शेरा / Action Taken &amp; Resolution Remarks <span class="required">*</span></strong>
+            <strong>Action Taken &amp; Resolution Remarks <span class="required">*</span></strong>
           </label>
           <textarea id="modalRemarks" name="remarks" class="form-control" rows="3" required
-                    placeholder="उदा. नगरपरिषद पाणीपुरवठा पथकाने जागेवर जाऊन फुटलेली मुख्य पाईपलाईन वेल्डिंग करून पाणीपुरवठा सुरळीत केला आहे."></textarea>
+                    placeholder="e.g. Municipal field crew inspected the location and successfully completed the repairs."></textarea>
           <small style="color:var(--text-muted); display:block; margin-top:0.3rem;">
-            हा शेरा तक्रारदाराच्या (नागरिकाच्या) डॅशबोर्डवर तात्काळ दिसणार आहे.
+            These inspection remarks will be displayed directly on the citizen's tracking dashboard.
           </small>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" onclick="closeQuickResolveModal()">रद्द करा</button>
+        <button type="button" class="btn btn-outline" onclick="closeQuickResolveModal()">Cancel</button>
         <button type="submit" class="btn btn-success" style="background:#16a34a; border-color:#16a34a; font-weight:700;">
-          ✓ निवारण पूर्ण करा (Submit Resolution)
+          ✓ Submit Resolution & Close Ticket
         </button>
       </div>
     </form>
@@ -437,7 +437,7 @@
 <div id="quickAssignModal" class="modal-overlay" style="display:none;">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 style="margin:0; font-size:1.2rem; color:#2563eb;">📋 विभाग व अधिकारी नेमणूक (Assign Department)</h3>
+      <h3 style="margin:0; font-size:1.2rem; color:#2563eb;">📋 Assign Department &amp; Staff Officer</h3>
       <button type="button" class="modal-close-btn" onclick="closeQuickAssignModal()">&times;</button>
     </div>
     <form id="quickAssignForm" method="POST" action="">
@@ -445,17 +445,17 @@
 
       <div class="modal-body">
         <div style="padding:0.75rem; background:#eff6ff; border:1px solid #bfdbfe; border-radius:var(--radius-sm); margin-bottom:1rem;">
-          <div style="font-size:0.8rem; color:#1e40af; font-weight:700;">तक्रार संदर्भ क्रमांक:</div>
+          <div style="font-size:0.8rem; color:#1e40af; font-weight:700;">Complaint Reference ID:</div>
           <div id="assignModalRef" style="font-weight:700; font-family:monospace; font-size:1rem; color:#0f172a;"></div>
           <div id="assignModalTitle" style="font-size:0.88rem; color:#334155; margin-top:0.25rem;"></div>
         </div>
 
         <div class="form-group" style="margin-bottom:1rem;">
           <label class="form-label" for="assignDeptSelect">
-            <strong>संबंधित विभाग / Department <span class="required">*</span></strong>
+            <strong>Assigned Department <span class="required">*</span></strong>
           </label>
           <select id="assignDeptSelect" name="department_id" class="form-control" required>
-            <option value="">-- विभाग निवडा (Select Department) --</option>
+            <option value="">-- Select Department (Select Department) --</option>
             {% for d in departments %}
             <option value="{{ d.id }}">{{ d.name }}</option>
             {% endfor %}
@@ -464,10 +464,10 @@
 
         <div class="form-group" style="margin-bottom:1rem;">
           <label class="form-label" for="assignStaffSelect">
-            <strong>नेमणूक अधिकारी / Staff Officer (Optional)</strong>
+            <strong>Assigned Staff Officer (Optional)</strong>
           </label>
           <select id="assignStaffSelect" name="staff_id" class="form-control">
-            <option value="">-- उपलब्ध अधिकारी (All Department Staff) --</option>
+            <option value="">-- Select Department Staff Officer --</option>
             {% if staff_members %}
               {% for s in staff_members %}
               <option value="{{ s.id }}" data-dept="{{ s.department_id }}">{{ s.full_name }} ({{ s.designation or 'Officer' }})</option>
@@ -478,17 +478,17 @@
 
         <div class="form-group">
           <label class="form-label" for="assignRemarks">
-            <strong>प्रशासकीय शेरा / Assignment Directive Note</strong>
+            <strong>Administrative Assignment Directive Note</strong>
           </label>
           <input type="text" id="assignRemarks" name="remarks" class="form-control"
-                 placeholder="उदा. तात्काळ पाहणी करून २४ तासांत निवारण अहवाल सादर करावा.">
+                 placeholder="e.g. Conduct immediate on-site inspection and submit resolution report within 24 hours.">
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" onclick="closeQuickAssignModal()">रद्द करा</button>
+        <button type="button" class="btn btn-outline" onclick="closeQuickAssignModal()">Cancel</button>
         <button type="submit" class="btn btn-primary" style="background:#2563eb; font-weight:700;">
-          ✓ नेमणूक निश्चित करा (Assign)
+          ✓ Confirm Assignment
         </button>
       </div>
     </form>
@@ -529,7 +529,7 @@ function openQuickResolveModal(complaintId, refNumber, title) {
   form.action = '/admin/complaints/' + complaintId + '/status';
   refElem.innerText = refNumber;
   titleElem.innerText = title;
-  remarksElem.value = 'नगरपरिषद पथकाने प्रत्यक्ष जागेवर जाऊन काम यशस्वीरीत्या पूर्ण केले असून तक्रार निवारण करण्यात आले आहे.';
+  remarksElem.value = 'Municipal field crew conducted on-site inspection, rectified the defect, and verified resolution.';
 
   modal.style.display = 'flex';
 }
@@ -555,7 +555,7 @@ function openQuickAssignModal(complaintId, refNumber, title, currentDeptId) {
     deptSelect.value = currentDeptId;
     filterStaffByDept(currentDeptId);
   }
-  remarksElem.value = 'नगरपरिषद प्रशासकीय आदेशानुसार सदर तक्रारीची तात्काळ चौकशी करून कार्यवाही करावी.';
+  remarksElem.value = 'Assigned for immediate field inspection and timely resolution pursuant to council directives.';
 
   modal.style.display = 'flex';
 }

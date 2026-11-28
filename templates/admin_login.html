@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Municipal Admin Portal - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Municipal Admin Portal - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 520px; margin: 2rem auto;">
@@ -10,10 +10,10 @@
       <div style="width: 56px; height: 56px; margin: 0 auto 0.75rem; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255,255,255,0.2);">
         <svg class="nav-svg-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
       </div>
-      <h2 style="font-size: 1.45rem; color: #ffffff; margin-bottom: 0.25rem;">{{ site.council_name_mr }} प्रशासकीय लॉगिन</h2>
+      <h2 style="font-size: 1.45rem; color: #ffffff; margin-bottom: 0.25rem;">{{ site.council_name_en }} Admin Login</h2>
       <div style="font-size: 0.82rem; color: #93c5fd; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">{{ site.council_name_en }} Administration Portal</div>
       <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 0.35rem; margin-bottom: 0;">
-        अधिकृत नगरपरिषद अधिकारी, विभागप्रमुख व क्षेत्रीय अभियंत्यांसाठी
+        Authorized Council Officers, Department Heads & Field Engineers
       </p>
     </div>
 
@@ -23,11 +23,11 @@
       <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.35rem;">
         <div style="font-size: 0.82rem; font-weight: 700; color: #0f172a; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.35rem;">
           <svg class="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          प्रशासकीय लॉगिन क्रेडेंशियल्स / Official Login Credentials:
+          Official Administrator Credentials:
         </div>
         <div style="font-size: 0.8rem; color: #334155; line-height: 1.45;">
-          <strong>ईमेल / Email:</strong> <code style="background:#e2e8f0; padding:2px 5px; border-radius:3px; color:#0f172a;">sonawaneswami422@gmail.com</code><br>
-          <strong>पासवर्ड / Password:</strong> <code style="background:#e2e8f0; padding:2px 5px; border-radius:3px; color:#0f172a;">Admin@shirpur2026</code>
+          <strong>Email:</strong> <code style="background:#e2e8f0; padding:2px 5px; border-radius:3px; color:#0f172a;">sonawaneswami422@gmail.com</code><br>
+          <strong>Password:</strong> <code style="background:#e2e8f0; padding:2px 5px; border-radius:3px; color:#0f172a;">Admin@shirpur2026</code>
         </div>
         <div style="margin-top: 0.6rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <button type="button" class="btn btn-sm" onclick="setAdminCredentials('sonawaneswami422@gmail.com', 'Admin@shirpur2026')" style="font-size: 0.76rem; padding: 0.3rem 0.65rem; background: #16a34a; color: #ffffff; border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600;">
@@ -44,7 +44,7 @@
 
         <div class="form-group" style="margin-bottom: 1.15rem;">
           <label class="form-label" for="adminEmail" style="font-weight: 600; font-size: 0.86rem;">
-            अधिकृत प्रशासकीय ईमेल / Official Email <span class="required" style="color: #dc2626;">*</span>
+            Official Administrative Email <span class="required" style="color: #dc2626;">*</span>
           </label>
           <input type="email" id="adminEmail" name="email" class="form-control" placeholder="sonawaneswami422@gmail.com" value="{{ email or 'sonawaneswami422@gmail.com' }}" required autofocus style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
         </div>
@@ -52,10 +52,10 @@
         <div class="form-group" style="margin-bottom: 1.25rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
             <label class="form-label" for="adminPassword" style="font-weight: 600; font-size: 0.86rem; margin: 0;">
-              पासवर्ड / Password <span class="required" style="color: #dc2626;">*</span>
+              Password <span class="required" style="color: #dc2626;">*</span>
             </label>
             <button type="button" onclick="togglePasswordVisibility()" style="background: none; border: none; color: #2563eb; font-size: 0.78rem; cursor: pointer; font-weight: 600;">
-              <span id="pwdToggleLabel">पासवर्ड पहा (Show)</span>
+              <span id="pwdToggleLabel">Show Password</span>
             </button>
           </div>
           <input type="password" id="adminPassword" name="password" class="form-control" placeholder="••••••••" value="Admin@shirpur2026" required style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
@@ -63,14 +63,14 @@
 
         <div>
           <button type="submit" class="btn btn-primary btn-block" style="padding: 0.75rem; font-size: 0.98rem; font-weight: 700; background: #b91c1c; border-color: #991b1b; width: 100%;">
-            प्रशासकीय कक्षात प्रवेश करा (Sign In)
+            Sign In to Admin Portal
           </button>
         </div>
       </form>
     </div>
 
     <div class="card-footer" style="text-align: center; font-size: 0.88rem; background: #f8fafc; padding: 0.9rem;">
-      आपण शिरपूरचे नागरिक आहात का? <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: #2563eb;">नागरिक लॉगिन येथे करा &rarr;</a>
+      Are you a citizen? <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: #2563eb;">Sign in to Citizen Portal &rarr;</a>
     </div>
   </div>
 </div>
@@ -89,10 +89,10 @@ function togglePasswordVisibility() {
   if (pwdInput) {
     if (pwdInput.type === 'password') {
       pwdInput.type = 'text';
-      if (toggleLabel) toggleLabel.textContent = 'लपवा (Hide)';
+      if (toggleLabel) toggleLabel.textContent = 'Hide Password';
     } else {
       pwdInput.type = 'password';
-      if (toggleLabel) toggleLabel.textContent = 'पासवर्ड पहा (Show)';
+      if (toggleLabel) toggleLabel.textContent = 'Show Password';
     }
   }
 }

@@ -182,28 +182,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   } catch (e) {}
 
-  // 9. Language Switcher Helper
-  window.setLanguage = function (lang) {
+  // 9. Language Switcher Helper (Integrated with Multilingual Engine in translations.js)
+  if (typeof window.setLanguage === 'function') {
     try {
-      localStorage.setItem('shirpur_pref_lang', lang);
-      document.cookie = 'preferred_lang=' + lang + ';path=/;max-age=' + (60 * 60 * 24 * 365);
+      const savedLang = localStorage.getItem('shirpur_pref_lang') || localStorage.getItem('portal_lang') || 'en';
+      window.setLanguage(savedLang);
     } catch (e) {}
-
-    const langBtns = document.querySelectorAll('.lang-btn');
-    langBtns.forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-    });
-  };
-
-  try {
-    const savedLang = localStorage.getItem('shirpur_pref_lang');
-    if (savedLang) {
-      const langBtns = document.querySelectorAll('.lang-btn');
-      langBtns.forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === savedLang);
-      });
-    }
-  } catch (e) {}
+  }
 
   // 10. Accessible Keyboard & Mouse Dropdown Navigation
   const navDropdowns = document.querySelectorAll('.has-dropdown');

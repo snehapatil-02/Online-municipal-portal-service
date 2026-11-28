@@ -379,6 +379,7 @@ h3 { font-size: 1.25rem; }
   display: flex;
   flex-direction: column;
 }
+.gov-title-main,
 .gov-title-mr {
   font-size: 1.35rem;
   color: #ffffff;
@@ -386,7 +387,6 @@ h3 { font-size: 1.25rem; }
   margin: 0;
   line-height: 1.2;
   letter-spacing: -0.3px;
-  font-family: var(--font-marathi);
 }
 .gov-title-en {
   font-size: 0.74rem;
@@ -517,6 +517,7 @@ h3 { font-size: 1.25rem; }
   line-height: 1.15;
   text-align: left;
 }
+.nav-text-primary,
 .nav-text-mr {
   font-size: 0.86rem;
   font-weight: 700;
@@ -606,6 +607,7 @@ h3 { font-size: 1.25rem; }
   background: rgba(220, 38, 38, 0.15) !important;
   border-bottom-color: #ef4444 !important;
 }
+.admin-highlight-link .nav-text-primary,
 .admin-highlight-link .nav-text-mr { color: #fecaca; }
 .admin-highlight-link .nav-text-en { color: #fca5a5; }
 
@@ -632,8 +634,10 @@ body.theme-high-contrast .gov-main-nav {
   border-color: #ffff00 !important;
 }
 body.theme-high-contrast .gov-nav-menu .nav-link,
+body.theme-high-contrast .gov-title-main,
 body.theme-high-contrast .gov-title-mr,
 body.theme-high-contrast .gov-title-en,
+body.theme-high-contrast .nav-text-primary,
 body.theme-high-contrast .nav-text-mr,
 body.theme-high-contrast .nav-text-en {
   color: #ffffff !important;
@@ -644,8 +648,10 @@ body.theme-high-contrast .gov-nav-menu .nav-link.active {
   color: #000000 !important;
   border-bottom-color: #ffff00 !important;
 }
+body.theme-high-contrast .gov-nav-menu .nav-link:hover .nav-text-primary,
 body.theme-high-contrast .gov-nav-menu .nav-link:hover .nav-text-mr,
 body.theme-high-contrast .gov-nav-menu .nav-link:hover .nav-text-en,
+body.theme-high-contrast .gov-nav-menu .nav-link.active .nav-text-primary,
 body.theme-high-contrast .gov-nav-menu .nav-link.active .nav-text-mr,
 body.theme-high-contrast .gov-nav-menu .nav-link.active .nav-text-en {
   color: #000000 !important;
@@ -1760,7 +1766,7 @@ textarea.form-control {
 }
 
 /* ===================================================================
-   MULTILINGUAL ENGINE & LANGUAGE SELECTOR STYLES (Marathi, Hindi, English)
+   MULTILINGUAL ENGINE & LANGUAGE SELECTOR STYLES (English, Hindi)
    =================================================================== */
 
 body.devanagari-active {
@@ -1952,12 +1958,12 @@ body.devanagari-active {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
-.lang-civic-card.marathi-theme {
-  border-top: 4px solid #f97316; /* Saffron/orange accent for Maharashtra */
+.lang-civic-card.english-theme {
+  border-top: 4px solid #f97316;
 }
 
 .lang-civic-card.hindi-theme {
-  border-top: 4px solid #3b82f6; /* Blue accent for National */
+  border-top: 4px solid #3b82f6;
 }
 
 .lang-card-pill {
@@ -1970,7 +1976,7 @@ body.devanagari-active {
   margin-bottom: 0.85rem;
 }
 
-.marathi-theme .lang-card-pill {
+.english-theme .lang-card-pill {
   background: rgba(249, 115, 22, 0.2);
   color: #fdba74;
   border: 1px solid rgba(249, 115, 22, 0.3);
@@ -2055,12 +2061,14 @@ body.devanagari-active {
   gap: 0.5rem;
 }
 
+.btn-lang-action.primary-en,
 .btn-lang-action.primary-mr {
   background: #f97316;
   color: #ffffff;
   border: 1px solid #ea580c;
 }
 
+.btn-lang-action.primary-en:hover,
 .btn-lang-action.primary-mr:hover {
   background: #ea580c;
   color: #ffffff;

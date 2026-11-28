@@ -31,7 +31,7 @@ SHIRPUR_LANDMARKS = [
     "Near Karvand Naka Chowk",
     "Near Subhash Chowk Circle",
     "Opposite Shirpur Warwade Nagar Parishad Office",
-    "Near Sub-District Cottage Hospital (उपजिल्हा रुग्णालय)",
+    "Near Sub-District Cottage Hospital",
     "Near ST Bus Stand Shirpur",
     "Near R.C. Patel Educational Campus",
     "Near Mukesh Patel CBSE School",

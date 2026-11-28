@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}My Profile - {{ site.council_name_mr }}{% endblock %}
+{% block title %}My Profile - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 650px; margin: 1.5rem auto;">
@@ -42,7 +42,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="ward">Shirpur Ward / Prabhag (प्रभाग)</label>
+          <label class="form-label" for="ward">Ward / Prabhag</label>
           <select id="ward" name="ward" class="form-control">
             <option value="">-- Select Your Ward / Locality --</option>
             {% for w in wards %}

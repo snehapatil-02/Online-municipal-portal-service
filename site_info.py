@@ -5,11 +5,12 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-PENDING = "माहिती लवकरच उपलब्ध होईल / Information pending"
+PENDING = "Information pending"
 
 SITE = {
-    "council_name_mr": "शिरपूर-वरवाडे नगरपरिषद",
     "council_name_en": "Shirpur-Varwade Municipal Council",
+    "council_name_hi": "शिरपुर-वरवाडे नगर परिषद",
+    "council_name_mr": "Shirpur-Varwade Municipal Council",  # English fallback
     "taluka": "Shirpur",
     "district": "Dhule",
     "state": "Maharashtra",
@@ -20,6 +21,7 @@ SITE = {
     "whatsapp": os.environ.get("WHATSAPP", PENDING),
     "helpdesk_email": os.environ.get("HELPDESK_EMAIL", PENDING),
     "official_website": os.environ.get("OFFICIAL_WEBSITE", PENDING),
+    "pending_text": PENDING,
     "dept_lines": {
         "Roads and Public Works": os.environ.get("DEPT_ROADS", PENDING),
         "Water Supply": os.environ.get("DEPT_WATER", PENDING),
@@ -31,4 +33,3 @@ SITE = {
     "copyright_year": "2026",
     "complaint_prefix": "SVN",
 }
-

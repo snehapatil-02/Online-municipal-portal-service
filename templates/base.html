@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{{ site.council_name_mr }}{% endblock %}</title>
+  <title>{% block title %}{{ site.council_name_en }}{% endblock %}</title>
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="{{ site.council_name_mr }} - {{ site.council_name_en }}">
+  <meta property="og:title" content="{{ site.council_name_en }} - Official Municipal Portal">
   <meta property="og:description"
-    content="शिरपूर-वरवाडे नगरपरिषद अधिकृत नागरिक सेवा व तक्रार निवारण पोर्टल | Official Grievance Redressal and Citizen Service Portal">
+    content="Shirpur-Varwade Municipal Council Official Grievance Redressal and Citizen Service Portal">
   <meta property="og:type" content="website">
   <meta property="og:image" content="{{ url_for('static', filename='images/council-building.jpg', _external=True) }}">
   <!-- Google Fonts: Playfair Display for majestic serif headings, plus Inter and Noto Sans Devanagari -->
@@ -31,13 +31,13 @@
   <div class="gov-topbar">
     <div class="container gov-topbar-inner">
       <div class="gov-flag-line">
-        <!-- Ashok Chakra / National Symbol SVG -->
+        <!-- National Emblem / Chakra SVG -->
         <svg class="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93"></path></svg>
-        <span>महाराष्ट्र शासन • नगरविकास विभाग | Government of Maharashtra</span>
+        <span data-i18n="topbar_gov">Government of Maharashtra • Urban Development Department</span>
       </div>
       <div class="gov-top-right">
         <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        <span>२४x७ नियंत्रण कक्ष / Helpline: <strong>{{ site.helpline }}</strong></span>
+        <span><span data-i18n="topbar_helpline">24x7 Control Room / Helpline:</span> <strong>{{ site.helpline }}</strong></span>
       </div>
     </div>
   </div>
@@ -49,11 +49,11 @@
     <div class="container gov-utility-inner">
       <!-- Left: Accessibility Tools -->
       <div class="utility-left">
-        <a href="#main-content" class="skip-link">मुख्य मजकुराकडे जा / Skip to Content</a>
+        <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to Content</a>
         
         <!-- Text Size Controls -->
-        <div class="text-resizer-group" role="group" aria-label="Text Size Controls" title="अक्षरांचा आकार बदला / Font Size Resizer">
-          <span class="utility-label">अक्षर:</span>
+        <div class="text-resizer-group" role="group" aria-label="Text Size Controls" title="Text Size Resizer">
+          <span class="utility-label" data-i18n="font_size_label">Font:</span>
           <button type="button" class="resizer-btn" id="btnFontDec" aria-label="Decrease text size">A-</button>
           <button type="button" class="resizer-btn active" id="btnFontReset" aria-label="Default text size">A</button>
           <button type="button" class="resizer-btn" id="btnFontInc" aria-label="Increase text size">A+</button>
@@ -62,19 +62,18 @@
         <div class="utility-separator" aria-hidden="true"></div>
 
         <!-- High Contrast Mode Toggle -->
-        <button type="button" class="contrast-toggle-btn" id="contrastToggle" aria-label="Toggle High Contrast Mode" title="उच्च कॉन्ट्रास्ट मोड / High Contrast Mode">
+        <button type="button" class="contrast-toggle-btn" id="contrastToggle" aria-label="Toggle High Contrast Mode" title="High Contrast Mode">
           <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path></svg>
-          <span class="contrast-btn-text">कॉन्ट्रास्ट</span>
+          <span class="contrast-btn-text" data-i18n="contrast_label">Contrast</span>
         </button>
       </div>
 
       <!-- Right: Language & Auth Group -->
       <div class="utility-right">
-        <!-- Language Switcher -->
+        <!-- Language Switcher: English (Default) & Hindi (Devanagari) -->
         <div class="lang-selector-group" id="langSelector" role="group" aria-label="Select Language">
           <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
           <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
         </div>
 
@@ -83,7 +82,7 @@
         <!-- User Authentication & Portal Access -->
         {% if current_user %}
           {% if current_user.role == 'citizen' %}
-            <a href="{{ url_for('citizen.notifications') }}" class="notif-badge-pill" title="सूचना / Notifications">
+            <a href="{{ url_for('citizen.notifications') }}" class="notif-badge-pill" title="Notifications">
               <svg class="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
               {% if unread_notifications_count > 0 %}<span class="badge-count">{{ unread_notifications_count }}</span>{% endif %}
             </a>
@@ -93,32 +92,32 @@
             </a>
             <a href="{{ url_for('auth.logout') }}" class="auth-util-btn btn-signout">
               <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-              <span>बाहेर पडा (Sign Out)</span>
+              <span data-i18n="btn_sign_out">Sign Out</span>
             </a>
           {% elif current_user.role == 'admin' %}
             <a href="{{ url_for('admin.dashboard') }}" class="user-menu-pill admin-pill">
               <svg class="nav-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              <span>{{ current_user.full_name.split(' ')[0] }} (प्रशासक)</span>
+              <span>{{ current_user.full_name.split(' ')[0] }} (<span data-i18n="nav_admin_role_badge">Admin</span>)</span>
             </a>
             <a href="{{ url_for('auth.logout') }}" class="auth-util-btn btn-signout">
               <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-              <span>Sign Out</span>
+              <span data-i18n="btn_sign_out">Sign Out</span>
             </a>
           {% endif %}
         {% else %}
           <div class="auth-util-group">
             <a href="{{ url_for('auth.login') }}" class="auth-util-btn btn-citizen-login">
               <svg class="nav-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              <span>नागरीक लॉगिन <small>/ Citizen Login</small></span>
+              <span data-i18n="btn_citizen_login">Citizen Login</span>
             </a>
             <a href="{{ url_for('auth.register') }}" class="auth-util-btn btn-register">
               <svg class="nav-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-              <span>नोंदणी <small>/ Register</small></span>
+              <span data-i18n="btn_register">Register</span>
             </a>
             <!-- High-Contrast Outlined Admin Portal Button (WCAG AA Compliant 4.5:1+) -->
             <a href="{{ url_for('auth.admin_login') }}" class="auth-util-btn btn-admin-portal" title="Municipal Staff Admin Portal">
               <svg class="nav-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>प्रशासकीय लॉगिन <small>/ Admin Portal</small></span>
+              <span data-i18n="btn_admin_portal">Admin Portal</span>
             </a>
           </div>
         {% endif %}
@@ -132,7 +131,7 @@
   <div class="gov-brand-row">
     <div class="container gov-brand-inner">
       <!-- Left: Emblem & Council Title -->
-      <a href="{{ url_for('index') }}" class="gov-brand-link" aria-label="शिरपूर-वरवाडे नगरपरिषद मुख्यपृष्ठ">
+      <a href="{{ url_for('index') }}" class="gov-brand-link" aria-label="Shirpur-Varwade Municipal Council Home">
         <div class="gov-seal-box">
           <svg class="gov-seal-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="24" cy="24" r="22" stroke="#3b82f6" stroke-width="2.5" fill="#0f274a"/>
@@ -142,16 +141,16 @@
           </svg>
         </div>
         <div class="gov-brand-titles">
-          <h1 lang="mr" class="gov-title-mr">{{ site.council_name_mr }}</h1>
-          <div class="gov-title-en">{{ site.council_name_en }}, DHULE</div>
+          <h1 class="gov-title-main" data-i18n="brand_title">{{ site.council_name_en }}</h1>
+          <div class="gov-title-en" data-i18n="brand_subtitle">Dist. Dhule, Maharashtra</div>
         </div>
       </a>
 
       <!-- Right: Search Box -->
       <div class="gov-search-wrap">
         <form action="{{ url_for('admin.complaints') if current_user and current_user.role == 'admin' else url_for('services') }}" method="GET" class="gov-search-form" role="search">
-          <input type="text" name="search" class="gov-search-input" placeholder="शोधा / Search..." aria-label="Portal search">
-          <button type="submit" class="gov-search-btn" aria-label="शोधा">
+          <input type="text" name="search" class="gov-search-input" placeholder="Search services, tenders, departments..." data-i18n-placeholder="nav_search_placeholder" aria-label="Portal search">
+          <button type="submit" class="gov-search-btn" aria-label="Search">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </button>
         </form>
@@ -168,7 +167,7 @@
       <!-- Mobile Hamburger Button -->
       <button class="gov-mobile-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
         <svg class="nav-svg-icon toggle-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        <span class="mobile-toggle-label">मेन्यू / Menu</span>
+        <span class="mobile-toggle-label" data-i18n="nav_menu_label">Menu</span>
       </button>
 
       <!-- Nav Items Menu -->
@@ -178,10 +177,7 @@
         <li class="nav-item" role="none">
           <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">मुख्यपृष्ठ</span>
-              <span class="nav-text-en">Home</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_home">Home</span>
           </a>
         </li>
 
@@ -189,17 +185,14 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle {% if request.endpoint == 'about' %}active{% endif %}" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h1M9 13h1M9 17h1M14 13h1M14 17h1"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">नगरपरिषद परिचय</span>
-              <span class="nav-text-en">About Council</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_about_council">About Council</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('about') }}" role="menuitem">नगरपरिषद माहिती व ध्येय <small>Council Overview</small></a></li>
-            <li role="none"><a href="{{ url_for('about') }}#leadership" role="menuitem">नगराध्यक्ष व मुख्याधिकारी <small>Council Leadership</small></a></li>
-            <li role="none"><a href="{{ url_for('about') }}#wards" role="menuitem">प्रभाग रचना व वॉर्ड माहिती <small>Ward Map &amp; Structure</small></a></li>
-            <li role="none"><a href="{{ url_for('about') }}#charter" role="menuitem">नागरी सनद व कर्तव्ये <small>Citizen Charter</small></a></li>
+            <li role="none"><a href="{{ url_for('about') }}" role="menuitem" data-i18n="nav_overview">Council Overview &amp; Mission</a></li>
+            <li role="none"><a href="{{ url_for('about') }}#leadership" role="menuitem" data-i18n="nav_leadership">Council Leadership</a></li>
+            <li role="none"><a href="{{ url_for('about') }}#wards" role="menuitem" data-i18n="nav_wards">Ward Map &amp; Structure</a></li>
+            <li role="none"><a href="{{ url_for('about') }}#charter" role="menuitem" data-i18n="nav_charter">Citizen Charter &amp; Responsibilities</a></li>
           </ul>
         </li>
 
@@ -207,17 +200,14 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle {% if request.endpoint == 'services' %}active{% endif %}" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">प्रशासन</span>
-              <span class="nav-text-en">Administration</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_admin">Administration</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('services') }}" role="menuitem">प्रशासकीय विभाग <small>Municipal Departments</small></a></li>
-            <li role="none"><a href="{{ url_for('contact') }}#officers" role="menuitem">अधिकारी निर्देशिका <small>Officers Directory</small></a></li>
-            <li role="none"><a href="{{ url_for('contact') }}#staff" role="menuitem">कर्मचारी व पदरचना <small>Staff Structure</small></a></li>
-            <li role="none"><a href="{{ url_for('auth.admin_login') }}" role="menuitem">प्रशासकीय पोर्टल <small>Municipal Admin Portal</small></a></li>
+            <li role="none"><a href="{{ url_for('services') }}" role="menuitem" data-i18n="nav_depts">Municipal Departments</a></li>
+            <li role="none"><a href="{{ url_for('contact') }}#officers" role="menuitem" data-i18n="nav_officers">Officers Directory</a></li>
+            <li role="none"><a href="{{ url_for('contact') }}#staff" role="menuitem" data-i18n="nav_staff">Staff Structure &amp; Roles</a></li>
+            <li role="none"><a href="{{ url_for('auth.admin_login') }}" role="menuitem" data-i18n="nav_admin_portal_menu">Municipal Admin Portal</a></li>
           </ul>
         </li>
 
@@ -225,19 +215,16 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle {% if request.endpoint in ('complaints.submit', 'complaints.my_complaints', 'citizen.dashboard') %}active{% endif %}" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">नागरी सेवा व तक्रारी</span>
-              <span class="nav-text-en">Citizen Services</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_citizen_services">Citizen Services</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('complaints.submit') }}" role="menuitem">तक्रार नोंदवा <small>Lodge Grievance</small></a></li>
-            <li role="none"><a href="{% if current_user %}{{ url_for('complaints.my_complaints') }}{% else %}{{ url_for('auth.login') }}{% endif %}" role="menuitem">तक्रार स्थिती ट्रॅक करा <small>Track Status</small></a></li>
-            <li role="none"><a href="{{ url_for('services') }}" role="menuitem">नागरी सेवा सूची <small>Service Catalog</small></a></li>
-            <li role="none"><a href="{{ url_for('how_it_works') }}" role="menuitem">तक्रार निवारण प्रक्रिया <small>Resolution Lifecycle</small></a></li>
+            <li role="none"><a href="{{ url_for('complaints.submit') }}" role="menuitem" data-i18n="nav_lodge_grievance">Lodge Grievance / Complaint</a></li>
+            <li role="none"><a href="{% if current_user %}{{ url_for('complaints.my_complaints') }}{% else %}{{ url_for('auth.login') }}{% endif %}" role="menuitem" data-i18n="nav_track_status">Track Complaint Status</a></li>
+            <li role="none"><a href="{{ url_for('services') }}" role="menuitem" data-i18n="nav_service_catalog">Municipal Service Catalog</a></li>
+            <li role="none"><a href="{{ url_for('how_it_works') }}" role="menuitem" data-i18n="nav_resolution_lifecycle">Resolution Lifecycle &amp; SLA</a></li>
             {% if current_user and current_user.role == 'citizen' %}
-            <li role="none"><a href="{{ url_for('citizen.dashboard') }}" role="menuitem">नागरीक डॅशबोर्ड <small>Citizen Dashboard</small></a></li>
+            <li role="none"><a href="{{ url_for('citizen.dashboard') }}" role="menuitem" data-i18n="nav_citizen_dashboard">Citizen Dashboard</a></li>
             {% endif %}
           </ul>
         </li>
@@ -246,16 +233,13 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">माहितीचा अधिकार</span>
-              <span class="nav-text-en">RTI</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_rti">RTI</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('about') }}#rti" role="menuitem">माहिती अधिकार २००५ माहिती <small>RTI Act Overview</small></a></li>
-            <li role="none"><a href="{{ url_for('contact') }}#rti-officers" role="menuitem">जन माहिती अधिकारी निर्देशिका <small>Public Information Officers</small></a></li>
-            <li role="none"><a href="{{ url_for('how_it_works') }}#disclosures" role="menuitem">स्वेच्छा प्रकटीकरण (कलम ४) <small>Proactive Disclosures 4(1)(b)</small></a></li>
+            <li role="none"><a href="{{ url_for('about') }}#rti" role="menuitem" data-i18n="nav_rti_overview">RTI Act 2005 Overview</a></li>
+            <li role="none"><a href="{{ url_for('contact') }}#rti-officers" role="menuitem" data-i18n="nav_pio_directory">Public Information Officers Directory</a></li>
+            <li role="none"><a href="{{ url_for('how_it_works') }}#disclosures" role="menuitem" data-i18n="nav_proactive_disclosures">Proactive Disclosures (Sec 4)</a></li>
           </ul>
         </li>
 
@@ -263,16 +247,13 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">निविदा व भरती</span>
-              <span class="nav-text-en">Tenders &amp; Notices</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_tenders_notices">Tenders &amp; Notices</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('tenders') }}" role="menuitem">ई-निविदा व लिलाव <small>Active E-Tenders</small></a></li>
-            <li role="none"><a href="{{ url_for('notices') }}" role="menuitem">जाहीर सूचना व परिपत्रके <small>Public Notices</small></a></li>
-            <li role="none"><a href="{{ url_for('recruitment') }}" role="menuitem">भरती व सेवा निकाल <small>Recruitment &amp; Results</small></a></li>
+            <li role="none"><a href="{{ url_for('tenders') }}" role="menuitem" data-i18n="nav_active_tenders">Active E-Tenders &amp; Auctions</a></li>
+            <li role="none"><a href="{{ url_for('notices') }}" role="menuitem" data-i18n="nav_public_notices">Public Notices &amp; Circulars</a></li>
+            <li role="none"><a href="{{ url_for('recruitment') }}" role="menuitem" data-i18n="nav_recruitment">Recruitment &amp; Results</a></li>
           </ul>
         </li>
 
@@ -280,16 +261,13 @@
         <li class="nav-item has-dropdown" role="none">
           <button type="button" class="nav-link dropdown-toggle {% if request.endpoint == 'contact' %}active{% endif %}" aria-haspopup="true" aria-expanded="false" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">संपर्क</span>
-              <span class="nav-text-en">Contact Us</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_contact">Contact Us</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul class="dropdown-menu" role="menu">
-            <li role="none"><a href="{{ url_for('contact') }}" role="menuitem">२४x७ आपत्कालीन कक्ष <small>24x7 Control Room</small></a></li>
-            <li role="none"><a href="{{ url_for('contact') }}#departments" role="menuitem">विभागीय दूरध्वनी निर्देशिका <small>Department Directory</small></a></li>
-            <li role="none"><a href="{{ url_for('contact') }}#headquarters" role="menuitem">मुख्य कार्यालय पत्ता <small>Council Headquarters</small></a></li>
+            <li role="none"><a href="{{ url_for('contact') }}" role="menuitem" data-i18n="nav_emergency_room">24x7 Emergency Control Room</a></li>
+            <li role="none"><a href="{{ url_for('contact') }}#departments" role="menuitem" data-i18n="nav_dept_directory">Department Telephone Directory</a></li>
+            <li role="none"><a href="{{ url_for('contact') }}#headquarters" role="menuitem" data-i18n="nav_headquarters">Council Headquarters Address</a></li>
           </ul>
         </li>
 
@@ -298,10 +276,7 @@
         <li class="nav-item admin-nav-item" role="none">
           <a href="{{ url_for('admin.dashboard') }}" class="nav-link admin-highlight-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}" role="menuitem">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span class="nav-text-wrap">
-              <span class="nav-text-mr">प्रशासकीय केंद्र</span>
-              <span class="nav-text-en">Admin Dashboard</span>
-            </span>
+            <span class="nav-text-primary" data-i18n="nav_admin_dashboard">Admin Dashboard</span>
           </a>
         </li>
         {% endif %}
@@ -335,9 +310,9 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>{{ site.council_name_mr }}</h4>
-          <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem;">
-            {{ site.taluka }} शहरातील सर्व नागरिकांसाठी पारदर्शक, गतिमान व डिजिटल नागरी सेवा व तक्रार निवारण पोर्टल.
+          <h4 data-i18n="footer_about_title">{{ site.council_name_en }}</h4>
+          <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem;" data-i18n="footer_about_text">
+            A centralized digital municipal service request and complaint management platform designed to foster civic participation, streamline municipal workflows, and promote transparency.
           </p>
           <div style="font-size: 0.82rem; color: #94a3b8;">
             🏛️ {{ site.address }}, {{ site.taluka }}, {{ site.district }} &ndash; {{ site.pincode }}
@@ -345,50 +320,48 @@
         </div>
 
         <div>
-          <h4>Citizen Services</h4>
+          <h4 data-i18n="footer_services_title">Citizen Services</h4>
           <ul class="footer-links">
-            <li><a href="{{ url_for('complaints.submit') }}">Submit New Complaint</a></li>
-            <li><a href="{{ url_for('complaints.my_complaints') }}">Track Service Request</a></li>
-            <li><a href="{{ url_for('services') }}">Municipal Service Catalog</a></li>
-            <li><a href="{{ url_for('how_it_works') }}">Resolution Lifecycle</a></li>
+            <li><a href="{{ url_for('complaints.submit') }}" data-i18n="footer_link_submit">Submit New Complaint</a></li>
+            <li><a href="{{ url_for('complaints.my_complaints') }}" data-i18n="footer_link_track">Track Service Request</a></li>
+            <li><a href="{{ url_for('services') }}" data-i18n="footer_link_catalog">Municipal Service Catalog</a></li>
+            <li><a href="{{ url_for('how_it_works') }}" data-i18n="footer_link_lifecycle">Resolution Lifecycle</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Administration & Portal</h4>
+          <h4 data-i18n="footer_admin_title">Administration &amp; Portal</h4>
           <ul class="footer-links">
-            <li><a href="{{ url_for('auth.admin_login') }}">Municipal Admin Login</a></li>
-            <li><a href="{{ url_for('about') }}">About Council (माहिती)</a></li>
-            <li><a href="{{ url_for('contact') }}">Department Directory (संपर्क)</a></li>
+            <li><a href="{{ url_for('auth.admin_login') }}" data-i18n="footer_link_admin">Municipal Admin Login</a></li>
+            <li><a href="{{ url_for('about') }}" data-i18n="footer_link_about">About Council Overview</a></li>
+            <li><a href="{{ url_for('contact') }}" data-i18n="footer_link_contact">Department Directory</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 data-i18n="footer_help_title">नागरी मदत व हेल्पलाईन</h4>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
-            📞 नागरी दूरध्वनी: <strong>{{ site.helpline }}</strong>
+          <h4 data-i18n="footer_help_title">Citizen Helpline &amp; Support</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_tollfree">
+            📞 Civic Helpline: {{ site.helpline }}
           </p>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
-            ✉️ ईमेल: <strong>{{ site.helpdesk_email }}</strong>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;" data-i18n="footer_email">
+            ✉️ Email: {{ site.helpdesk_email }}
           </p>
-          <p style="font-size: 0.82rem; color: #94a3b8;">
-            कार्यालयीन कामकाजाची वेळ: <strong>{{ site.office_hours }}</strong>
+          <p style="font-size: 0.82rem; color: #94a3b8;" data-i18n="footer_available">
+            24x7 Available for emergency civic services.
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; {{ site.copyright_year }} {{ site.council_name_mr }} | {{ site.council_name_en }}. सर्व हक्क सुरक्षित.
-        </p>
+        <p>&copy; {{ site.copyright_year }} {{ site.council_name_en }}. <span data-i18n="footer_copyright">All rights reserved.</span></p>
       </div>
     </div>
   </footer>
 
   <!-- Floating Quick Language Switcher Dock -->
-  <aside class="floating-lang-dock" title="भाषा निवडा / भाषा चुनें / Select Language">
+  <aside class="floating-lang-dock" title="Select Language / भाषा चुनें">
     <span style="font-size: 0.85rem; padding: 0 4px;">🌐</span>
-    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-    <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
+    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
     <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
   </aside>
 

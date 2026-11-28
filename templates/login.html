@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Citizen Sign In - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Citizen Sign In - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 <div style="max-width: 480px; margin: 2rem auto;">
@@ -30,16 +30,16 @@
 
         <div style="margin-top: 1.75rem;">
           <button type="submit" class="btn btn-primary btn-block" style="padding: 0.75rem; font-size: 0.95rem; font-weight: 600;">
-            साइन इन करा (Sign In to Account)
+            Sign In to Account
           </button>
         </div>
       </form>
     </div>
 
     <div class="card-footer" style="text-align: center; font-size: 0.88rem;">
-      खाते नाही का? (New Citizen?) <a href="{{ url_for('auth.register') }}" style="font-weight: 600; color: var(--primary);">येथे नवीन नोंदणी करा (Register)</a>
+      New Citizen? <a href="{{ url_for('auth.register') }}" style="font-weight: 600; color: var(--primary);">Register an Account &rarr;</a>
       <div style="margin-top: 0.6rem; border-top: 1px solid var(--border-color); padding-top: 0.6rem; font-size: 0.82rem;">
-        नगरपरिषद अधिकारी व कर्मचारी? <a href="{{ url_for('auth.admin_login') }}">प्रशासकीय लॉगिन (Admin Portal) &rarr;</a>
+        Municipal Officer or Staff? <a href="{{ url_for('auth.admin_login') }}">Admin Portal Login &rarr;</a>
       </div>
     </div>
   </div>

@@ -142,15 +142,15 @@ def create_app(config_class=Config):
 
     @app.route('/tenders')
     def tenders():
-        return render_template('placeholder.html', title_mr='ई-निविदा व लिलाव प्रसिद्धी', title_en='E-Tenders & Auctions', category='निविदा कक्ष / Tenders Cell')
+        return render_template('placeholder.html', title_en='E-Tenders & Auctions', title_hi='ई-निविदा एवं नीलामी', category='Tenders Cell / निविदा प्रकोष्ठ')
 
     @app.route('/notices')
     def notices():
-        return render_template('placeholder.html', title_mr='जाहीर सूचना व परिपत्रके', title_en='Public Notices & Circulars', category='प्रशासकीय सूचना / Public Notices')
+        return render_template('placeholder.html', title_en='Public Notices & Circulars', title_hi='सार्वजनिक सूचनाएं एवं परिपत्र', category='Public Notices / सार्वजनिक सूचना')
 
     @app.route('/recruitment')
     def recruitment():
-        return render_template('placeholder.html', title_mr='भरती व सेवा भरती निकाल', title_en='Recruitment & Results', category='सामान्य प्रशासन विभाग / General Administration')
+        return render_template('placeholder.html', title_en='Recruitment & Results', title_hi='भर्ती एवं परिणाम', category='General Administration / सामान्य प्रशासन विभाग')
 
     # Error Handlers
     @app.errorhandler(400)

@@ -1,74 +1,76 @@
 {% extends 'base.html' %}
 
-{% block title %}Contact & Helplines - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Contact - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
-<!-- Page Banner: Shirpur City Boulevard / Council Landmark Background -->
+<!-- Page Banner: Shirpur Aerial View Background -->
 <div class="page-banner page-banner-contact">
   <div class="page-banner-content">
-    <span class="page-banner-tag">अधिकृत संपर्क व नागरी डिरेक्टरी</span>
-    <h1>{{ site.council_name_mr }} हेल्पलाईन व संपर्क</h1>
+    <span class="page-banner-tag" data-i18n="nav_contact">Official Contact &amp; Department Directory</span>
+    <h1 data-i18n="brand_title">{{ site.council_name_en }}</h1>
+    <div style="font-weight: 600; color: #93c5fd; font-size: 1.1rem; margin-bottom: 0.5rem;">
+      Citizen Helpline, Department Direct Lines &amp; Emergency Assistance
+    </div>
     <p>
-      {{ site.taluka }} शहरातील सर्व नागरिक, वॉर्ड प्रतिनिधी व आपत्कालीन सेवेसाठी अधिकृत संपर्क क्रमांक आणि विभागीय दूरध्वनी सूची.
+      Official helpline numbers, department contacts, and emergency assistance directory for all citizens of {{ site.taluka }}.
     </p>
   </div>
 </div>
 
-<div style="max-width: 1050px; margin: 0 auto 3rem;">
-
-  <!-- 24x7 Emergency Services Section -->
+<div style="max-width: 950px; margin: 0 auto 3rem;">
+  <!-- Emergency Helplines Strip -->
   <div style="margin-bottom: 2.5rem;">
     <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
       <span style="font-size: 1.35rem;">🚨</span>
-      <h2 style="font-size: 1.4rem; margin: 0; color: #b91c1c;">२४x७ आपत्कालीन संपर्क क्रमांक (Emergency Services)</h2>
+      <h2 style="font-size: 1.4rem; margin: 0; color: #b91c1c;">24x7 Emergency Contact Numbers</h2>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
       <!-- Police -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #1e3a8a; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">👮‍♂️</div>
-        <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-bottom: 0.5rem;">शिरपूर शहर पोलीस ठाणे</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Shirpur City Police Station</p>
+        <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-bottom: 0.5rem;">Shirpur City Police Station</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Law Enforcement &amp; Emergency Response</p>
         <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>आपत्कालीन:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">112 / 100</span><br>
-          <strong>पोलीस ठाणे थेट:</strong> <a href="tel:02563255033" style="font-weight: 700; color: var(--primary);">02563-255033</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">पत्ता: सुभाष रोड, बाजार चौक, शिरपूर</span>
+          <strong>Emergency:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">112 / 100</span><br>
+          <strong>Station Direct:</strong> <a href="tel:02563255033" style="font-weight: 700; color: var(--primary);">02563-255033</a><br>
+          <span style="font-size: 0.82rem; color: #64748b;">Address: Subhash Road, Bazar Chowk, Shirpur</span>
         </div>
       </div>
 
       <!-- Fire Brigade -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #dc2626; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🚒</div>
-        <h3 style="font-size: 1.1rem; color: #dc2626; margin-bottom: 0.5rem;">नगरपरिषद अग्निशामक दल</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Municipal Fire Brigade Shirpur</p>
+        <h3 style="font-size: 1.1rem; color: #dc2626; margin-bottom: 0.5rem;">Municipal Fire Brigade Control</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Fire, Flood &amp; Rescue Services</p>
         <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>अग्निशामक हेल्पलाईन:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">101</span><br>
-          <strong>नियंत्रण कक्ष:</strong> <a href="tel:02563255022" style="font-weight: 700; color: var(--primary);">02563-255022</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">पत्ता: करवंद रोड अग्निशामक केंद्र, शिरपूर</span>
+          <strong>Fire Helpline:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">101</span><br>
+          <strong>Control Room:</strong> <a href="tel:02563255022" style="font-weight: 700; color: var(--primary);">02563-255022</a><br>
+          <span style="font-size: 0.82rem; color: #64748b;">Address: Karvand Road Fire Station, Shirpur</span>
         </div>
       </div>
 
       <!-- Hospital & Ambulance -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #16a34a; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🏥</div>
-        <h3 style="font-size: 1.1rem; color: #16a34a; margin-bottom: 0.5rem;">उपजिल्हा रुग्णालय शिरपूर</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Sub-District Cottage Hospital</p>
+        <h3 style="font-size: 1.1rem; color: #16a34a; margin-bottom: 0.5rem;">Sub-District Cottage Hospital</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Emergency Medical Care &amp; Ambulance</p>
         <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>रुग्णवाहिका (Ambulance):</strong> <span style="font-size: 1.1rem; color: #16a34a; font-weight: 700;">108 / 102</span><br>
-          <strong>रुग्णालय संपर्क:</strong> <a href="tel:02563255044" style="font-weight: 700; color: var(--primary);">02563-255044</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">पत्ता: मुंबई-आग्रा महामार्ग जवळ, शिरपूर</span>
+          <strong>Ambulance:</strong> <span style="font-size: 1.1rem; color: #16a34a; font-weight: 700;">108 / 102</span><br>
+          <strong>Hospital Direct:</strong> <a href="tel:02563255044" style="font-weight: 700; color: var(--primary);">02563-255044</a><br>
+          <span style="font-size: 0.82rem; color: #64748b;">Address: Near Mumbai-Agra Highway, Shirpur</span>
         </div>
       </div>
 
       <!-- Electricity -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #ca8a04; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">⚡</div>
-        <h3 style="font-size: 1.1rem; color: #ca8a04; margin-bottom: 0.5rem;">महावितरण विद्युत तक्रार</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">MSEDCL Shirpur Electricity</p>
+        <h3 style="font-size: 1.1rem; color: #ca8a04; margin-bottom: 0.5rem;">MSEDCL Electricity Emergency</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Power Outage &amp; Grid Disruptions</p>
         <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>२४x७ टोल-फ्री:</strong> <span style="font-size: 1.1rem; color: #ca8a04; font-weight: 700;">1912</span><br>
-          <strong>शिरपूर उपविभाग:</strong> <a href="tel:02563255150" style="font-weight: 700; color: var(--primary);">02563-255150</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">विद्युत पुरवठा खंडित अथवा पोल बिघाड</span>
+          <strong>24x7 Toll-Free:</strong> <span style="font-size: 1.1rem; color: #ca8a04; font-weight: 700;">1912</span><br>
+          <strong>Sub-Division Direct:</strong> <a href="tel:02563255150" style="font-weight: 700; color: var(--primary);">02563-255150</a><br>
+          <span style="font-size: 0.82rem; color: #64748b;">Hazardous line faults &amp; pole failures</span>
         </div>
       </div>
     </div>
@@ -79,23 +81,23 @@
     <!-- Municipal Council Headquarters -->
     <div class="card" style="padding: 2rem;">
       <h3 style="color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🏛️</span> {{ site.council_name_mr }} मुख्य कार्यालय
+        <span>🏛️</span> {{ site.council_name_en }} Headquarters
       </h3>
       <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-        <strong>कार्यालयीन पत्ता:</strong><br>
+        <strong>Office Address:</strong><br>
         {{ site.address }}<br>
-        तालुका: {{ site.taluka }}, जिल्हा: {{ site.district }}, {{ site.state }} &ndash; <strong>{{ site.pincode }}</strong>
+        Taluka: {{ site.taluka }}, District: {{ site.district }}, {{ site.state }} &ndash; <strong>{{ site.pincode }}</strong>
       </p>
 
       <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
-        <strong>नागरी हेल्पलाईन:</strong> {{ site.helpline }}<br>
-        <strong>WhatsApp:</strong> {{ site.whatsapp }}<br>
-        <strong>अधिकृत ईमेल:</strong> {{ site.helpdesk_email }}<br>
-        <strong>अधिकृत संकेतस्थळ:</strong> {{ site.official_website }}
+        <strong>Civic Helpline:</strong> {{ site.helpline }}<br>
+        <strong>WhatsApp Helpdesk:</strong> {{ site.whatsapp }}<br>
+        <strong>Official Email:</strong> {{ site.helpdesk_email }}<br>
+        <strong>Official Website:</strong> {{ site.official_website }}
       </div>
 
       <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-main);">
-        <strong>कार्यालयीन कामकाजाची वेळ:</strong><br>
+        <strong>Office Working Hours:</strong><br>
         {{ site.office_hours }}
       </p>
     </div>
@@ -103,32 +105,32 @@
     <!-- Department Direct Extensions -->
     <div class="card" style="padding: 2rem;">
       <h3 style="color: var(--secondary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>📞</span> नगरपरिषद अंतर्गत विभाग थेट संपर्क
+        <span>📞</span> Municipal Department Directory
       </h3>
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.92rem; padding: 0;">
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          💧 <strong>पाणीपुरवठा विभाग (Water Works):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Water Supply'] }}
+          💧 <strong>Water Supply Department (Water Works):</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Water Supply'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🗑️ <strong>आरोग्य व स्वच्छता विभाग (Sanitation & Solid Waste):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Sanitation and Garbage Collection'] }}
+          🗑️ <strong>Sanitation &amp; Public Health Department:</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Sanitation and Garbage Collection'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🛣️ <strong>सार्वजनिक बांधकाम विभाग (PWD & Roads):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Roads and Public Works'] }}
+          🛣️ <strong>Public Works Department (PWD &amp; Roads):</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Roads and Public Works'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          💡 <strong>विद्युत व पथदिवे विभाग (Street Lighting):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Electrical and Street Lighting'] }}
+          💡 <strong>Electrical &amp; Street Lighting Department:</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Electrical and Street Lighting'] }}
         </li>
         <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🌊 <strong>भूमिगत गटार व सांडपाणी विभाग (Drainage):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Drainage and Sewerage'] }}
+          🌊 <strong>Drainage &amp; Sewerage Department:</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Drainage and Sewerage'] }}
         </li>
         <li>
-          🌳 <strong>उद्याने व सार्वजनिक पायाभूत सुविधा (Parks & Infrastructure):</strong><br>
-          <span style="color: #64748b;">संपर्क:</span> {{ site.dept_lines['Parks and Public Infrastructure'] }}
+          🌳 <strong>Parks &amp; Public Infrastructure Department:</strong><br>
+          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Parks and Public Infrastructure'] }}
         </li>
       </ul>
     </div>
@@ -137,16 +139,15 @@
   <!-- Special Citizen Support Numbers -->
   <div class="card" style="padding: 1.75rem; background: linear-gradient(135deg, #eff6ff, #f0fdf4); border: 1px solid #bfdbfe;">
     <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.15rem;">
-      🛡️ राष्ट्रीय व राज्यस्तरीय नागरी सहाय्यता क्रमांक (Special Helplines)
+      🛡️ State &amp; National Citizen Support Helplines
     </h3>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; font-size: 0.9rem;">
-      <div>👩 <strong>महिला सुरक्षा (Women Helpline):</strong> <a href="tel:1091" style="font-weight: 700;">1091 / 112</a></div>
-      <div>👶 <strong>बाल सुरक्षा (Childline Helpline):</strong> <a href="tel:1098" style="font-weight: 700;">1098</a></div>
-      <div>👴 <strong>ज्येष्ठ नागरिक सहाय्यता:</strong> <a href="tel:14567" style="font-weight: 700;">14567</a></div>
-      <div>🌊 <strong>धुळे आपत्ती व्यवस्थापन नियंत्रण कक्ष:</strong> <a href="tel:02562288724" style="font-weight: 700;">02562-288724</a></div>
-      <div>💻 <strong>सायबर गुन्हे हेल्पलाईन:</strong> <a href="tel:1930" style="font-weight: 700;">1930</a></div>
+      <div>👩 <strong>Women Safety Helpline:</strong> <a href="tel:1091" style="font-weight: 700;">1091 / 112</a></div>
+      <div>👶 <strong>Childline Helpline:</strong> <a href="tel:1098" style="font-weight: 700;">1098</a></div>
+      <div>👴 <strong>Senior Citizen Support:</strong> <a href="tel:14567" style="font-weight: 700;">14567</a></div>
+      <div>🌊 <strong>Disaster Management Control Room:</strong> <a href="tel:02562288724" style="font-weight: 700;">02562-288724</a></div>
+      <div>💻 <strong>National Cyber Crime Helpline:</strong> <a href="tel:1930" style="font-weight: 700;">1930</a></div>
     </div>
   </div>
 </div>
 {% endblock %}
-
