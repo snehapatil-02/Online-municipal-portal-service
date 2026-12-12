@@ -277,8 +277,40 @@ def get_all_complaints(search=None, status=None, category=None, priority=None, d
             c.*,
             u.full_name AS citizen_name,
             u.email AS citizen_email,
+            u.mobile AS citizen_mobile,
             d.name AS department_name,
-            s.full_name AS staff_name
+            s.full_name AS staff_name,
+            (
+                SELECT ch.remarks
+                FROM complaint_history ch
+                JOIN users cu ON ch.changed_by = cu.id
+                WHERE ch.complaint_id = c.id AND cu.role = 'department'
+                ORDER BY ch.changed_at DESC, ch.id DESC
+                LIMIT 1
+            ) AS latest_dept_remark,
+            (
+                SELECT cu.full_name
+                FROM complaint_history ch
+                JOIN users cu ON ch.changed_by = cu.id
+                WHERE ch.complaint_id = c.id AND cu.role = 'department'
+                ORDER BY ch.changed_at DESC, ch.id DESC
+                LIMIT 1
+            ) AS latest_dept_officer,
+            (
+                SELECT ch.changed_at
+                FROM complaint_history ch
+                JOIN users cu ON ch.changed_by = cu.id
+                WHERE ch.complaint_id = c.id AND cu.role = 'department'
+                ORDER BY ch.changed_at DESC, ch.id DESC
+                LIMIT 1
+            ) AS latest_dept_remark_at,
+            (
+                SELECT ch.remarks
+                FROM complaint_history ch
+                WHERE ch.complaint_id = c.id
+                ORDER BY ch.changed_at DESC, ch.id DESC
+                LIMIT 1
+            ) AS latest_remark
         FROM complaints c
         JOIN users u ON c.citizen_id = u.id
         LEFT JOIN departments d ON c.department_id = d.id
@@ -539,3 +571,162 @@ def get_admin_stats():
         'department_distribution': dept_data,
         'recent_activity': [dict(a) for a in activity_rows]
     }
+
+
+def get_department_stats(department_id):
+    """Aggregate KPI counts strictly for a single municipal department."""
+    db = get_db()
+    assigned = db.execute(
+        "SELECT COUNT(*) AS c FROM complaints WHERE department_id = ? AND status = 'Assigned'",
+        (department_id,)
+    ).fetchone()['c']
+    in_progress = db.execute(
+        "SELECT COUNT(*) AS c FROM complaints WHERE department_id = ? AND status = 'In Progress'",
+        (department_id,)
+    ).fetchone()['c']
+    resolved = db.execute(
+        "SELECT COUNT(*) AS c FROM complaints WHERE department_id = ? AND status = 'Resolved'",
+        (department_id,)
+    ).fetchone()['c']
+    total = db.execute(
+        "SELECT COUNT(*) AS c FROM complaints WHERE department_id = ?",
+        (department_id,)
+    ).fetchone()['c']
+
+    return {
+        'assigned': assigned,
+        'in_progress': in_progress,
+        'resolved': resolved,
+        'total': total
+    }
+
+
+def get_department_complaints(department_id, status='all', search=None):
+    """
+    Retrieve complaints assigned ONLY to the specified department_id.
+    Includes citizen contact details and the latest officer/admin remark.
+    """
+    db = get_db()
+    where_clauses = ["c.department_id = ?"]
+    params = [department_id]
+
+    if status in ('unresolved', 'pending'):
+        where_clauses.append("c.status IN ('Submitted', 'Assigned', 'In Progress')")
+    elif status and status != 'all':
+        where_clauses.append("c.status = ?")
+        params.append(status)
+
+    if search and search.strip():
+        s = f"%{search.strip()}%"
+        where_clauses.append("(c.complaint_number LIKE ? OR c.title LIKE ? OR c.location LIKE ? OR u.full_name LIKE ?)")
+        params.extend([s, s, s, s])
+
+    where_sql = " AND ".join(where_clauses)
+    rows = db.execute(f"""
+        SELECT
+            c.*,
+            u.full_name AS citizen_name,
+            u.mobile AS citizen_mobile,
+            u.email AS citizen_email,
+            d.name AS department_name,
+            (
+                SELECT ch.remarks
+                FROM complaint_history ch
+                WHERE ch.complaint_id = c.id
+                ORDER BY ch.changed_at DESC, ch.id DESC
+                LIMIT 1
+            ) AS latest_remark
+        FROM complaints c
+        JOIN users u ON c.citizen_id = u.id
+        LEFT JOIN departments d ON c.department_id = d.id
+        WHERE {where_sql}
+        ORDER BY
+            CASE c.status
+                WHEN 'Assigned' THEN 1
+                WHEN 'In Progress' THEN 2
+                WHEN 'Submitted' THEN 3
+                ELSE 4
+            END ASC,
+            CASE c.priority
+                WHEN 'Urgent' THEN 1
+                WHEN 'High' THEN 2
+                WHEN 'Medium' THEN 3
+                ELSE 4
+            END ASC,
+            c.updated_at DESC
+    """, params).fetchall()
+    return [dict(r) for r in rows]
+
+
+def update_complaint_by_department(complaint_id, officer_id, department_id, new_status, remarks="", resolution_image_path=None):
+    """
+    Update complaint status ('In Progress' or 'Resolved') by an authorized Department Officer,
+    record field remarks + optional resolution photo, append complaint_history, and notify citizen.
+    """
+    if new_status not in ('In Progress', 'Resolved'):
+        return False, "Department officers may only update status to 'In Progress' or 'Resolved'."
+
+    complaint = get_complaint_by_id(complaint_id)
+    if not complaint:
+        return False, "Complaint not found."
+
+    if complaint.get('department_id') != department_id:
+        return False, "Access denied: This complaint is not assigned to your department."
+
+    clean_remarks = (remarks or '').strip()
+    if not clean_remarks:
+        return False, "Please enter field inspection or resolution remarks."
+
+    old_status = complaint['status']
+    db = get_db()
+    try:
+        if new_status == 'Resolved':
+            if resolution_image_path:
+                db.execute("""
+                    UPDATE complaints
+                    SET status = ?, resolution_image_path = ?, resolved_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                """, (new_status, resolution_image_path, complaint_id))
+            else:
+                db.execute("""
+                    UPDATE complaints
+                    SET status = ?, resolved_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                """, (new_status, complaint_id))
+        else:
+            if resolution_image_path:
+                db.execute("""
+                    UPDATE complaints
+                    SET status = ?, resolution_image_path = ?, resolved_at = NULL, updated_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                """, (new_status, resolution_image_path, complaint_id))
+            else:
+                db.execute("""
+                    UPDATE complaints
+                    SET status = ?, resolved_at = NULL, updated_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                """, (new_status, complaint_id))
+
+        history_note = clean_remarks
+        if resolution_image_path:
+            history_note += " [Field resolution photo attached]"
+
+        db.execute("""
+            INSERT INTO complaint_history (complaint_id, changed_by, old_status, new_status, remarks)
+            VALUES (?, ?, ?, ?, ?)
+        """, (complaint_id, officer_id, old_status, new_status, history_note))
+
+        db.commit()
+
+        dept_label = complaint.get('department_name') or 'Municipal Department'
+        create_notification(
+            user_id=complaint['citizen_id'],
+            complaint_id=complaint_id,
+            title=f"Department Update ({new_status}): {complaint['complaint_number']}",
+            message=f"{dept_label} updated '{complaint['title']}' to {new_status}. Remarks: {clean_remarks}"
+        )
+
+        return True, f"Complaint {complaint['complaint_number']} updated to '{new_status}' successfully."
+    except Exception as e:
+        db.rollback()
+        return False, f"Failed to update complaint: {str(e)}"

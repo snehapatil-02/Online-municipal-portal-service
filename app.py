@@ -112,12 +112,14 @@ def create_app(config_class=Config):
     from routes.complaints import complaints_bp
     from routes.admin import admin_bp
     from routes.departments import departments_bp
+    from routes.department import department_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(citizen_bp)
     app.register_blueprint(complaints_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(departments_bp)
+    app.register_blueprint(department_bp)
 
     # Public Landing and Informational Pages
     @app.route('/')
@@ -126,11 +128,15 @@ def create_app(config_class=Config):
         db = get_db()
         total_complaints = db.execute("SELECT COUNT(*) AS c FROM complaints").fetchone()['c']
         resolved_complaints = db.execute("SELECT COUNT(*) AS c FROM complaints WHERE status = 'Resolved'").fetchone()['c']
+        in_progress_complaints = db.execute(
+            "SELECT COUNT(*) AS c FROM complaints WHERE status IN ('Assigned', 'In Progress')"
+        ).fetchone()['c']
         active_departments = db.execute("SELECT COUNT(*) AS c FROM departments WHERE active = 1").fetchone()['c']
 
         stats = {
             'total': total_complaints,
             'resolved': resolved_complaints,
+            'in_progress': in_progress_complaints,
             'departments': active_departments
         }
         return render_template('index.html', stats=stats)

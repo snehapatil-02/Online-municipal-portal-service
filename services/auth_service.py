@@ -108,7 +108,12 @@ def authenticate_user(email, password, expected_role=None):
         return None, "Email and password are required."
 
     db = get_db()
-    user = db.execute("SELECT * FROM users WHERE LOWER(email) = ?", (email.strip().lower(),)).fetchone()
+    user = db.execute("""
+        SELECT u.*, d.name AS department_name
+        FROM users u
+        LEFT JOIN departments d ON u.department_id = d.id
+        WHERE LOWER(u.email) = ?
+    """, (email.strip().lower(),)).fetchone()
     if not user:
         return None, "Invalid email or password."
 
@@ -130,15 +135,33 @@ def authenticate_user(email, password, expected_role=None):
         return None, "Invalid email or password."
 
     if expected_role and user['role'] != expected_role:
-        return None, f"Access restricted. This portal is for {expected_role}s only."
+        role_labels = {'citizen': 'citizen', 'department': 'department officer', 'admin': 'admin'}
+        return None, f"Access restricted. This portal is for {role_labels.get(expected_role, expected_role)}s only."
 
     return dict(user), None
 
 def get_user_by_id(user_id):
-    """Retrieve user details by ID."""
+    """Retrieve user details by ID including assigned department name if applicable."""
     db = get_db()
-    row = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    row = db.execute("""
+        SELECT u.*, d.name AS department_name
+        FROM users u
+        LEFT JOIN departments d ON u.department_id = d.id
+        WHERE u.id = ?
+    """, (user_id,)).fetchone()
     return dict(row) if row else None
+
+def get_department_demo_accounts():
+    """Return all seeded Department Officer accounts joined with their department names."""
+    db = get_db()
+    rows = db.execute("""
+        SELECT u.id, u.full_name, u.email, u.mobile, u.department_id, d.name AS department_name
+        FROM users u
+        JOIN departments d ON u.department_id = d.id
+        WHERE u.role = 'department' AND d.active = 1
+        ORDER BY d.id ASC
+    """).fetchall()
+    return [dict(r) for r in rows]
 
 def update_user_profile(user_id, full_name, mobile, address="", ward="", pincode="425405"):
     """Update profile fields for a user."""

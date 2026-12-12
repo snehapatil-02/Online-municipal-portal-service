@@ -172,3 +172,117 @@ def test_notifications_flow(client):
     resp = client.get('/citizen/notifications')
     assert resp.status_code == 200
     assert b"Notifications & Status Updates" in resp.data
+
+
+def test_all_seeded_department_logins(client):
+    """Verify every seeded department has a working officer account at /department/login."""
+    expected_emails = [
+        'water-supply-drainage@shirpur.gov.in',
+        'public-works@shirpur.gov.in',
+        'sanitation@shirpur.gov.in',
+        'street-lighting@shirpur.gov.in',
+        'property-tax@shirpur.gov.in',
+        'birth-death@shirpur.gov.in',
+        'town-planning@shirpur.gov.in',
+        'health@shirpur.gov.in',
+    ]
+    login_page = client.get('/department/login')
+    assert login_page.status_code == 200
+    for email in expected_emails:
+        assert email.encode() in login_page.data
+        resp = client.post(
+            '/department/login',
+            data={'email': email, 'password': 'Dept@shirpur2026'},
+            follow_redirects=True,
+        )
+        assert resp.status_code == 200
+        assert b"Department Officer Operations Desk" in resp.data
+        client.get('/logout')
+
+
+def test_three_role_department_workflow(client):
+    """
+    End-to-end 3-role RBAC check:
+    (a) Citizen submits complaint ->
+    (b) Admin assigns complaint to a department ->
+    (c) Department Officer logs in, sees only their department's complaints, and resolves with remarks & photo ->
+    (d) Citizen & Admin both see Resolved status and department officer's remarks.
+    """
+    import re
+    # (a) Citizen submits complaint
+    client.post('/login', data={'email': 'citizen@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
+    resp = client.post('/complaints/submit', data={
+        'title': 'Burst Water Valve at Shivaji Chowk',
+        'category': 'Water supply problems',
+        'priority': 'Urgent',
+        'ward': 'Ward 3 - Subhash Chowk & Central Bazar',
+        'location': 'Main Road, Near Shivaji Chowk',
+        'landmark': 'Opposite Municipal Bhavan',
+        'description': 'High pressure drinking water valve leaking heavily on the main road.',
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    match = re.search(rb'SVN-\d{8}-[A-Z0-9]+', resp.data)
+    assert match, "Complaint number not generated"
+    comp_num = match.group(0).decode()
+    client.get('/logout')
+
+    # (b) Admin assigns complaint to Water Supply & Drainage (department_id=1)
+    client.post('/admin/login', data={'email': 'admin@example.invalid', 'password': 'Admin@123'}, follow_redirects=True)
+    db = get_db()
+    comp_row = db.execute("SELECT id FROM complaints WHERE complaint_number = ?", (comp_num,)).fetchone()
+    water_dept = db.execute("SELECT id FROM departments WHERE name = 'Water Supply & Drainage'").fetchone()
+    assert comp_row and water_dept
+    comp_id = comp_row['id']
+    water_dept_id = water_dept['id']
+
+    resp = client.post(f'/admin/complaints/{comp_id}/assign', data={
+        'department_id': str(water_dept_id),
+        'remarks': 'Urgently routed to Water Supply division.'
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    assert b"assigned to Water Supply &amp; Drainage" in resp.data or b"assigned to Water Supply & Drainage" in resp.data
+    client.get('/logout')
+
+    # (c1) Another department (Property Tax) must NOT see or update Water Supply's complaint
+    client.post('/department/login', data={'email': 'property-tax@shirpur.gov.in', 'password': 'Dept@shirpur2026'}, follow_redirects=True)
+    other_dash = client.get('/department/dashboard')
+    assert other_dash.status_code == 200
+    assert comp_num.encode() not in other_dash.data
+    forbidden_update = client.post(f'/department/complaint/{comp_id}/update', data={
+        'new_status': 'Resolved',
+        'remarks': 'Unauthorized update attempt'
+    })
+    assert forbidden_update.status_code == 403
+    client.get('/logout')
+
+    # (c2) Water Supply & Drainage officer logs in, sees complaint, updates to In Progress then Resolved with photo
+    resp = client.post('/department/login', data={'email': 'water-supply-drainage@shirpur.gov.in', 'password': 'Dept@shirpur2026'}, follow_redirects=True)
+    assert resp.status_code == 200
+    assert comp_num.encode() in resp.data
+    assert b"Burst Water Valve at Shivaji Chowk" in resp.data
+
+    res_photo = (io.BytesIO(b"resolved photo bytes"), "valve_fixed.jpg")
+    resp = client.post(f'/department/complaint/{comp_id}/update', data={
+        'new_status': 'Resolved',
+        'remarks': 'Replaced damaged gate valve washer and restored full water supply pressure.',
+        'resolution_image': res_photo
+    }, follow_redirects=True, content_type='multipart/form-data')
+    assert resp.status_code == 200
+    assert b"Replaced damaged gate valve washer" in resp.data
+    client.get('/logout')
+
+    # (d1) Citizen sees Resolved status and Department Officer's remarks on Track Complaint view
+    client.post('/login', data={'email': 'citizen@example.invalid', 'password': 'Citizen@123'}, follow_redirects=True)
+    track_resp = client.get(f'/complaints/{comp_num}')
+    assert track_resp.status_code == 200
+    assert b"Resolved" in track_resp.data
+    assert b"Replaced damaged gate valve washer and restored full water supply pressure." in track_resp.data
+    assert b"Department Field Resolution Photo" in track_resp.data
+    client.get('/logout')
+
+    # (d2) Admin sees department assignment and Department Officer's latest field remarks on Admin Dashboard
+    client.post('/admin/login', data={'email': 'admin@example.invalid', 'password': 'Admin@123'}, follow_redirects=True)
+    admin_dash = client.get('/admin/dashboard')
+    assert admin_dash.status_code == 200
+    assert b"Replaced damaged gate valve washer and restored full water supply pressure." in admin_dash.data
+    assert b"Water Supply" in admin_dash.data

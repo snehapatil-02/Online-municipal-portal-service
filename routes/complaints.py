@@ -205,13 +205,16 @@ def view_upload(filename):
     Verifies that the requested image belongs to a complaint the user is authorized to view.
     """
     db = get_db()
-    complaint = db.execute("SELECT citizen_id FROM complaints WHERE image_path = ?", (filename,)).fetchone()
+    complaint = db.execute(
+        "SELECT citizen_id, department_id FROM complaints WHERE image_path = ? OR resolution_image_path = ?",
+        (filename, filename)
+    ).fetchone()
     if not complaint:
         abort(404)
 
     current_user_id = session['user_id']
     current_role = session.get('role')
-    if current_role != 'admin' and complaint['citizen_id'] != current_user_id:
+    if not user_can_access_complaint(dict(complaint), current_user_id, current_role):
         abort(403)
 
     upload_folder = current_app.config['UPLOAD_FOLDER']

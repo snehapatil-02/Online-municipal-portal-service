@@ -314,6 +314,26 @@ h3 { font-size: 1.25rem; }
   background: #15803d;
   color: #ffffff;
 }
+.btn-dept-login {
+  background: rgba(13, 148, 136, 0.25);
+  color: #99f6e4 !important;
+  border: 1px solid #14b8a6;
+}
+.btn-dept-login:hover, .btn-dept-login:focus-visible {
+  background: #0f766e;
+  color: #ffffff !important;
+  border-color: #2dd4bf;
+}
+.dept-remark-box {
+  margin-top: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  background: #f0fdfa;
+  border-left: 3px solid #0d9488;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  color: #134e4a;
+  line-height: 1.4;
+}
 /* WCAG AA High Contrast Admin Button (at least 4.5:1 against dark navbar) */
 .btn-admin-portal {
   background: #b91c1c;
@@ -2265,6 +2285,148 @@ body.devanagari-active {
 }
 .auth-banner-register {
   background-image: url('../images/shirpur-aerial.jpg');
+}
+
+/* =========================================================================
+   TOP UTILITY CLOCK & CLICKABLE HELPLINE LINKS
+   ========================================================================= */
+.gov-topbar-link {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.gov-topbar-link:hover, .gov-topbar-link:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.gov-ist-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gov-top-sep {
+  color: #64748b;
+  margin: 0 0.25rem;
+}
+
+/* =========================================================================
+   LIVE SHIRPUR CITY WEATHER & CIVIC INFO STRIP
+   ========================================================================= */
+.civic-weather-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, #0f274a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+}
+.weather-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.weather-icon-badge {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.weather-strip-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+}
+.weather-live-pill {
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+}
+.weather-strip-meta {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-top: 0.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.weather-metrics-grid {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.weather-metric-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+.weather-metric-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #93c5fd;
+  font-weight: 600;
+}
+.weather-metric-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* =========================================================================
+   DEPARTMENT TELEPHONE DIRECTORY TABLE
+   ========================================================================= */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+.dept-directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.dept-directory-table th {
+  background: #f1f5f9;
+  color: var(--secondary);
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+.dept-directory-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+.dept-directory-table tbody tr:hover {
+  background: #f8fafc;
 }
 
 

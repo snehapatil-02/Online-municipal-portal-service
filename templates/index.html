@@ -116,7 +116,7 @@
           <span class="ticker-divider">•</span>
           <span class="ticker-item" data-i18n="ticker_text_2">{{ site.council_name_en }}: 24x7 Online Citizen Grievance Redressal and Urban Civic Services Active.</span>
           <span class="ticker-divider">•</span>
-          <span class="ticker-item" data-i18n="ticker_text_3">Civic Emergency Control Room: {{ site.helpline }} | Toll-Free Helpline: {{ site.helpline }}</span>
+          <span class="ticker-item" data-i18n="ticker_text_3">Civic Emergency Control Room: {{ site.helpline }} | Toll-Free Helpline: {{ site.toll_free }}</span>
           <span class="ticker-divider">•</span>
           <span class="ticker-item">Regarding Public Awareness and Stakeholder Consultation for Civic Development 2026 — {{ site.council_name_en }}.</span>
         </div>
@@ -127,13 +127,57 @@
 
 <div class="container" style="padding-top: 1rem;">
 
-  <!-- Live Municipal Counters -->
+  <!-- Live Shirpur City Weather & Civic Info Strip -->
+  <section class="civic-weather-strip" id="shirpurWeatherWidget" aria-label="Shirpur City Live Weather and Civic Status">
+    <div class="weather-strip-left">
+      <div class="weather-icon-badge" id="shirpurWeatherIcon" aria-hidden="true">☀️</div>
+      <div>
+        <div class="weather-strip-title">
+          <span data-i18n="weather_strip_title">Shirpur City Live Weather &amp; Civic Desk</span>
+          <span class="weather-live-pill" id="shirpurWeatherSource" data-i18n="weather_live_badge">LIVE</span>
+        </div>
+        <div class="weather-strip-meta">
+          <span>📍 Municipal Council Bhavan, Shirpur ({{ site.gps_display }})</span>
+          <span aria-hidden="true">&bull;</span>
+          <span id="shirpurWeatherCondition" data-i18n="weather_fallback_cond">Clear / Seasonal</span>
+        </div>
+      </div>
+    </div>
+    <div class="weather-metrics-grid">
+      <div class="weather-metric-box">
+        <span class="weather-metric-label" data-i18n="weather_temp_label">Temperature</span>
+        <strong class="weather-metric-val" id="shirpurTemp">27.5 °C</strong>
+      </div>
+      <div class="weather-metric-box">
+        <span class="weather-metric-label" data-i18n="weather_humidity_label">Humidity</span>
+        <strong class="weather-metric-val" id="shirpurHumidity">44%</strong>
+      </div>
+      <div class="weather-metric-box">
+        <span class="weather-metric-label" data-i18n="weather_wind_label">Wind Speed</span>
+        <strong class="weather-metric-val" id="shirpurWind">8.5 km/h</strong>
+      </div>
+      <div class="weather-metric-box">
+        <span class="weather-metric-label" data-i18n="weather_hours_label">Control Room</span>
+        <strong class="weather-metric-val"><a href="tel:02563255010" style="color: inherit; text-decoration: none;">02563-255010</a></strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Municipal Counters (Queried Live from SQLite) -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3.5rem;">
     <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #2563eb;">
       <div style="font-size: 2.2rem; background: #eff6ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">📝</div>
       <div>
         <div style="font-size: 2rem; font-weight: 800; color: var(--secondary); line-height: 1;">{{ stats.total }}</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_total_complaints">Civic Complaints Logged</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_total_complaints">Total Grievances Filed</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #7c3aed;">
+      <div style="font-size: 2.2rem; background: #ede9fe; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🔧</div>
+      <div>
+        <div style="font-size: 2rem; font-weight: 800; color: #7c3aed; line-height: 1;">{{ stats.in_progress }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_in_progress_complaints">In-Progress Cases</div>
       </div>
     </div>
 
@@ -141,7 +185,7 @@
       <div style="font-size: 2.2rem; background: #dcfce7; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">✅</div>
       <div>
         <div style="font-size: 2rem; font-weight: 800; color: #16a34a; line-height: 1;">{{ stats.resolved }}</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_resolved_complaints">Resolved & Closed</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_resolved_complaints">Resolved Grievances</div>
       </div>
     </div>
 
@@ -149,15 +193,7 @@
       <div style="font-size: 2.2rem; background: #fef3c7; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏢</div>
       <div>
         <div style="font-size: 2rem; font-weight: 800; color: var(--secondary); line-height: 1;">{{ stats.departments }}</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_active_departments">Active Municipal Depts</div>
-      </div>
-    </div>
-
-    <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; border-left: 4px solid #9333ea;">
-      <div style="font-size: 2.2rem; background: #f3e8ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏛️</div>
-      <div>
-        <div style="font-size: 1.15rem; font-weight: 800; color: #9333ea; line-height: 1.2;">{{ site.council_name_en }}</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">{{ site.district }} District • {{ site.state }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;" data-i18n="stat_active_departments">Active Departments</div>
       </div>
     </div>
   </div>

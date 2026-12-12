@@ -8,39 +8,16 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from database.db import init_db, get_db
+from database.db import init_db, get_db, CORE_DEPARTMENTS, ensure_department_officers
 
-DEPARTMENTS = [
-    ("Roads and Public Works", "Pothole repairs, asphalt resurfacing, road dividers, speed breakers, and paver blocks across Shirpur-Varwade."),
-    ("Water Supply", "Water distribution network, pipeline leak repairs, overhead tanks, and water pressure control."),
-    ("Sanitation and Garbage Collection", "Door-to-door waste collection, public dustbins, street sweeping, and solid waste management."),
-    ("Drainage and Sewerage", "Underground sewer maintenance, storm water drains, manholes, and drainage clearance."),
-    ("Electrical and Street Lighting", "LED streetlights, high-mast illumination, maintenance of fixtures, and municipal electrical systems."),
-    ("Parks and Public Infrastructure", "Public gardens, children play equipment, civic monuments, and green spaces.")
-]
+DEPARTMENTS = CORE_DEPARTMENTS
 
 def seed_departments(conn):
-    """Seed the 6 municipal departments and placeholder officers."""
+    """Seed the municipal departments, staff entries, and Department Officer accounts."""
+    ensure_department_officers(conn)
     cur = conn.cursor()
-    for name, desc in DEPARTMENTS:
-        cur.execute("""
-            INSERT INTO departments (name, description, active)
-            VALUES (?, ?, 1)
-            ON CONFLICT(name) DO UPDATE SET description=excluded.description;
-        """, (name, desc))
-
     cur.execute("SELECT id, name FROM departments")
-    dept_map = {row['name']: row['id'] for row in cur.fetchall()}
-
-    for dept_name, dept_id in dept_map.items():
-        cur.execute("SELECT id FROM staff WHERE department_id = ?", (dept_id,))
-        if not cur.fetchone():
-            cur.execute("""
-                INSERT INTO staff (full_name, email, phone, department_id, active)
-                VALUES (?, NULL, NULL, ?, 1)
-            """, ("Officer in charge (name pending)", dept_id))
-
-    return dept_map
+    return {row['name']: row['id'] for row in cur.fetchall()}
 
 def seed_demo_data(conn):
     """Seed optional demo users and complaints for testing and development."""
@@ -98,8 +75,8 @@ def seed_demo_data(conn):
             "landmark": "Near Main Junction",
             "priority": "High",
             "status": "Submitted",
-            "dept": dept_map.get("Roads and Public Works"),
-            "staff": staff_by_dept.get(dept_map.get("Roads and Public Works")),
+            "dept": dept_map.get("Public Works & Roads") or dept_map.get("Roads and Public Works"),
+            "staff": staff_by_dept.get(dept_map.get("Public Works & Roads") or dept_map.get("Roads and Public Works")),
             "resolved_at": None,
             "history": [
                 (c1_id, None, "Submitted", "Complaint registered via municipal portal.")
@@ -117,8 +94,8 @@ def seed_demo_data(conn):
             "landmark": "Near Chowk",
             "priority": "Urgent",
             "status": "Assigned",
-            "dept": dept_map.get("Water Supply"),
-            "staff": staff_by_dept.get(dept_map.get("Water Supply")),
+            "dept": dept_map.get("Water Supply & Drainage") or dept_map.get("Water Supply"),
+            "staff": staff_by_dept.get(dept_map.get("Water Supply & Drainage") or dept_map.get("Water Supply")),
             "resolved_at": None,
             "history": [
                 (c2_id, None, "Submitted", "Complaint registered by citizen with photo evidence."),
@@ -156,8 +133,8 @@ def seed_demo_data(conn):
             "landmark": "Near Chowk",
             "priority": "Low",
             "status": "Resolved",
-            "dept": dept_map.get("Electrical and Street Lighting"),
-            "staff": staff_by_dept.get(dept_map.get("Electrical and Street Lighting")),
+            "dept": dept_map.get("Street Lighting & Electrical") or dept_map.get("Electrical and Street Lighting"),
+            "staff": staff_by_dept.get(dept_map.get("Street Lighting & Electrical") or dept_map.get("Electrical and Street Lighting")),
             "resolved_at": "2026-10-12 17:00:00",
             "history": [
                 (c1_id, None, "Submitted", "Complaint registered."),
@@ -178,8 +155,8 @@ def seed_demo_data(conn):
             "landmark": "Near Old Gaothan",
             "priority": "High",
             "status": "In Progress",
-            "dept": dept_map.get("Drainage and Sewerage"),
-            "staff": staff_by_dept.get(dept_map.get("Drainage and Sewerage")),
+            "dept": dept_map.get("Water Supply & Drainage") or dept_map.get("Drainage and Sewerage"),
+            "staff": staff_by_dept.get(dept_map.get("Water Supply & Drainage") or dept_map.get("Drainage and Sewerage")),
             "resolved_at": None,
             "history": [
                 (c2_id, None, "Submitted", "Complaint lodged by citizen."),

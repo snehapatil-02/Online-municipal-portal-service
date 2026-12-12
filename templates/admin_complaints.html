@@ -153,6 +153,9 @@
                 </td>
                 <td>
                   <span class="badge {{ comp.status|status_class }}">{{ comp.status }}</span>
+                  {% if comp.latest_dept_remark %}
+                    <div class="dept-remark-box">{{ comp.latest_dept_remark }}</div>
+                  {% endif %}
                 </td>
                 <td style="font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">
                   {{ comp.created_at|datetime_format("%b %d, %Y") }}

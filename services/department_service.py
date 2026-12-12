@@ -1,4 +1,4 @@
-from database.db import get_db
+from database.db import get_db, ensure_department_officers
 
 def get_all_departments(include_inactive=True):
     """Retrieve all municipal departments with complaint counts."""
@@ -41,8 +41,10 @@ def create_department(name, description=""):
             INSERT INTO departments (name, description, active)
             VALUES (?, ?, 1)
         """, (clean_name, description.strip() if description else ""))
+        new_id = cur.lastrowid
+        ensure_department_officers(db)
         db.commit()
-        return cur.lastrowid, None
+        return new_id, None
     except Exception as e:
         db.rollback()
         return None, f"Error creating department: {str(e)}"

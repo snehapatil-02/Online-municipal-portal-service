@@ -137,7 +137,7 @@
             <th>Title &amp; Ward</th>
             <th>Department / Category</th>
             <th>Priority</th>
-            <th>Status / Status</th>
+            <th>Status &amp; Dept Remarks</th>
             <th style="text-align:center; min-width:210px;">Quick Resolution Action</th>
           </tr>
         </thead>
@@ -162,15 +162,25 @@
             </td>
             <td>
               <span style="font-weight:600; font-size:0.83rem;">{{ comp.category }}</span>
-              <div style="font-size:0.75rem; color:var(--text-muted);">
-                {{ comp.department_name or 'Pending Assignment' }}
+              <div style="font-size:0.78rem; font-weight:700; color:{% if comp.department_name %}#0f766e{% else %}var(--text-muted){% endif %};">
+                🏢 {{ comp.department_name or 'Pending Assignment' }}
               </div>
             </td>
             <td>
               <span class="badge {{ comp.priority|priority_class }}">{{ comp.priority }}</span>
             </td>
-            <td>
+            <td style="max-width: 240px;">
               <span class="badge {{ comp.status|status_class }}">{{ comp.status }}</span>
+              {% if comp.latest_dept_remark %}
+                <div class="dept-remark-box">
+                  <strong data-i18n="admin_latest_dept_remark">Dept Remark:</strong> {{ comp.latest_dept_remark }}
+                </div>
+              {% endif %}
+              {% if comp.resolution_image_path %}
+                <div style="margin-top:0.25rem; font-size:0.74rem;">
+                  <a href="{{ url_for('complaints.view_upload', filename=comp.resolution_image_path) }}" target="_blank" style="color:#0f766e; font-weight:700;">📷 Field Photo</a>
+                </div>
+              {% endif %}
             </td>
             <td style="text-align:center;">
               <div style="display:flex; gap:0.4rem; justify-content:center; flex-wrap:wrap;">
@@ -267,7 +277,10 @@
             </td>
             <td>
               <span style="font-weight:600;">{{ comp.category }}</span>
-              <div style="font-size:0.75rem; color:var(--text-muted);">{{ comp.department_name or '' }}</div>
+              <div style="font-size:0.78rem; color:#0f766e; font-weight:700;">🏢 {{ comp.department_name or 'Municipal Admin' }}</div>
+              {% if comp.latest_dept_remark %}
+                <div class="dept-remark-box">{{ comp.latest_dept_remark }}</div>
+              {% endif %}
             </td>
             <td style="color:#166534; font-weight:600;">
               {{ comp.resolved_at|datetime_format("%b %d, %Y") if comp.resolved_at else comp.updated_at|datetime_format("%b %d, %Y") }}

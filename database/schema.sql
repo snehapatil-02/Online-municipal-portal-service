@@ -1,30 +1,31 @@
 -- Smart City Connect: Digital Municipal Service Request and Complaint Management Portal
--- Shirpur Warwade Municipal Council Database Schema (SQLite3)
+-- Shirpur-Warwade Municipal Council Database Schema (SQLite3)
 
 PRAGMA foreign_keys = ON;
 
--- 1. Users table (Citizens and Municipal Administrators)
-CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-    mobile TEXT NOT NULL,
-    password_hash TEXT NOT NULL,
-    role TEXT NOT NULL CHECK(role IN ('citizen', 'admin')),
-    ward TEXT,
-    address TEXT,
-    pincode TEXT DEFAULT '425405',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 2. Municipal Departments
+-- 1. Municipal Departments
 CREATE TABLE IF NOT EXISTS departments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
     description TEXT,
     active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0, 1)),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Users table (Citizens, Department Officers, and Municipal Administrators)
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    mobile TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('citizen', 'department', 'admin')),
+    department_id INTEGER REFERENCES departments(id) ON DELETE SET NULL,
+    ward TEXT,
+    address TEXT,
+    pincode TEXT DEFAULT '425405',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 3. Department Staff Directory
@@ -52,6 +53,7 @@ CREATE TABLE IF NOT EXISTS complaints (
     priority TEXT NOT NULL DEFAULT 'Medium' CHECK(priority IN ('Low', 'Medium', 'High', 'Urgent')),
     status TEXT NOT NULL DEFAULT 'Submitted' CHECK(status IN ('Submitted', 'Assigned', 'In Progress', 'Resolved')),
     image_path TEXT,
+    resolution_image_path TEXT,
     department_id INTEGER REFERENCES departments(id) ON DELETE SET NULL,
     assigned_staff_id INTEGER REFERENCES staff(id) ON DELETE SET NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -70,7 +72,7 @@ CREATE TABLE IF NOT EXISTS complaint_history (
     changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 6. In-App Notifications for Citizens and Admins
+-- 6. In-App Notifications for Citizens, Department Officers, and Admins
 CREATE TABLE IF NOT EXISTS notifications (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -83,6 +85,7 @@ CREATE TABLE IF NOT EXISTS notifications (
 
 -- Performance Indexes
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+CREATE INDEX IF NOT EXISTS idx_users_dept ON users(department_id);
 CREATE INDEX IF NOT EXISTS idx_complaints_citizen ON complaints(citizen_id);
 CREATE INDEX IF NOT EXISTS idx_complaints_status ON complaints(status);
 CREATE INDEX IF NOT EXISTS idx_complaints_dept ON complaints(department_id);

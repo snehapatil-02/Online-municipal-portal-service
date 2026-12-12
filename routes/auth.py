@@ -1,8 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash, g
 from services.auth_service import (
     register_citizen, authenticate_user, get_user_by_id, update_user_profile,
-    SHIRPUR_WARDS
+    get_department_demo_accounts, SHIRPUR_WARDS
 )
+from database.db import SHARED_DEPT_DEMO_PASSWORD
 from routes.utils import login_required
 
 auth_bp = Blueprint('auth', __name__)
@@ -13,6 +14,8 @@ def register():
     if 'user_id' in session:
         if session.get('role') == 'admin':
             return redirect(url_for('admin.dashboard'))
+        if session.get('role') == 'department':
+            return redirect(url_for('department.dashboard'))
         return redirect(url_for('citizen.dashboard'))
 
     if request.method == 'POST':
@@ -71,6 +74,8 @@ def login():
     if 'user_id' in session:
         if session.get('role') == 'admin':
             return redirect(url_for('admin.dashboard'))
+        if session.get('role') == 'department':
+            return redirect(url_for('department.dashboard'))
         return redirect(url_for('citizen.dashboard'))
 
     if request.method == 'POST':
@@ -130,6 +135,47 @@ def admin_login():
         return redirect(url_for('admin.dashboard'))
 
     return render_template('admin_login.html')
+
+@auth_bp.route('/department/login', methods=['GET', 'POST'])
+def department_login():
+    """Department Officer login portal."""
+    if 'user_id' in session and session.get('role') == 'department':
+        return redirect(url_for('department.dashboard'))
+
+    demo_accounts = get_department_demo_accounts()
+
+    if request.method == 'POST':
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+        next_url = request.args.get('next')
+
+        user, error = authenticate_user(email, password, expected_role='department')
+        if error:
+            flash(error, "danger")
+            return render_template(
+                'department_login.html',
+                email=email,
+                demo_accounts=demo_accounts,
+                shared_password=SHARED_DEPT_DEMO_PASSWORD
+            )
+
+        session.clear()
+        session['user_id'] = user['id']
+        session['full_name'] = user['full_name']
+        session['email'] = user['email']
+        session['role'] = user['role']
+        session['department_id'] = user.get('department_id')
+        session['department_name'] = user.get('department_name', '')
+        flash(f"Department Officer authenticated ({user.get('department_name', 'Department')}). Welcome, {user['full_name']}.", "success")
+        if next_url and next_url.startswith('/'):
+            return redirect(next_url)
+        return redirect(url_for('department.dashboard'))
+
+    return render_template(
+        'department_login.html',
+        demo_accounts=demo_accounts,
+        shared_password=SHARED_DEPT_DEMO_PASSWORD
+    )
 
 @auth_bp.route('/logout')
 def logout():

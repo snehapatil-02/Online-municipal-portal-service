@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Complaint {{ complaint.complaint_number }} - {{ site.council_name_mr }}{% endblock %}
+{% block title %}Complaint {{ complaint.complaint_number }} - {{ site.council_name_en }}{% endblock %}
 
 {% block content %}
 <div style="margin-bottom: 1.5rem;">
@@ -21,6 +21,8 @@
     <div>
       {% if current_user.role == 'admin' %}
         <a href="{{ url_for('admin.complaints') }}" class="btn btn-outline">&larr; Back to Admin Management</a>
+      {% elif current_user.role == 'department' %}
+        <a href="{{ url_for('department.dashboard') }}" class="btn btn-outline">&larr; Back to Department Dashboard</a>
       {% else %}
         <a href="{{ url_for('complaints.my_complaints') }}" class="btn btn-outline">&larr; Back to My Complaints</a>
       {% endif %}
@@ -113,19 +115,39 @@
         </div>
 
         <!-- Evidence Attachment Preview -->
-        {% if complaint.image_path %}
-          <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
-            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.6rem;">
-              Attached Evidence Photo
-            </h4>
-            <div style="max-width: 420px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
-              <a href="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" target="_blank" title="Click to view full image">
-                <img src="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" alt="Complaint Photo" loading="lazy" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
-              </a>
+        {% if complaint.image_path or complaint.resolution_image_path %}
+          <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
+            {% if complaint.image_path %}
+            <div>
+              <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.6rem;">
+                Attached Evidence Photo
+              </h4>
+              <div style="max-width: 420px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                <a href="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" target="_blank" title="Click to view full image">
+                  <img src="{{ url_for('complaints.view_upload', filename=complaint.image_path) }}" alt="Complaint Photo" loading="lazy" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
+                </a>
+              </div>
+              <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
+                Click image to open full-resolution attachment in new tab.
+              </small>
             </div>
-            <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
-              Click image to open full-resolution attachment in new tab.
-            </small>
+            {% endif %}
+
+            {% if complaint.resolution_image_path %}
+            <div>
+              <h4 style="font-size: 0.85rem; text-transform: uppercase; color: #0f766e; letter-spacing: 0.5px; margin-bottom: 0.6rem;">
+                Department Field Resolution Photo
+              </h4>
+              <div style="max-width: 420px; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid #99f6e4; box-shadow: var(--shadow-sm);">
+                <a href="{{ url_for('complaints.view_upload', filename=complaint.resolution_image_path) }}" target="_blank" title="Click to view field resolution photo">
+                  <img src="{{ url_for('complaints.view_upload', filename=complaint.resolution_image_path) }}" alt="Field Resolution Photo" loading="lazy" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 280px;">
+                </a>
+              </div>
+              <small style="color: #0f766e; display: block; margin-top: 0.35rem;">
+                Uploaded by Municipal Department Officer.
+              </small>
+            </div>
+            {% endif %}
           </div>
         {% endif %}
       </div>
@@ -212,6 +234,41 @@
         </div>
       </div>
     </div>
+
+    <!-- Department Officer Field Update Panel (Visible to Assigned Department only) -->
+    {% if current_user.role == 'department' and current_user.department_id == complaint.department_id %}
+      <div class="card" style="border: 2px solid #99f6e4; box-shadow: var(--shadow-md); margin-top: 1.5rem;">
+        <div class="card-header" style="background-color: #f0fdfa;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>🔧</span>
+            <h3 style="color: #0f766e; margin: 0;">Department Field Update</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <form method="POST" action="{{ url_for('department.update_complaint', complaint_id=complaint.id) }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+              <label class="form-label" for="dept_new_status">Status <span class="required">*</span></label>
+              <select id="dept_new_status" name="new_status" class="form-control" required>
+                <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dept_remarks">Field Inspection / Resolution Remarks <span class="required">*</span></label>
+              <textarea id="dept_remarks" name="remarks" class="form-control" rows="3" required placeholder="Describe inspection findings or repair completion..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dept_res_img">Field Resolution Photo (Optional)</label>
+              <input type="file" id="dept_res_img" name="resolution_image" class="form-control" accept="image/png, image/jpeg, image/jpg">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-sm" style="background: #0f766e; border-color: #0d9488;">
+              Submit Department Update
+            </button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
 
     <!-- Admin Action Panel (Visible to Admins only) -->
     {% if current_user.role == 'admin' %}

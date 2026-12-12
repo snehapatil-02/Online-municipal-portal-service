@@ -8,145 +8,236 @@
   <div class="page-banner-content">
     <span class="page-banner-tag" data-i18n="nav_contact">Official Contact &amp; Department Directory</span>
     <h1 data-i18n="brand_title">{{ site.council_name_en }}</h1>
-    <div style="font-weight: 600; color: #93c5fd; font-size: 1.1rem; margin-bottom: 0.5rem;">
-      Citizen Helpline, Department Direct Lines &amp; Emergency Assistance
+    <div style="font-weight: 600; color: #93c5fd; font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="contact_banner_sub">
+      24x7 Control Room, Department Telephone Directory &amp; Headquarters Address
     </div>
-    <p>
-      Official helpline numbers, department contacts, and emergency assistance directory for all citizens of {{ site.taluka }}.
+    <p data-i18n="contact_banner_desc">
+      Verified helpline numbers, STD 02563 department extensions, and civic emergency services for all citizens of Shirpur &amp; Warwade.
     </p>
   </div>
 </div>
 
-<div style="max-width: 950px; margin: 0 auto 3rem;">
-  <!-- Emergency Helplines Strip -->
-  <div style="margin-bottom: 2.5rem;">
+<div style="max-width: 1050px; margin: 0 auto 3rem;">
+  <!-- Quick Jump Pills -->
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
+    <a href="#emergency-control-room" class="btn btn-outline btn-sm" data-i18n="nav_emergency_room">🚨 24x7 Emergency Control Room</a>
+    <a href="#departments" class="btn btn-outline btn-sm" data-i18n="nav_dept_directory">📞 Department Telephone Directory</a>
+    <a href="#headquarters" class="btn btn-outline btn-sm" data-i18n="nav_headquarters">🏛️ Council Headquarters Address</a>
+    <a href="#officers" class="btn btn-outline btn-sm" data-i18n="nav_pio_directory">⚖️ RTI &amp; Nodal Officers</a>
+  </div>
+
+  <!-- ===================================================================
+       1. 24x7 EMERGENCY CONTROL ROOM
+       =================================================================== -->
+  <section id="emergency-control-room" style="margin-bottom: 2.75rem; scroll-margin-top: 90px;">
     <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
       <span style="font-size: 1.35rem;">🚨</span>
-      <h2 style="font-size: 1.4rem; margin: 0; color: #b91c1c;">24x7 Emergency Contact Numbers</h2>
+      <h2 style="font-size: 1.4rem; margin: 0; color: #b91c1c;" data-i18n="contact_emergency_title">24x7 Emergency Control Room &amp; Helplines</h2>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-      <!-- Police -->
-      <div class="card" style="padding: 1.5rem; border-top: 4px solid #1e3a8a; background: #f8fafc;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">👮‍♂️</div>
-        <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-bottom: 0.5rem;">Shirpur City Police Station</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Law Enforcement &amp; Emergency Response</p>
-        <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>Emergency:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">112 / 100</span><br>
-          <strong>Station Direct:</strong> <a href="tel:02563255033" style="font-weight: 700; color: var(--primary);">02563-255033</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">Address: Subhash Road, Bazar Chowk, Shirpur</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem;">
+      <!-- Municipal Control Room & Toll-Free -->
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid #1d4ed8; background: #eff6ff;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🏛️</div>
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 0.35rem;" data-i18n="emer_ctrl_title">Shirpur Municipal Control Room</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;" data-i18n="emer_ctrl_sub">24x7 Civic Emergency &amp; Grievance Desk</p>
+        <div style="font-size: 0.92rem; line-height: 1.75;">
+          <strong data-i18n="emer_ctrl_line_label">Control Room:</strong>
+          <a href="tel:02563255010" style="font-weight: 800; color: #b91c1c; font-size: 1.05rem;">02563-255010</a><br>
+          <strong data-i18n="emer_tollfree_label">Toll-Free Desk:</strong>
+          <a href="tel:18002334254" style="font-weight: 800; color: var(--primary); font-size: 1.02rem;">1800-233-4254</a><br>
+          <span style="font-size: 0.8rem; color: #475569;" data-i18n="emer_ctrl_note">Municipal Council Bhavan, Main Road, Shirpur</span>
         </div>
       </div>
 
       <!-- Fire Brigade -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #dc2626; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🚒</div>
-        <h3 style="font-size: 1.1rem; color: #dc2626; margin-bottom: 0.5rem;">Municipal Fire Brigade Control</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Fire, Flood &amp; Rescue Services</p>
-        <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>Fire Helpline:</strong> <span style="font-size: 1.1rem; color: #b91c1c; font-weight: 700;">101</span><br>
-          <strong>Control Room:</strong> <a href="tel:02563255022" style="font-weight: 700; color: var(--primary);">02563-255022</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">Address: Karvand Road Fire Station, Shirpur</span>
+        <h3 style="font-size: 1.05rem; color: #dc2626; margin-bottom: 0.35rem;" data-i18n="emer_fire_title">Fire Brigade Shirpur</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;" data-i18n="emer_fire_sub">Fire, Flood &amp; Emergency Rescue</p>
+        <div style="font-size: 0.92rem; line-height: 1.75;">
+          <strong data-i18n="emer_emergency_label">Emergency Shortcode:</strong>
+          <a href="tel:101" style="font-size: 1.08rem; color: #b91c1c; font-weight: 800;">101</a><br>
+          <strong data-i18n="emer_station_label">Fire Control Room:</strong>
+          <a href="tel:02563255101" style="font-weight: 700; color: var(--primary);">02563-255101</a><br>
+          <span style="font-size: 0.8rem; color: #64748b;" data-i18n="emer_fire_addr">Karvand Road Fire Station, Shirpur – 425405</span>
+        </div>
+      </div>
+
+      <!-- Police -->
+      <div class="card" style="padding: 1.5rem; border-top: 4px solid #1e3a8a; background: #f8fafc;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">👮‍♂️</div>
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 0.35rem;" data-i18n="emer_police_title">Police Station Shirpur</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;" data-i18n="emer_police_sub">Law Enforcement &amp; Public Safety</p>
+        <div style="font-size: 0.92rem; line-height: 1.75;">
+          <strong data-i18n="emer_emergency_label">Emergency Shortcode:</strong>
+          <a href="tel:112" style="font-size: 1.08rem; color: #b91c1c; font-weight: 800;">112</a><br>
+          <strong data-i18n="emer_direct_label">Station Direct:</strong>
+          <a href="tel:02563255033" style="font-weight: 700; color: var(--primary);">02563-255033</a><br>
+          <span style="font-size: 0.8rem; color: #64748b;" data-i18n="emer_police_addr">Subhash Road, Bazar Chowk, Shirpur – 425405</span>
         </div>
       </div>
 
       <!-- Hospital & Ambulance -->
       <div class="card" style="padding: 1.5rem; border-top: 4px solid #16a34a; background: #f8fafc;">
         <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🏥</div>
-        <h3 style="font-size: 1.1rem; color: #16a34a; margin-bottom: 0.5rem;">Sub-District Cottage Hospital</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Emergency Medical Care &amp; Ambulance</p>
-        <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>Ambulance:</strong> <span style="font-size: 1.1rem; color: #16a34a; font-weight: 700;">108 / 102</span><br>
-          <strong>Hospital Direct:</strong> <a href="tel:02563255044" style="font-weight: 700; color: var(--primary);">02563-255044</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">Address: Near Mumbai-Agra Highway, Shirpur</span>
-        </div>
-      </div>
-
-      <!-- Electricity -->
-      <div class="card" style="padding: 1.5rem; border-top: 4px solid #ca8a04; background: #f8fafc;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">⚡</div>
-        <h3 style="font-size: 1.1rem; color: #ca8a04; margin-bottom: 0.5rem;">MSEDCL Electricity Emergency</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Power Outage &amp; Grid Disruptions</p>
-        <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>24x7 Toll-Free:</strong> <span style="font-size: 1.1rem; color: #ca8a04; font-weight: 700;">1912</span><br>
-          <strong>Sub-Division Direct:</strong> <a href="tel:02563255150" style="font-weight: 700; color: var(--primary);">02563-255150</a><br>
-          <span style="font-size: 0.82rem; color: #64748b;">Hazardous line faults &amp; pole failures</span>
+        <h3 style="font-size: 1.05rem; color: #16a34a; margin-bottom: 0.35rem;" data-i18n="emer_hosp_title">Sub-District Hospital / Ambulance</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;" data-i18n="emer_hosp_sub">24x7 Trauma Care &amp; Ambulance</p>
+        <div style="font-size: 0.92rem; line-height: 1.75;">
+          <strong data-i18n="emer_amb_label">Ambulance:</strong>
+          <a href="tel:108" style="font-size: 1.08rem; color: #16a34a; font-weight: 800;">108</a><br>
+          <strong data-i18n="emer_hosp_direct_label">Hospital Direct:</strong>
+          <a href="tel:02563255044" style="font-weight: 700; color: var(--primary);">02563-255044</a><br>
+          <span style="font-size: 0.8rem; color: #64748b;" data-i18n="emer_hosp_addr">Near Mumbai-Agra Highway (NH-52), Shirpur</span>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Headquarters & Departments Section -->
-  <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
-    <!-- Municipal Council Headquarters -->
+  <!-- ===================================================================
+       2. DEPARTMENT TELEPHONE DIRECTORY (STD 02563)
+       =================================================================== -->
+  <section id="departments" class="card" style="padding: 2rem; margin-bottom: 2.5rem; scroll-margin-top: 90px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+      <div>
+        <h2 style="font-size: 1.35rem; color: var(--secondary); margin: 0 0 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>📞</span> <span data-i18n="dir_title">Department Telephone Directory (STD Code: 02563)</span>
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;" data-i18n="dir_subtitle">
+          Direct telephone extensions, designated officers, and service counters at Municipal Council Bhavan, Shirpur.
+        </p>
+      </div>
+      <span class="badge status-submitted" data-i18n="dir_std_badge">STD: 02563 &bull; PIN: 425405</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="dept-directory-table">
+        <thead>
+          <tr>
+            <th data-i18n="dir_col_dept">Department</th>
+            <th data-i18n="dir_col_officer">Officer Designation</th>
+            <th data-i18n="dir_col_phone">Telephone &amp; Extension</th>
+            <th data-i18n="dir_col_counter">Counter</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dept in site.dept_directory %}
+          <tr>
+            <td><strong data-i18n="{{ dept.key }}">{{ dept.name }}</strong></td>
+            <td data-i18n="{{ dept.designation_key }}">{{ dept.designation }}</td>
+            <td>
+              <a href="tel:{{ dept.tel }}" style="font-weight: 700; color: var(--primary); text-decoration: none;">{{ dept.phone }}</a>
+              <span style="color: var(--text-muted); font-size: 0.82rem;">({{ dept.ext }})</span>
+            </td>
+            <td><span class="badge status-assigned">{{ dept.counter }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       3. COUNCIL HEADQUARTERS ADDRESS & MAP
+       =================================================================== -->
+  <section id="headquarters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2.5rem; scroll-margin-top: 90px;">
     <div class="card" style="padding: 2rem;">
-      <h3 style="color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🏛️</span> {{ site.council_name_en }} Headquarters
-      </h3>
-      <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-        <strong>Office Address:</strong><br>
-        {{ site.address }}<br>
-        Taluka: {{ site.taluka }}, District: {{ site.district }}, {{ site.state }} &ndash; <strong>{{ site.pincode }}</strong>
+      <h2 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🏛️</span> <span data-i18n="hq_title">Council Headquarters Address</span>
+      </h2>
+      <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1rem;">
+        <strong data-i18n="hq_postal_label">Full Postal Address:</strong><br>
+        <span data-i18n="hq_postal_value">{{ site.address }}</span>
       </p>
 
-      <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
-        <strong>Civic Helpline:</strong> {{ site.helpline }}<br>
-        <strong>WhatsApp Helpdesk:</strong> {{ site.whatsapp }}<br>
-        <strong>Official Email:</strong> {{ site.helpdesk_email }}<br>
-        <strong>Official Website:</strong> {{ site.official_website }}
+      <div style="background: #f1f5f9; padding: 1rem 1.15rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.8;">
+        <div><strong data-i18n="hq_ward_label">Ward Office Coverage:</strong> <span data-i18n="hq_ward_value">{{ site.ward_coverage }}</span></div>
+        <div><strong data-i18n="hq_gps_label">GPS Coordinates:</strong> <code>{{ site.gps_display }}</code></div>
+        <div><strong data-i18n="hq_helpline_label">24x7 Helpline:</strong>
+          <a href="tel:02563255010" style="font-weight: 700;">{{ site.helpline }}</a> /
+          <a href="tel:18002334254" style="font-weight: 700;">{{ site.toll_free }}</a>
+        </div>
+        <div><strong data-i18n="hq_email_label">Official Email:</strong>
+          <a href="mailto:{{ site.helpdesk_email }}" style="font-weight: 700;">{{ site.helpdesk_email }}</a>
+        </div>
       </div>
 
-      <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-main);">
-        <strong>Office Working Hours:</strong><br>
-        {{ site.office_hours }}
+      <p style="font-size: 0.88rem; line-height: 1.65; color: var(--text-main); margin-bottom: 1.25rem;">
+        <strong data-i18n="hq_hours_label">Office Hours:</strong><br>
+        <span data-i18n="hq_hours_value">{{ site.office_hours }}</span>
       </p>
+
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href="https://www.openstreetmap.org/?mlat=21.3489&mlon=74.8806#map=16/21.3489/74.8806" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="hq_osm_btn">
+          🗺️ Open in OpenStreetMap
+        </a>
+        <a href="https://maps.google.com/?q=21.3489,74.8806" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="hq_gmaps_btn">
+          📍 Open in Google Maps
+        </a>
+      </div>
     </div>
 
-    <!-- Department Direct Extensions -->
-    <div class="card" style="padding: 2rem;">
-      <h3 style="color: var(--secondary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>📞</span> Municipal Department Directory
+    <!-- Embedded Map View Centered on Shirpur-Warwade Municipal Council -->
+    <div class="card" style="padding: 1.25rem; display: flex; flex-direction: column;">
+      <h3 style="font-size: 1.05rem; color: var(--secondary); margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.45rem;">
+        <span>📍</span> <span data-i18n="hq_map_title">Shirpur-Warwade Municipal Council Location Map</span>
       </h3>
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.92rem; padding: 0;">
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          💧 <strong>Water Supply Department (Water Works):</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Water Supply'] }}
-        </li>
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🗑️ <strong>Sanitation &amp; Public Health Department:</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Sanitation and Garbage Collection'] }}
-        </li>
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🛣️ <strong>Public Works Department (PWD &amp; Roads):</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Roads and Public Works'] }}
-        </li>
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          💡 <strong>Electrical &amp; Street Lighting Department:</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Electrical and Street Lighting'] }}
-        </li>
-        <li style="border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          🌊 <strong>Drainage &amp; Sewerage Department:</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Drainage and Sewerage'] }}
-        </li>
-        <li>
-          🌳 <strong>Parks &amp; Public Infrastructure Department:</strong><br>
-          <span style="color: #64748b;">Direct Line:</span> {{ site.dept_lines['Parks and Public Infrastructure'] }}
-        </li>
-      </ul>
+      <div style="flex: 1; min-height: 290px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); background: #e2e8f0;">
+        <iframe
+          title="Shirpur-Warwade Municipal Council Location Map"
+          width="100%"
+          height="100%"
+          style="border: 0; min-height: 290px;"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=74.8706%2C21.3389%2C74.8906%2C21.3589&layer=mapnik&marker=21.3489%2C74.8806">
+        </iframe>
+      </div>
+      <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Municipal Council Bhavan, Main Road, Near Shivaji Chowk, Shirpur (21.3489° N, 74.8806° E)
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ===================================================================
+       4. OFFICERS & RTI PUBLIC INFORMATION OFFICERS
+       =================================================================== -->
+  <section id="officers" class="card" style="padding: 1.75rem; margin-bottom: 2rem; scroll-margin-top: 90px;">
+    <div id="staff"></div>
+    <div id="rti-officers"></div>
+    <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.15rem;" data-i18n="officers_rti_title">
+      ⚖️ Key Municipal &amp; RTI Public Information Officers
+    </h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; font-size: 0.9rem;">
+      <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid #1d4ed8;">
+        <strong data-i18n="off_co_title">Chief Officer (Appellate Authority)</strong><br>
+        <span style="color: var(--text-muted);">Municipal Council Bhavan, Shirpur</span><br>
+        <a href="tel:02563255010" style="font-weight: 700;">02563-255010</a> &bull;
+        <a href="mailto:{{ site.helpdesk_email }}">{{ site.helpdesk_email }}</a>
+      </div>
+      <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid #0284c7;">
+        <strong data-i18n="off_pio_title">Public Information Officer (PIO)</strong><br>
+        <span style="color: var(--text-muted);">Office Superintendent, General Admin</span><br>
+        <a href="tel:02563255010" style="font-weight: 700;">02563-255010 (Ext. 101)</a>
+      </div>
+      <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid #16a34a;">
+        <strong data-i18n="off_apio_title">Assistant PIOs (Department Heads)</strong><br>
+        <span style="color: var(--text-muted);">Water, PWD, Sanitation, Tax &amp; Health</span><br>
+        <a href="tel:18002334254" style="font-weight: 700;">1800-233-4254 (Toll-Free)</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Special Citizen Support Numbers -->
   <div class="card" style="padding: 1.75rem; background: linear-gradient(135deg, #eff6ff, #f0fdf4); border: 1px solid #bfdbfe;">
-    <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.15rem;">
+    <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.15rem;" data-i18n="special_helplines_title">
       🛡️ State &amp; National Citizen Support Helplines
     </h3>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; font-size: 0.9rem;">
-      <div>👩 <strong>Women Safety Helpline:</strong> <a href="tel:1091" style="font-weight: 700;">1091 / 112</a></div>
-      <div>👶 <strong>Childline Helpline:</strong> <a href="tel:1098" style="font-weight: 700;">1098</a></div>
-      <div>👴 <strong>Senior Citizen Support:</strong> <a href="tel:14567" style="font-weight: 700;">14567</a></div>
-      <div>🌊 <strong>Disaster Management Control Room:</strong> <a href="tel:02562288724" style="font-weight: 700;">02562-288724</a></div>
-      <div>💻 <strong>National Cyber Crime Helpline:</strong> <a href="tel:1930" style="font-weight: 700;">1930</a></div>
+      <div>👩 <strong data-i18n="hl_women">Women Safety Helpline:</strong> <a href="tel:1091" style="font-weight: 700;">1091 / 112</a></div>
+      <div>👶 <strong data-i18n="hl_child">Childline Helpline:</strong> <a href="tel:1098" style="font-weight: 700;">1098</a></div>
+      <div>👴 <strong data-i18n="hl_senior">Senior Citizen Support:</strong> <a href="tel:14567" style="font-weight: 700;">14567</a></div>
+      <div>🌊 <strong data-i18n="hl_disaster">Dhule Disaster Control Room:</strong> <a href="tel:02562288724" style="font-weight: 700;">02562-288724</a></div>
+      <div>💻 <strong data-i18n="hl_cyber">National Cyber Crime Helpline:</strong> <a href="tel:1930" style="font-weight: 700;">1930</a></div>
     </div>
   </div>
 </div>

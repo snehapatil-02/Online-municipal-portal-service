@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Department Officer Login - {{ site.council_name_en }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+  <div class="card" style="box-shadow: var(--shadow-lg); overflow: hidden; border-top: 5px solid #0f766e;">
+    <div style="background: linear-gradient(135deg, #0f274a 0%, #0f766e 100%); color: #ffffff; padding: 1.75rem 1.5rem 1.25rem; text-align: center;">
+      <div style="width: 56px; height: 56px; margin: 0 auto 0.75rem; background: rgba(255,255,255,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255,255,255,0.28);">
+        <svg class="nav-svg-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#99f6e4" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"></path><path d="M9 9h1M9 13h1M9 17h1M14 13h1M14 17h1"></path></svg>
+      </div>
+      <h2 style="font-size: 1.45rem; color: #ffffff; margin-bottom: 0.25rem;" data-i18n="dept_login_title">{{ site.council_name_en }} Department Portal</h2>
+      <div style="font-size: 0.82rem; color: #99f6e4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="dept_login_badge">Department Officer Field Operations Portal</div>
+      <p style="font-size: 0.82rem; color: #e2e8f0; margin-top: 0.35rem; margin-bottom: 0;" data-i18n="dept_login_sub">
+        Sign in with your assigned municipal department account to inspect, update, and resolve grievances.
+      </p>
+    </div>
+
+    <div class="card-body" style="padding: 1.5rem;">
+      <!-- Collapsible Demo Department Credentials Panel -->
+      <details class="dept-demo-details" style="background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0d9488; border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.35rem;">
+        <summary style="font-size: 0.85rem; font-weight: 700; color: #115e59; cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
+          <span data-i18n="dept_demo_toggle">🔑 Demo Department Credentials (Click to View &amp; Auto-Fill)</span>
+          <span style="font-size: 0.75rem; background: #ccfbf1; color: #0f766e; padding: 0.15rem 0.5rem; border-radius: 9999px;">{{ demo_accounts|length }} Depts</span>
+        </summary>
+        <div style="margin-top: 0.85rem; font-size: 0.82rem; color: #134e4a;">
+          <div style="margin-bottom: 0.65rem; padding: 0.5rem 0.75rem; background: #ffffff; border: 1px solid #ccfbf1; border-radius: 4px;">
+            <strong data-i18n="dept_shared_pwd_label">Shared Demo Password:</strong>
+            <code style="background:#e2e8f0; padding:2px 6px; border-radius:3px; color:#0f172a; font-weight:700;">{{ shared_password }}</code>
+          </div>
+          <div style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem;">
+            {% for acc in demo_accounts %}
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.45rem 0.65rem;">
+              <div style="min-width: 0;">
+                <div style="font-weight: 700; color: #0f172a; font-size: 0.8rem;">{{ acc.department_name }}</div>
+                <code style="font-size: 0.76rem; color: #0f766e;">{{ acc.email }}</code>
+              </div>
+              <button type="button" class="btn btn-sm"
+                      onclick="setDeptCredentials('{{ acc.email }}', '{{ shared_password }}')"
+                      style="background: #0d9488; color: #ffffff; border: none; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600; flex-shrink: 0;">
+                Fill
+              </button>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </details>
+
+      <form method="POST" action="{{ url_for('auth.department_login', next=request.args.get('next')) }}" id="deptLoginForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label class="form-label" for="deptEmail" style="font-weight: 600; font-size: 0.86rem;">
+            <span data-i18n="dept_email_label">Department Officer Email</span> <span class="required" style="color: #dc2626;">*</span>
+          </label>
+          <input type="email" id="deptEmail" name="email" class="form-control"
+                 placeholder="e.g. water-supply-drainage@shirpur.gov.in"
+                 value="{{ email or '' }}" required autofocus style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label class="form-label" for="deptPassword" style="font-weight: 600; font-size: 0.86rem; margin: 0;">
+              <span data-i18n="dept_pwd_label">Password</span> <span class="required" style="color: #dc2626;">*</span>
+            </label>
+            <button type="button" onclick="toggleDeptPwd()" style="background: none; border: none; color: #0f766e; font-size: 0.78rem; cursor: pointer; font-weight: 600;">
+              <span id="deptPwdToggleLabel">Show Password</span>
+            </button>
+          </div>
+          <input type="password" id="deptPassword" name="password" class="form-control" placeholder="••••••••" required style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 0.75rem; font-size: 0.98rem; font-weight: 700; background: #0f766e; border-color: #0d9488; width: 100%;" data-i18n="dept_signin_btn">
+            Sign In to Department Portal
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer" style="text-align: center; font-size: 0.85rem; background: #f8fafc; padding: 0.9rem;">
+      <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: #2563eb;">Citizen Login</a>
+      &bull;
+      <a href="{{ url_for('auth.admin_login') }}" style="font-weight: 600; color: #b91c1c;">Admin Portal Login</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function setDeptCredentials(email, pwd) {
+  const emailInput = document.getElementById('deptEmail');
+  const pwdInput = document.getElementById('deptPassword');
+  if (emailInput) emailInput.value = email;
+  if (pwdInput) pwdInput.value = pwd;
+}
+function toggleDeptPwd() {
+  const pwdInput = document.getElementById('deptPassword');
+  const label = document.getElementById('deptPwdToggleLabel');
+  if (!pwdInput) return;
+  if (pwdInput.type === 'password') {
+    pwdInput.type = 'text';
+    if (label) label.textContent = 'Hide Password';
+  } else {
+    pwdInput.type = 'password';
+    if (label) label.textContent = 'Show Password';
+  }
+}
+</script>
+{% endblock %}

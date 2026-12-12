@@ -48,6 +48,19 @@ def citizen_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+def department_required(f):
+    """Decorator to require department officer role linked to a municipal department."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash("Department Officer login required.", "warning")
+            return redirect(url_for('auth.department_login', next=request.url))
+        if session.get('role') != 'department':
+            flash("Access forbidden: Department Officer privileges required.", "danger")
+            abort(403)
+        return f(*args, **kwargs)
+    return decorated_function
+
 def admin_required(f):
     """Decorator to require administrator role."""
     @wraps(f)
@@ -98,4 +111,8 @@ def user_can_access_complaint(complaint, user_id, user_role):
     """Check if the given user is authorized to view this complaint and its attachments."""
     if user_role == 'admin':
         return True
+    if user_role == 'department':
+        db = get_db()
+        officer = db.execute("SELECT department_id FROM users WHERE id = ?", (user_id,)).fetchone()
+        return bool(officer and officer['department_id'] and complaint.get('department_id') == officer['department_id'])
     return complaint['citizen_id'] == user_id

@@ -266,5 +266,109 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 10);
     });
   }
+
+  // 11. Live IST (Asia/Kolkata) Date & Time Clock in Top Utility Bar
+  const istClockEl = document.getElementById('liveIstClock');
+  if (istClockEl) {
+    const updateIstClock = function () {
+      try {
+        const now = new Date();
+        const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi-IN' : 'en-IN';
+        const formatted = new Intl.DateTimeFormat(lang, {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).format(now);
+        istClockEl.textContent = formatted + ' IST';
+      } catch (e) {
+        istClockEl.textContent = new Date().toLocaleTimeString() + ' IST';
+      }
+    };
+    updateIstClock();
+    setInterval(updateIstClock, 1000);
+    window.addEventListener('portalLanguageChanged', updateIstClock);
+  }
+
+  // 12. Live Shirpur City Weather Widget (Open-Meteo Keyless API)
+  const weatherWidget = document.getElementById('shirpurWeatherWidget');
+  if (weatherWidget) {
+    const tempEl = document.getElementById('shirpurTemp');
+    const humidityEl = document.getElementById('shirpurHumidity');
+    const windEl = document.getElementById('shirpurWind');
+    const condEl = document.getElementById('shirpurWeatherCondition');
+    const iconEl = document.getElementById('shirpurWeatherIcon');
+    const sourceEl = document.getElementById('shirpurWeatherSource');
+
+    let latestWeatherCode = null;
+
+    const getWeatherInfo = function (code) {
+      if (code === 0) return { icon: '☀️', en: 'Clear Sky', hi: 'साफ आसमान' };
+      if (code >= 1 && code <= 3) return { icon: '⛅', en: 'Partly Cloudy', hi: 'आंशिक बादल' };
+      if (code === 45 || code === 48) return { icon: '🌫️', en: 'Fog / Mist', hi: 'कोहरा / धुंध' };
+      if (code >= 51 && code <= 67) return { icon: '🌧️', en: 'Light to Moderate Rain', hi: 'हल्की से मध्यम वर्षा' };
+      if (code >= 71 && code <= 77) return { icon: '❄️', en: 'Cold / Frosty', hi: 'ठंडा मौसम' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', en: 'Rain Showers', hi: 'तेज़ बौछारें' };
+      if (code >= 95) return { icon: '⛈️', en: 'Thunderstorm', hi: 'गरज के साथ आंधी' };
+      return { icon: '🌤️', en: 'Clear / Seasonal', hi: 'सामान्य मौसम' };
+    };
+
+    const renderWeatherCondition = function () {
+      if (!condEl) return;
+      const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
+      if (latestWeatherCode === null) {
+        condEl.textContent = lang === 'hi' ? 'सामान्य मौसम' : 'Clear / Seasonal';
+        return;
+      }
+      const info = getWeatherInfo(latestWeatherCode);
+      if (iconEl) iconEl.textContent = info.icon;
+      condEl.textContent = info[lang] || info.en;
+    };
+
+    window.addEventListener('portalLanguageChanged', renderWeatherCondition);
+
+    const weatherUrl =
+      'https://api.open-meteo.com/v1/forecast?latitude=21.3489&longitude=74.8806' +
+      '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FKolkata';
+
+    fetch(weatherUrl)
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('Weather API unavailable');
+        return resp.json();
+      })
+      .then(function (data) {
+        if (!data || !data.current) throw new Error('Invalid weather payload');
+        const cur = data.current;
+        if (tempEl && typeof cur.temperature_2m === 'number') {
+          tempEl.textContent = cur.temperature_2m.toFixed(1) + ' °C';
+        }
+        if (humidityEl && typeof cur.relative_humidity_2m === 'number') {
+          humidityEl.textContent = Math.round(cur.relative_humidity_2m) + '%';
+        }
+        if (windEl && typeof cur.wind_speed_10m === 'number') {
+          windEl.textContent = cur.wind_speed_10m.toFixed(1) + ' km/h';
+        }
+        if (typeof cur.weather_code === 'number') {
+          latestWeatherCode = cur.weather_code;
+          renderWeatherCondition();
+        }
+        if (sourceEl) {
+          sourceEl.setAttribute('data-i18n', 'weather_live_badge');
+        }
+      })
+      .catch(function () {
+        // Clean offline fallback: preserve default seasonal values without showing any error
+        renderWeatherCondition();
+        if (sourceEl) {
+          sourceEl.setAttribute('data-i18n', 'weather_desk_badge');
+          const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
+          sourceEl.textContent = lang === 'hi' ? 'स्थानीय डेटा' : 'LOCAL DESK';
+        }
+      });
+  }
 });
 

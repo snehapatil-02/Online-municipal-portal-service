@@ -39,7 +39,9 @@
     <div class="card-footer" style="text-align: center; font-size: 0.88rem;">
       New Citizen? <a href="{{ url_for('auth.register') }}" style="font-weight: 600; color: var(--primary);">Register an Account &rarr;</a>
       <div style="margin-top: 0.6rem; border-top: 1px solid var(--border-color); padding-top: 0.6rem; font-size: 0.82rem;">
-        Municipal Officer or Staff? <a href="{{ url_for('auth.admin_login') }}">Admin Portal Login &rarr;</a>
+        <a href="{{ url_for('auth.department_login') }}" style="color:#0f766e; font-weight:600;">Department Officer Login</a>
+        &bull;
+        <a href="{{ url_for('auth.admin_login') }}">Admin Portal Login &rarr;</a>
       </div>
     </div>
   </div>
