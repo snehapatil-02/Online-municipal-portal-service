@@ -80,11 +80,12 @@
 
       <!-- Right: Language & Auth Group -->
       <div class="utility-right">
-        <!-- Language Switcher: English (Default) & Hindi (Devanagari) -->
+        <!-- Language Switcher: English (Default), Hindi & Marathi -->
         <div class="lang-selector-group" id="langSelector" role="group" aria-label="Select Language">
           <svg class="nav-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
           <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
         </div>
 
         <div class="utility-separator" aria-hidden="true"></div>
@@ -173,7 +174,7 @@
       <div class="gov-search-wrap">
         <form action="{{ url_for('admin.complaints') if current_user and current_user.role == 'admin' else url_for('services') }}" method="GET" class="gov-search-form" role="search">
           <input type="text" name="search" class="gov-search-input" placeholder="Search services, tenders, departments..." data-i18n-placeholder="nav_search_placeholder" aria-label="Portal search">
-          <button type="submit" class="gov-search-btn" aria-label="Search">
+          <button type="submit" class="gov-search-btn" aria-label="Search" data-i18n-aria="nav_search_btn">
             <svg class="nav-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </button>
         </form>
@@ -188,7 +189,7 @@
     <div class="container gov-nav-container">
       
       <!-- Mobile Hamburger Button -->
-      <button class="gov-mobile-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+      <button class="gov-mobile-toggle" id="menuToggle" aria-label="Toggle navigation menu" data-i18n-aria="nav_menu_label" aria-expanded="false" aria-controls="navMenu">
         <svg class="nav-svg-icon toggle-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <span class="mobile-toggle-label" data-i18n="nav_menu_label">Menu</span>
       </button>
@@ -397,10 +398,11 @@
   </footer>
 
   <!-- Floating Quick Language Switcher Dock -->
-  <aside class="floating-lang-dock" title="Select Language / भाषा चुनें">
+  <aside class="floating-lang-dock" title="Select Language / भाषा चुनें / भाषा निवडा">
     <span style="font-size: 0.85rem; padding: 0 4px;">🌐</span>
     <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
     <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+    <button type="button" class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
   </aside>
 
   <!-- Multilingual Engine Script -->

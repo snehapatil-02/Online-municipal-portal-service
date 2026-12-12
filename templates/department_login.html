@@ -37,7 +37,8 @@
               </div>
               <button type="button" class="btn btn-sm"
                       onclick="setDeptCredentials('{{ acc.email }}', '{{ shared_password }}')"
-                      style="background: #0d9488; color: #ffffff; border: none; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600; flex-shrink: 0;">
+                      style="background: #0d9488; color: #ffffff; border: none; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600; flex-shrink: 0;"
+                      data-i18n="dept_fill_btn">
                 Fill
               </button>
             </div>
@@ -64,7 +65,7 @@
               <span data-i18n="dept_pwd_label">Password</span> <span class="required" style="color: #dc2626;">*</span>
             </label>
             <button type="button" onclick="toggleDeptPwd()" style="background: none; border: none; color: #0f766e; font-size: 0.78rem; cursor: pointer; font-weight: 600;">
-              <span id="deptPwdToggleLabel">Show Password</span>
+              <span id="deptPwdToggleLabel" data-i18n="dept_show_pwd">Show Password</span>
             </button>
           </div>
           <input type="password" id="deptPassword" name="password" class="form-control" placeholder="••••••••" required style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
@@ -79,9 +80,9 @@
     </div>
 
     <div class="card-footer" style="text-align: center; font-size: 0.85rem; background: #f8fafc; padding: 0.9rem;">
-      <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: #2563eb;">Citizen Login</a>
+      <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: #2563eb;" data-i18n="btn_citizen_login">Citizen Login</a>
       &bull;
-      <a href="{{ url_for('auth.admin_login') }}" style="font-weight: 600; color: #b91c1c;">Admin Portal Login</a>
+      <a href="{{ url_for('auth.admin_login') }}" style="font-weight: 600; color: #b91c1c;" data-i18n="dept_admin_login_link">Admin Portal Login</a>
     </div>
   </div>
 </div>
@@ -97,12 +98,20 @@ function toggleDeptPwd() {
   const pwdInput = document.getElementById('deptPassword');
   const label = document.getElementById('deptPwdToggleLabel');
   if (!pwdInput) return;
+  const lang = typeof getCurrentLanguage === 'function' ? getCurrentLanguage() : 'en';
+  const dict = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[lang]) ? TRANSLATIONS[lang] : null;
   if (pwdInput.type === 'password') {
     pwdInput.type = 'text';
-    if (label) label.textContent = 'Hide Password';
+    if (label) {
+      label.setAttribute('data-i18n', 'dept_hide_pwd');
+      label.textContent = (dict && dict.dept_hide_pwd) || 'Hide Password';
+    }
   } else {
     pwdInput.type = 'password';
-    if (label) label.textContent = 'Show Password';
+    if (label) {
+      label.setAttribute('data-i18n', 'dept_show_pwd');
+      label.textContent = (dict && dict.dept_show_pwd) || 'Show Password';
+    }
   }
 }
 </script>

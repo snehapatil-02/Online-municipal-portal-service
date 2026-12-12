@@ -273,7 +273,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const updateIstClock = function () {
       try {
         const now = new Date();
-        const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi-IN' : 'en-IN';
+        const docLang = document.documentElement.getAttribute('lang');
+        const lang = docLang === 'hi' ? 'hi-IN' : (docLang === 'mr' ? 'mr-IN' : 'en-IN');
         const formatted = new Intl.DateTimeFormat(lang, {
           timeZone: 'Asia/Kolkata',
           day: '2-digit',
@@ -307,21 +308,22 @@ document.addEventListener('DOMContentLoaded', function () {
     let latestWeatherCode = null;
 
     const getWeatherInfo = function (code) {
-      if (code === 0) return { icon: '☀️', en: 'Clear Sky', hi: 'साफ आसमान' };
-      if (code >= 1 && code <= 3) return { icon: '⛅', en: 'Partly Cloudy', hi: 'आंशिक बादल' };
-      if (code === 45 || code === 48) return { icon: '🌫️', en: 'Fog / Mist', hi: 'कोहरा / धुंध' };
-      if (code >= 51 && code <= 67) return { icon: '🌧️', en: 'Light to Moderate Rain', hi: 'हल्की से मध्यम वर्षा' };
-      if (code >= 71 && code <= 77) return { icon: '❄️', en: 'Cold / Frosty', hi: 'ठंडा मौसम' };
-      if (code >= 80 && code <= 82) return { icon: '🌦️', en: 'Rain Showers', hi: 'तेज़ बौछारें' };
-      if (code >= 95) return { icon: '⛈️', en: 'Thunderstorm', hi: 'गरज के साथ आंधी' };
-      return { icon: '🌤️', en: 'Clear / Seasonal', hi: 'सामान्य मौसम' };
+      if (code === 0) return { icon: '☀️', en: 'Clear Sky', hi: 'साफ आसमान', mr: 'स्वच्छ आकाश' };
+      if (code >= 1 && code <= 3) return { icon: '⛅', en: 'Partly Cloudy', hi: 'आंशिक बादल', mr: 'अंशतः ढगाळ' };
+      if (code === 45 || code === 48) return { icon: '🌫️', en: 'Fog / Mist', hi: 'कोहरा / धुंध', mr: 'धुके' };
+      if (code >= 51 && code <= 67) return { icon: '🌧️', en: 'Light to Moderate Rain', hi: 'हल्की से मध्यम वर्षा', mr: 'हलका ते मध्यम पाऊस' };
+      if (code >= 71 && code <= 77) return { icon: '❄️', en: 'Cold / Frosty', hi: 'ठंडा मौसम', mr: 'थंड हवामान' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', en: 'Rain Showers', hi: 'तेज़ बौछारें', mr: 'पावसाच्या सरी' };
+      if (code >= 95) return { icon: '⛈️', en: 'Thunderstorm', hi: 'गरज के साथ आंधी', mr: 'मेघगर्जनेसह पाऊस' };
+      return { icon: '🌤️', en: 'Clear / Seasonal', hi: 'सामान्य मौसम', mr: 'स्वच्छ / हंगामी हवामान' };
     };
 
     const renderWeatherCondition = function () {
       if (!condEl) return;
-      const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
+      const docLang = document.documentElement.getAttribute('lang');
+      const lang = (docLang === 'hi' || docLang === 'mr') ? docLang : 'en';
       if (latestWeatherCode === null) {
-        condEl.textContent = lang === 'hi' ? 'सामान्य मौसम' : 'Clear / Seasonal';
+        condEl.textContent = lang === 'hi' ? 'सामान्य मौसम' : (lang === 'mr' ? 'स्वच्छ / हंगामी हवामान' : 'Clear / Seasonal');
         return;
       }
       const info = getWeatherInfo(latestWeatherCode);
@@ -365,8 +367,8 @@ document.addEventListener('DOMContentLoaded', function () {
         renderWeatherCondition();
         if (sourceEl) {
           sourceEl.setAttribute('data-i18n', 'weather_desk_badge');
-          const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
-          sourceEl.textContent = lang === 'hi' ? 'स्थानीय डेटा' : 'LOCAL DESK';
+          const docLang = document.documentElement.getAttribute('lang');
+          sourceEl.textContent = docLang === 'hi' ? 'स्थानीय डेटा' : (docLang === 'mr' ? 'स्थानिक माहिती' : 'LOCAL DESK');
         }
       });
   }
