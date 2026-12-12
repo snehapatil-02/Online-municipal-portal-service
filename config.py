@@ -3,6 +3,8 @@ from pathlib import Path
 
 # Base directory of the application
 BASE_DIR = Path(__file__).resolve().parent
+IS_VERCEL = bool(os.environ.get('VERCEL'))
+
 
 class Config:
     """Base application configuration."""
@@ -16,16 +18,27 @@ class Config:
         ):
             raise RuntimeError("CRITICAL: A secure, unique SECRET_KEY must be configured when FLASK_ENV is production.")
     
-    # Instance directory for database
-    INSTANCE_DIR = BASE_DIR / 'instance'
-    INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
-    
-    # Database path
-    DATABASE_PATH = os.environ.get('DATABASE_PATH', str(INSTANCE_DIR / 'shirpur_portal.db'))
-    
-    # File upload settings
-    UPLOAD_FOLDER = BASE_DIR / os.environ.get('UPLOAD_FOLDER', 'uploads')
-    UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+    if IS_VERCEL:
+        # Vercel serverless environment only permits writes under /tmp
+        INSTANCE_DIR = '/tmp'
+        _env_db = os.environ.get('DATABASE_PATH', '')
+        DATABASE_PATH = _env_db if (_env_db == ':memory:' or _env_db.startswith('/tmp/')) else '/tmp/portal.db'
+        _env_upload = os.environ.get('UPLOAD_FOLDER', '')
+        UPLOAD_FOLDER = _env_upload if _env_upload.startswith('/tmp/') else '/tmp/uploads'
+        os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    else:
+        # Instance directory for database
+        INSTANCE_DIR = BASE_DIR / 'instance'
+        INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
+        
+        # Database path
+        DATABASE_PATH = os.environ.get('DATABASE_PATH', str(INSTANCE_DIR / 'shirpur_portal.db'))
+        
+        # File upload settings
+        _env_upload = os.environ.get('UPLOAD_FOLDER', 'uploads')
+        UPLOAD_FOLDER = Path(_env_upload) if Path(_env_upload).is_absolute() else (BASE_DIR / _env_upload)
+        UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
     MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 5 * 1024 * 1024))  # 5 MB
     

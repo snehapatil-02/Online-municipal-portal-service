@@ -10,15 +10,26 @@ from services.notification_service import get_unread_notification_count
 from services.complaint_service import CATEGORIES
 from site_info import SITE
 
+def _ensure_database_initialized(db_path):
+    """Initialize SQLite schema and seed data if the database file does not exist yet."""
+    if db_path == ':memory:':
+        return
+    db_file = Path(db_path)
+    db_file.parent.mkdir(parents=True, exist_ok=True)
+    if not db_file.exists() or db_file.stat().st_size == 0:
+        from database.init_db import seed_database
+        conn = seed_database(db_path, include_demo=bool(os.environ.get('VERCEL')))
+        conn.close()
+
+
 def create_app(config_class=Config):
     """Application factory for Smart City Connect."""
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # Ensure required directories exist
+    # Ensure required directories exist and initialize DB if missing (needed for Vercel cold starts)
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-    if app.config['DATABASE_PATH'] != ':memory:':
-        Path(app.config['DATABASE_PATH']).parent.mkdir(parents=True, exist_ok=True)
+    _ensure_database_initialized(app.config['DATABASE_PATH'])
 
     # Database teardown
     app.teardown_appcontext(close_db)
@@ -171,18 +182,10 @@ def create_app(config_class=Config):
 
     return app
 
-# Main entry point for local execution
+# WSGI entry point (used by local execution and Vercel serverless runtime)
 app = create_app()
 
 if __name__ == '__main__':
-    # Auto-initialize and seed demonstration data if database file does not exist yet
-    db_file = Path(app.config['DATABASE_PATH'])
-    if app.config['DATABASE_PATH'] != ':memory:' and not db_file.exists():
-        print(f"Database not found at {db_file}. Initializing schema and demonstration data...")
-        from database.init_db import seed_database
-        seed_database(app.config['DATABASE_PATH'])
-        print("Initialization complete!")
-
     port = int(os.environ.get('PORT', 5000))
     debug_mode = os.environ.get('FLASK_DEBUG', '0') == '1'
     app.run(host='127.0.0.1', port=port, debug=debug_mode)

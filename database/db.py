@@ -6,10 +6,14 @@ from flask import g, current_app
 def get_db_path():
     """Retrieve configured database path from app config or default."""
     try:
-        return current_app.config['DATABASE_PATH']
+        path = current_app.config['DATABASE_PATH']
     except RuntimeError:
         from config import Config
-        return Config.DATABASE_PATH
+        path = Config.DATABASE_PATH
+
+    if os.environ.get('VERCEL') and path != ':memory:' and not str(path).startswith('/tmp/'):
+        return '/tmp/portal.db'
+    return path
 
 def get_db(db_path=None):
     """
@@ -18,6 +22,10 @@ def get_db(db_path=None):
     Enforces foreign keys and returns rows as sqlite3.Row dictionaries.
     """
     path = db_path or get_db_path()
+    if os.environ.get('VERCEL') and path != ':memory:' and not str(path).startswith('/tmp/'):
+        path = '/tmp/portal.db'
+    if path != ':memory:':
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
     
     # Check if inside Flask request context
     has_app_context = False
